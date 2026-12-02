@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import PaymentButton from "./PaymentButton";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function StickyBar() {
   const [visible, setVisible] = useState(false);
@@ -40,7 +40,7 @@ export default function StickyBar() {
           <p className="text-white text-sm font-bold leading-tight">48-Hour Maps Fix</p>
           <p className="text-gray-500 text-xs mt-0.5">$299 once · Money back</p>
         </div>
-        <PaymentButton
+        <WhatsAppButton
           label="Fix my profile"
           className="shrink-0 h-11 px-5 rounded-full bg-white text-gray-950 font-bold text-sm transition-colors flex items-center"
         />

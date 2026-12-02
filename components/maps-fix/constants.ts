@@ -1,9 +1,7 @@
 // ── The 48-Hour Maps Fix — offer config ─────────────────────────────
-// TODO(vignesh): fill in before launch. Until then, payment and WhatsApp
-// buttons fall back to "#order" so the page never ships a dead/invented link.
-
-/** Stripe/payment link for the $299 one-time offer. Empty = not wired yet. */
-export const PAYMENT_LINK = "";
+// All CTAs route to WhatsApp for now (no payment link yet). Set
+// WHATSAPP_NUMBER before launch; until then the button falls back to
+// "#order" so the page never ships a dead/invented link.
 
 /**
  * WhatsApp number in international format, digits only (e.g. "6584446582").
@@ -24,8 +22,6 @@ export const WHATSAPP_MESSAGE = "FIX";
 export const WHATSAPP_HREF = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
   : "#order";
-
-export const PAYMENT_HREF = PAYMENT_LINK || "#order";
 
 export interface MapsFixFaqItem {
   q: string;

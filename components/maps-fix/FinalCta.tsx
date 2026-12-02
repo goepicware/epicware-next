@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { fadeUp } from "./motion";
-import PaymentButton from "./PaymentButton";
 import WhatsAppButton from "./WhatsAppButton";
 import { WEEKLY_SPOTS } from "./constants";
 
@@ -24,7 +23,7 @@ export default function FinalCta() {
         </motion.p>
 
         <motion.div {...fadeUp(0.12)} className="flex flex-col sm:flex-row gap-4 justify-center">
-          <PaymentButton
+          <WhatsAppButton
             label="Fix my profile — $299"
             className="inline-flex items-center justify-center h-14 px-8 rounded-full bg-white text-gray-950 font-bold text-base hover:bg-gray-100 transition-all duration-200 shadow-[0_4px_24px_rgba(255,255,255,0.12)]"
           />

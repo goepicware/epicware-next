@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { fadeUp } from "./motion";
-import PaymentButton from "./PaymentButton";
 import WhatsAppButton from "./WhatsAppButton";
 import Heatmap from "./Heatmap";
 import HeatmapLegend from "./HeatmapLegend";
@@ -40,7 +39,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fadeUp(0.18)} className="flex flex-wrap gap-3 mb-6">
-            <PaymentButton
+            <WhatsAppButton
               label="Fix my profile — $299"
               className="inline-flex items-center justify-center h-[52px] px-8 rounded-full bg-gray-950 text-white text-[0.9rem] font-bold hover:bg-gray-800 transition-all duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.18)]"
             />
