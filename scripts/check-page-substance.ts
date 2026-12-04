@@ -25,6 +25,7 @@ interface CheckResult {
   id: string;
   draft: boolean;
   problems: string[];
+  warnings: string[];
 }
 
 /** Lowercase, strip punctuation, collapse whitespace — for "does this fact actually appear in the body" containment checks. */
@@ -38,9 +39,10 @@ function normalizeForPresence(text: string): string {
 
 async function checkFrontmatter(id: string, data: Record<string, unknown>, body: string): Promise<CheckResult> {
   const draft = data.draft !== false;
-  if (draft) return { id, draft: true, problems: [] };
+  if (draft) return { id, draft: true, problems: [], warnings: [] };
 
   const problems: string[] = [];
+  const warnings: string[] = [];
   const normalizedBody = normalizeForPresence(body);
 
   const marketFacts = data.marketFacts as unknown[] | undefined;
@@ -62,8 +64,15 @@ async function checkFrontmatter(id: string, data: Record<string, unknown>, body:
         problems.push(`marketFacts[${i}].sourceUrl missing`);
       } else {
         const status = await checkUrlStatus(sourceUrl);
-        if (status !== 200) {
-          problems.push(`marketFacts[${i}].sourceUrl returned ${status ?? "no response"} (expected 200): ${sourceUrl}`);
+        if (status === null) {
+          // No response proves nothing: it's indistinguishable from a transient
+          // network blip or a host blocking the build server's IP (observed with
+          // natlawreview.com from Vercel's build infra while the same URL loads
+          // fine from a normal browser/network). Only a confirmed bad status
+          // code below is treated as evidence the link is actually dead.
+          warnings.push(`marketFacts[${i}].sourceUrl could not be reached (network error/timeout — not necessarily dead): ${sourceUrl}`);
+        } else if (status !== 200) {
+          problems.push(`marketFacts[${i}].sourceUrl returned ${status} (expected 200): ${sourceUrl}`);
         }
       }
     }
@@ -98,7 +107,7 @@ async function checkFrontmatter(id: string, data: Record<string, unknown>, body:
     });
   }
 
-  return { id, draft: false, problems };
+  return { id, draft: false, problems, warnings };
 }
 
 /** No FAQ question may be reused verbatim across countries for the same service. */
@@ -198,6 +207,7 @@ async function main() {
       console.log(`  [FAIL] ${r.id}`);
       for (const p of r.problems) console.log(`         - ${p}`);
     }
+    for (const w of r.warnings) console.log(`         ! ${w}`);
   }
 
   if (faqReuseProblems.length > 0) {
