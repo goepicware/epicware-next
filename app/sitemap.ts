@@ -144,6 +144,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Offer landing pages
     { url: `${BASE}/90-day-patient-engine`, lastModified: pageDate("/90-day-patient-engine"), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/maps-fix`, lastModified: pageDate("/maps-fix"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/chatgpt-challenge`, lastModified: pageDate("/chatgpt-challenge"), changeFrequency: "weekly", priority: 0.9 },
 
     // Conversion pages
     { url: `${BASE}/pricing`, lastModified: pageDate("/pricing"), changeFrequency: "weekly", priority: 0.9 },
