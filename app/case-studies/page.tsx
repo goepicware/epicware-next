@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   description:
     "See how Singapore restaurants, clinics and salons won #1 Google Maps rankings, more reviews and AI search citations with Epicware. Real numbers.",
   alternates: { canonical: "https://www.epicware.ai/case-studies" },
+  openGraph: {
+    type: "website",
+    locale: "en_SG",
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
+    url: "https://www.epicware.ai/case-studies",
+  },
 };
 
 const CASE_STUDIES = [
