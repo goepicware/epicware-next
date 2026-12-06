@@ -52,6 +52,7 @@ const FOOTER_LINKS = {
       { href: "/90-day-patient-engine", label: "90-Day Patient Engine" },
       { href: "/free-audit", label: "Free Local SEO Audit" },
       { href: "/maps-fix", label: "48-Hour Maps Fix" },
+      { href: "/chatgpt-challenge", label: "48-Hour ChatGPT Challenge" },
       { href: "/ai-visibility", label: "Free AI Search Audit" },
       { href: "/reviews", label: "Client Reviews" },
       { href: "/locations/singapore/review-management", label: "Reputation Management" },
