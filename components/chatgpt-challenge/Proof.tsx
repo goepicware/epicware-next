@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { fadeUp } from "./motion";
+import { GoogleIcon, GeminiIcon, ChatGPTIcon } from "@/components/icons/AIToolIcons";
 
 function CrossMark() {
   return (
@@ -20,12 +21,71 @@ function CheckMark() {
 }
 
 const BEFORE_ROWS = [
-  "Google AI Overview: Atelier By The Bay not named.",
-  "Gemini: not named.",
-  "ChatGPT: not named.",
+  { Icon: GoogleIcon, name: "Google AI Overview", detail: "Atelier By The Bay not named." },
+  { Icon: GeminiIcon, name: "Gemini", detail: "Not named." },
+  { Icon: ChatGPTIcon, name: "ChatGPT", detail: "Not named." },
 ];
 
-const AFTER_ROWS = ["Google AI Overview: named #1.", "Gemini: named #1.", "ChatGPT: named #1."];
+const AFTER_ROWS = [
+  { Icon: GoogleIcon, name: "Google AI Overview", detail: "Named #1." },
+  { Icon: GeminiIcon, name: "Gemini", detail: "Named #1." },
+  { Icon: ChatGPTIcon, name: "ChatGPT", detail: "Named #1." },
+];
+
+function ProofCard({
+  label,
+  labelColor,
+  timestamp,
+  rows,
+  status,
+  delay,
+}: {
+  label: string;
+  labelColor: string;
+  timestamp: string;
+  rows: typeof BEFORE_ROWS;
+  status: "before" | "after";
+  delay: number;
+}) {
+  return (
+    <motion.div {...fadeUp(delay)}>
+      <div className="h-full rounded-2xl border border-[#E3DDCF] bg-white overflow-hidden shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+        {/* Browser-chrome frame, so each card reads as a captured screen rather than a text list */}
+        <div className="flex items-center gap-1.5 px-4 py-3 bg-[#F6F3EC] border-b border-[#E3DDCF]">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
+          <span className="ml-3 text-[11px] font-semibold text-[#9CA3AF] truncate">
+            &quot;private birthday celebration restaurant in Changi&quot;
+          </span>
+        </div>
+
+        <div className="p-6">
+          <span
+            className="inline-block rounded-full text-[11px] font-bold tracking-widest uppercase px-3 py-1 mb-3"
+            style={{ backgroundColor: `${labelColor}1A`, color: labelColor }}
+          >
+            {label}
+          </span>
+          <p className="text-[#6B7280] text-xs font-semibold mb-4">{timestamp}</p>
+          <ul className="flex flex-col gap-3">
+            {rows.map((row) => (
+              <li key={row.name} className="flex items-center gap-3">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F6F3EC] shrink-0">
+                  <row.Icon className="w-4 h-4" />
+                </span>
+                <span className="flex-1 text-[#374151] text-[0.92rem] leading-snug">
+                  <span className="font-semibold">{row.name}:</span> {row.detail}
+                </span>
+                {status === "before" ? <CrossMark /> : <CheckMark />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Proof() {
   return (
@@ -48,39 +108,22 @@ export default function Proof() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
-          <motion.div {...fadeUp(0.08)}>
-            <div className="h-full rounded-2xl border border-[#E3DDCF] bg-white p-6">
-              <span className="inline-block rounded-full bg-[#C8321D]/10 text-[#C8321D] text-[11px] font-bold tracking-widest uppercase px-3 py-1 mb-3">
-                Before
-              </span>
-              <p className="text-[#6B7280] text-xs font-semibold mb-4">Tue 17 Nov 2026 · 6:44 PM</p>
-              <ul className="flex flex-col gap-3">
-                {BEFORE_ROWS.map((row) => (
-                  <li key={row} className="flex items-start gap-3 text-[#374151] text-[0.92rem] leading-relaxed">
-                    <CrossMark />
-                    {row}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.14)}>
-            <div className="h-full rounded-2xl border border-[#E3DDCF] bg-white p-6">
-              <span className="inline-block rounded-full bg-[#0F7A55]/10 text-[#0F7A55] text-[11px] font-bold tracking-widest uppercase px-3 py-1 mb-3">
-                After
-              </span>
-              <p className="text-[#6B7280] text-xs font-semibold mb-4">Wed 18 Nov 2026 · 2:00 PM</p>
-              <ul className="flex flex-col gap-3">
-                {AFTER_ROWS.map((row) => (
-                  <li key={row} className="flex items-start gap-3 text-[#374151] text-[0.92rem] leading-relaxed">
-                    <CheckMark />
-                    {row}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
+          <ProofCard
+            label="Before"
+            labelColor="#C8321D"
+            timestamp="Tue 17 Nov 2026 · 6:44 PM"
+            rows={BEFORE_ROWS}
+            status="before"
+            delay={0.08}
+          />
+          <ProofCard
+            label="After"
+            labelColor="#0F7A55"
+            timestamp="Wed 18 Nov 2026 · 2:00 PM"
+            rows={AFTER_ROWS}
+            status="after"
+            delay={0.14}
+          />
         </div>
 
         <motion.p {...fadeUp(0.2)} className="text-[#6B7280] text-xs leading-relaxed text-center max-w-xl mx-auto">
