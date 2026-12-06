@@ -1,21 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Search, Wrench, Video } from "lucide-react";
 import { fadeUp } from "./motion";
 
 const STEPS = [
   {
     num: "01",
+    Icon: Search,
     title: "Pick the search",
     body: 'You and we agree one long-tail search your customers really type, such as "best [service] in [area] for [specific need]". It is agreed in writing before the clock starts.',
   },
   {
     num: "02",
+    Icon: Wrench,
     title: "We do the work",
     body: "We fix what is stopping ChatGPT from naming you, on your website and on the other sources it reads.",
   },
   {
     num: "03",
+    Icon: Video,
     title: "We prove it on screen",
     body: "We run fresh checks and record them with timestamps, so you see exactly what a customer would see.",
   },
@@ -37,8 +41,11 @@ export default function WhatWeDo() {
           {STEPS.map((s, i) => (
             <motion.div key={s.num} {...fadeUp(0.06 + i * 0.08)}>
               <div className="h-full rounded-2xl bg-white/[0.04] border border-white/10 p-7 flex flex-col gap-3">
-                <div className="w-9 h-9 rounded-full bg-white text-[#111827] flex items-center justify-center font-bold text-sm">
-                  {s.num}
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                    <s.Icon className="w-4 h-4 text-white" aria-hidden="true" />
+                  </div>
+                  <span className="text-white/30 text-xs font-bold tracking-widest">{s.num}</span>
                 </div>
                 <h3 className="text-[1.02rem] font-bold text-white">{s.title}</h3>
                 <p className="text-[0.9rem] text-white/60 leading-relaxed">{s.body}</p>
