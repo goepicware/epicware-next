@@ -57,7 +57,7 @@ export default function ApplicationForm() {
   };
 
   return (
-    <section id="apply" className="bg-[#111827] py-20 lg:py-28">
+    <section id="apply" className="bg-[#111827] bg-[radial-gradient(ellipse_900px_500px_at_50%_-10%,rgba(15,122,85,0.10),transparent_65%)] py-20 lg:py-28">
       <div className="max-w-xl mx-auto px-6">
         <motion.div {...fadeUp(0)} className="text-center mb-10">
           <h2 className="font-display font-bold text-white leading-[1.1] tracking-[-0.02em] mb-4" style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>

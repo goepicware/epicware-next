@@ -27,7 +27,7 @@ function ResultRow({ chosen }: { chosen?: boolean }) {
 
 export default function Pain() {
   return (
-    <section className="bg-[#111827] py-20 lg:py-28">
+    <section className="bg-[#111827] bg-[radial-gradient(ellipse_900px_500px_at_50%_-10%,rgba(15,122,85,0.10),transparent_65%)] py-20 lg:py-28">
       <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
         <div className="text-center lg:text-left">
           <motion.p {...fadeUp(0)} className="text-white/35 text-[11px] font-bold tracking-[0.14em] uppercase mb-5">

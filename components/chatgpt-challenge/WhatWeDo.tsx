@@ -27,7 +27,7 @@ const STEPS = [
 
 export default function WhatWeDo() {
   return (
-    <section className="bg-[#1a2332] py-20 lg:py-28">
+    <section className="bg-[#1a2332] bg-[radial-gradient(ellipse_900px_500px_at_50%_-10%,rgba(15,122,85,0.10),transparent_65%)] py-20 lg:py-28">
       <div className="max-w-5xl mx-auto px-6">
         <motion.h2
           {...fadeUp(0)}
