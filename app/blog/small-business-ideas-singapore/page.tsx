@@ -151,7 +151,7 @@ export default function Post() {
             The cloud kitchen model strips out the cost of a physical shopfront, making it a
             compelling low-overhead entry into Singapore&apos;s F&amp;B market. As operators in the{" "}
             <a
-              href="https://www.uobgroup.com/asean-insights/articles/cloud-kitchens.page"
+              href="https://web.archive.org/web/20260521010104/https://www.uobgroup.com/asean-insights/articles/cloud-kitchens.page"
               target="_blank"
               rel="noopener noreferrer"
             >
