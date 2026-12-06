@@ -1,13 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
 import { fadeUp } from "./motion";
 
 export default function Guarantee() {
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="max-w-2xl mx-auto px-6 text-center">
-        <motion.p {...fadeUp(0)} className="text-[11px] font-bold tracking-[0.14em] uppercase mb-4" style={{ color: "#0F7A55" }}>
+        <motion.div
+          {...fadeUp(0)}
+          className="mx-auto mb-6 w-20 h-20 rounded-full border-2 border-[#0F7A55]/25 bg-[#0F7A55]/5 flex flex-col items-center justify-center"
+        >
+          <ShieldCheck className="w-5 h-5 text-[#0F7A55] mb-0.5" aria-hidden="true" />
+          <span className="text-lg font-display font-bold text-[#0F7A55] leading-none">3/5</span>
+          <span className="text-[8px] font-bold uppercase tracking-wider text-[#0F7A55]/70 mt-0.5">checks</span>
+        </motion.div>
+
+        <motion.p {...fadeUp(0.03)} className="text-[11px] font-bold tracking-[0.14em] uppercase mb-4" style={{ color: "#0F7A55" }}>
           The guarantee
         </motion.p>
 

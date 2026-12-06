@@ -6,7 +6,7 @@ import WhatsAppButton from "./WhatsAppButton";
 
 export default function FinalCta() {
   return (
-    <section className="bg-[#111827] py-24 lg:py-32">
+    <section className="bg-[#111827] bg-[radial-gradient(ellipse_900px_500px_at_50%_-10%,rgba(15,122,85,0.10),transparent_65%)] py-24 lg:py-32">
       <div className="max-w-2xl mx-auto px-6 text-center">
         <motion.h2
           {...fadeUp(0)}

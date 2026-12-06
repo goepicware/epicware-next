@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { fadeUp } from "./motion";
 import { GoogleIcon, GeminiIcon, ChatGPTIcon } from "@/components/icons/AIToolIcons";
+import DeviceFrame from "./DeviceFrame";
 
 function CrossMark() {
   return (
@@ -49,17 +50,7 @@ function ProofCard({
 }) {
   return (
     <motion.div {...fadeUp(delay)}>
-      <div className="h-full rounded-2xl border border-[#E3DDCF] bg-white overflow-hidden shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
-        {/* Browser-chrome frame, so each card reads as a captured screen rather than a text list */}
-        <div className="flex items-center gap-1.5 px-4 py-3 bg-[#F6F3EC] border-b border-[#E3DDCF]">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E3DDCF]" />
-          <span className="ml-3 text-[11px] font-semibold text-[#9CA3AF] truncate">
-            &quot;private birthday celebration restaurant in Changi&quot;
-          </span>
-        </div>
-
+      <DeviceFrame barText={`"private birthday celebration restaurant in Changi"`} className="h-full">
         <div className="p-6">
           <span
             className="inline-block rounded-full text-[11px] font-bold tracking-widest uppercase px-3 py-1 mb-3"
@@ -82,7 +73,7 @@ function ProofCard({
             ))}
           </ul>
         </div>
-      </div>
+      </DeviceFrame>
     </motion.div>
   );
 }
