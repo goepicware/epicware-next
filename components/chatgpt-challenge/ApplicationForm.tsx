@@ -8,9 +8,9 @@ import { trackEvent } from "@/lib/meta-tracking";
 import { FORM_ENDPOINT } from "./constants";
 
 const inputClass =
-  "flex h-11 w-full rounded-xl border border-[#E3DDCF] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A55] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]";
+  "flex h-11 w-full rounded-xl border border-[#E3DDCF] bg-[#F6F3EC] px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A55] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
-const labelClass = "text-sm font-medium text-white/85";
+const labelClass = "text-sm font-medium text-[#111827]";
 
 export default function ApplicationForm() {
   const [form, setForm] = useState({
@@ -69,12 +69,13 @@ export default function ApplicationForm() {
           </p>
         </motion.div>
 
+        <div className="rounded-2xl bg-white border border-[#E3DDCF] p-7 lg:p-9 shadow-sm">
         {status === "success" ? (
-          <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className="text-center py-10">
+          <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className="text-center py-6">
             <div className="w-14 h-14 rounded-full bg-[#0F7A55]/15 flex items-center justify-center mx-auto mb-4">
               <span className="text-2xl text-[#0F7A55]">✓</span>
             </div>
-            <p className="text-white text-[1.05rem] leading-relaxed">
+            <p className="text-[#111827] text-[1.05rem] leading-relaxed">
               Got it. We are checking your site, your Google profile and your search now. You
               will hear from us on WhatsApp within 24 hours.
             </p>
@@ -209,7 +210,7 @@ export default function ApplicationForm() {
                 </p>
                 <WhatsAppButton
                   label="Message us on WhatsApp"
-                  className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-white/20 text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
+                  className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-[#111827]/15 text-[#111827] font-semibold text-sm hover:bg-[#F6F3EC] transition-all duration-200"
                 />
               </div>
             )}
@@ -217,16 +218,17 @@ export default function ApplicationForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex items-center justify-center w-full h-12 rounded-full bg-white text-[#111827] font-bold text-sm hover:bg-gray-100 disabled:opacity-60 transition-all duration-200"
+              className="inline-flex items-center justify-center w-full h-12 rounded-full bg-[#111827] text-white font-bold text-sm hover:bg-[#1f2937] disabled:opacity-60 transition-all duration-200"
             >
               {status === "submitting" ? "Submitting…" : "Apply to qualify"}
             </button>
 
-            <p className="text-xs text-white/40 text-center">
+            <p className="text-xs text-[#9CA3AF] text-center">
               Applications are assessed first. We only accept challenges we believe we can win.
             </p>
           </motion.form>
         )}
+        </div>
 
         {status !== "success" && (
           <div className="mt-8 text-center">
