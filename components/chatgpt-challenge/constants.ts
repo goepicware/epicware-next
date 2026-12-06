@@ -1,24 +1,15 @@
 // ── The 48-Hour ChatGPT Ranking Challenge — offer config ────────────
 
 /**
- * Path to the vertical (9:16) proof video in /public. Left empty — no
- * file was supplied for this build. Hero.tsx renders a labelled
- * placeholder instead of a broken <video> when this is empty. Set this
- * once the real file is added to /public, e.g. "/videos/chatgpt-challenge.mp4".
+ * YouTube video ID for the vertical (9:16) proof video — a YouTube Short
+ * (youtube.com/shorts/fx_MkfjajGQ). Rendered as a click-to-play embed, same
+ * pattern as components/home/VideoSection.tsx. next.config.ts's CSP
+ * frame-src already allowlists youtube.com for that homepage embed.
  */
-export const VIDEO_SRC = "";
+export const VIDEO_ID = "fx_MkfjajGQ";
 
-/** Poster frame for the video, shown before play and as the placeholder background. */
-export const VIDEO_POSTER = "";
-
-/**
- * WhatsApp number in international format, digits only (e.g. "6584446582").
- * Empty = not wired yet, so the button falls back to "#apply" rather than
- * inventing a link. (The rest of the site uses +65 8444 6582 for WhatsApp —
- * see components/maps-fix/constants.ts — set this to "6584446582" if that's
- * the number to use here too.)
- */
-export const WHATSAPP_NUMBER = "";
+/** WhatsApp number in international format, digits only — confirmed by the user. */
+export const WHATSAPP_NUMBER = "6584446582";
 
 export const WHATSAPP_MESSAGE = "CHALLENGE";
 

@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeUp } from "./motion";
 import WhatsAppButton from "./WhatsAppButton";
-import { VIDEO_SRC, VIDEO_POSTER } from "./constants";
+import { VIDEO_ID } from "./constants";
 
 const COPY = {
   eyebrow: "THE 48-HOUR CHATGPT RANKING CHALLENGE",
@@ -15,36 +17,45 @@ const COPY = {
 };
 
 function VideoPlayer() {
-  if (!VIDEO_SRC) {
+  const [playing, setPlaying] = useState(false);
+
+  if (playing) {
     return (
-      <div
-        className="relative w-full rounded-2xl border border-[#E3DDCF] bg-[#111827] flex flex-col items-center justify-center gap-3 text-center px-6"
+      <iframe
+        src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+        title="Real client result: Atelier By The Bay, ranked by ChatGPT"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        loading="lazy"
+        className="w-full rounded-2xl border border-[#E3DDCF] bg-black"
         style={{ aspectRatio: "9/16" }}
-        role="img"
-        aria-label="Video placeholder — proof video not yet added"
-      >
-        <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center">
-          <svg viewBox="0 0 24 24" className="w-6 h-6 text-white/70 translate-x-0.5" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
-        <p className="text-white/50 text-xs font-medium">Video coming soon</p>
-      </div>
+      />
     );
   }
 
   return (
-    <video
-      src={VIDEO_SRC}
-      poster={VIDEO_POSTER || undefined}
-      controls
-      playsInline
-      preload="metadata"
-      className="w-full rounded-2xl border border-[#E3DDCF] bg-black"
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      aria-label="Play video: real client result, Atelier By The Bay, ranked by ChatGPT"
+      className="group relative block w-full rounded-2xl border border-[#E3DDCF] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A55] focus-visible:ring-offset-2"
       style={{ aspectRatio: "9/16" }}
     >
-      Your browser does not support embedded video.
-    </video>
+      <Image
+        src={`https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
+        alt="Video thumbnail: real client result, Atelier By The Bay, ranked by ChatGPT"
+        fill
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-14 h-14 rounded-full bg-white/95 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+          <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#C8321D] translate-x-0.5" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+      </div>
+    </button>
   );
 }
 

@@ -10,7 +10,7 @@ import ApplicationForm from "@/components/chatgpt-challenge/ApplicationForm";
 import Faq from "@/components/chatgpt-challenge/Faq";
 import FinalCta from "@/components/chatgpt-challenge/FinalCta";
 import ViewContentPixel from "@/components/chatgpt-challenge/ViewContentPixel";
-import { FAQ } from "@/components/chatgpt-challenge/constants";
+import { FAQ, VIDEO_ID } from "@/components/chatgpt-challenge/constants";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -22,10 +22,22 @@ const faqSchema = {
   })),
 };
 
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Real client result: Atelier By The Bay, ranked by ChatGPT",
+  description:
+    "Real client result, recorded on screen: Atelier By The Bay goes from not named to named #1 by Google AI Overview, Gemini and ChatGPT for the same search.",
+  thumbnailUrl: `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
+  uploadDate: "2026-12-04",
+  embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
+};
+
 export default function ChatGptChallengePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />
       <ViewContentPixel />
 
       <Nav />
