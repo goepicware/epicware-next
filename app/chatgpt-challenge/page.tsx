@@ -29,7 +29,7 @@ const videoSchema = {
   description:
     "Real client result, recorded on screen: Atelier By The Bay goes from not named to named #1 by Google AI Overview, Gemini and ChatGPT for the same search.",
   thumbnailUrl: `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
-  uploadDate: "2026-12-04",
+  uploadDate: "2026-12-04T09:00:00+08:00",
   embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
 };
 
