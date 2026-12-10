@@ -215,6 +215,13 @@ export default function Footer() {
                   All systems operational
                 </span>
               </div>
+              <a href="https://turbo0.com/item/epicware" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="https://img.turbo0.com/badge-listed-light.svg"
+                  alt="Listed on Turbo0"
+                  style={{ height: 36, width: "auto" }}
+                />
+              </a>
             </div>
           </div>
         </div>
