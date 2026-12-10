@@ -222,6 +222,21 @@ export default function Footer() {
                   style={{ height: 36, width: "auto" }}
                 />
               </a>
+              <a
+                href="https://launchpadly.co/startup/epicware?ref=badge"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-launchpadly-badge="epicware"
+                data-launchpadly-badge-variant="icon"
+              >
+                <img
+                  src="https://launchpadly.co/embed/badges/startup/epicware.svg?variant=icon"
+                  alt="Launchpadly Startup Directory"
+                  width={48}
+                  height={62}
+                  style={{ display: "block", border: 0 }}
+                />
+              </a>
             </div>
           </div>
         </div>
