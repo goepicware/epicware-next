@@ -237,6 +237,15 @@ export default function Footer() {
                   style={{ display: "block", border: 0 }}
                 />
               </a>
+              <a href="https://yo.directory" target="_blank" rel="dofollow noopener">
+                <img
+                  src="https://assets.yo.directory/badges/yo-directory-featured-dark.svg"
+                  alt="Featured on Yo.directory"
+                  width={260}
+                  height={94}
+                  style={{ display: "block", width: "auto", height: 32, border: 0, outline: "none" }}
+                />
+              </a>
             </div>
           </div>
         </div>
