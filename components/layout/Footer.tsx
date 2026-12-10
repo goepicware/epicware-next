@@ -255,6 +255,15 @@ export default function Footer() {
                   style={{ display: "block", width: "auto", height: 32 }}
                 />
               </a>
+              <a
+                href="https://saascubes.com"
+                target="_blank"
+                rel="noopener"
+                title="Listed on SaaS Cubes"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-300"
+              >
+                Listed on SaaS Cubes
+              </a>
             </div>
           </div>
         </div>
