@@ -246,6 +246,15 @@ export default function Footer() {
                   style={{ display: "block", width: "auto", height: 32, border: 0, outline: "none" }}
                 />
               </a>
+              <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="https://twelve.tools/badge1-light.svg"
+                  alt="Featured on Twelve Tools"
+                  width={148}
+                  height={40}
+                  style={{ display: "block", width: "auto", height: 32 }}
+                />
+              </a>
             </div>
           </div>
         </div>
