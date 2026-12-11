@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   title: { absolute: "Terms & Conditions | Epicware" },
   description: "The terms and conditions for using Epicware's website, software and services.",
   alternates: { canonical: "https://www.epicware.ai/terms" },
+  openGraph: {
+    type: "website",
+    locale: "en_SG",
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
+    url: "https://www.epicware.ai/terms",
+  },
 };
 
 export default function TermsPage() {

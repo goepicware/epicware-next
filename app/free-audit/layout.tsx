@@ -6,6 +6,7 @@ export const metadata: Metadata = {
     "Get a free audit of your Google rankings, Google Business Profile, reviews and AI search visibility. See your biggest gaps and quick wins. No signup.",
   alternates: { canonical: "https://www.epicware.ai/free-audit" },
   openGraph: {
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Free SEO & Google Business Profile Audit | Epicware",
     description:
       "Get a free audit of your Google rankings, Google Business Profile, reviews and AI search visibility. See your biggest gaps and quick wins. No signup.",
