@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -175,6 +176,30 @@ const RELATED_READING: { href: string; label: string }[] = [
 ];
 
 const WHATSAPP_HREF = "https://wa.me/6584446582";
+const ASSET_BASE = "/assets/case-studies/restaurant-ai-search-visibility-changi-singapore";
+
+function Figure({
+  src,
+  alt,
+  caption,
+  w,
+  h,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  w: number;
+  h: number;
+}) {
+  return (
+    <figure>
+      <div className="rounded-2xl overflow-hidden border border-border/60 bg-muted/30 shadow-card">
+        <Image src={`${ASSET_BASE}/${src}`} alt={alt} width={w} height={h} className="w-full h-auto" loading="lazy" />
+      </div>
+      {caption && <figcaption className="text-xs text-muted-foreground mt-2.5 text-center">{caption}</figcaption>}
+    </figure>
+  );
+}
 
 function StatRow({ stats, cols = 4 }: { stats: { value: string; label: string }[]; cols?: number }) {
   return (
@@ -436,6 +461,38 @@ export default function RestaurantAISearchVisibilityCaseStudyPage() {
             Before: 17 Nov 2026, 6:44pm SGT. After: 18 Nov 2026, 2:00pm SGT. Nineteen hours apart, same three
             platforms, same exact search.
           </p>
+
+          {/* Proof screenshots */}
+          <div className="mb-16">
+            <h3 className="font-display font-bold text-foreground text-xl mb-5">The Proof</h3>
+            <p className="text-xs text-muted-foreground italic mb-5">
+              Live screenshots from the &ldquo;after&rdquo; test, taken 18 Nov 2026. The restaurant&rsquo;s name and
+              address are blurred throughout, consistent with the disclosure above.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <Figure
+                src="ai-recommendation-google-ai-overview.png"
+                w={1467}
+                h={741}
+                alt="Google AI Overview recommending the restaurant for a private birthday celebration in Changi, with the restaurant's name and address blurred"
+                caption="#1 — Google AI Overview"
+              />
+              <Figure
+                src="ai-recommendation-gemini.png"
+                w={736}
+                h={610}
+                alt="Gemini recommending the restaurant for a private birthday celebration in Changi, with the restaurant's name, address and photo blurred"
+                caption="#1 — Gemini"
+              />
+              <Figure
+                src="ai-recommendation-chatgpt.png"
+                w={760}
+                h={670}
+                alt="ChatGPT listing the restaurant as its number 1 recommendation for a private birthday celebration in Changi, with the restaurant's name and address blurred"
+                caption="#1 top pick — ChatGPT"
+              />
+            </div>
+          </div>
 
           <CtaBanner
             heading="19 hours. Zero to #1 on three AI platforms."
