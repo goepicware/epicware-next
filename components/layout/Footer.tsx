@@ -63,6 +63,7 @@ const FOOTER_LINKS = {
       { href: "/locations/singapore/review-removal", label: "Bad Review Removal" },
       { href: "/locations/singapore", label: "Singapore Areas We Serve" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/authority", label: "Authority Plan" },
     ],
   },
   solutions: {
