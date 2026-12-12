@@ -32,6 +32,18 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const posts = [
   {
+    title: "Claim Your Business on ChatGPT: A Singapore Guide",
+    summary:
+      "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and it isn't only for the U.S. What Singapore SMBs should check, and what actually earns a recommendation.",
+    href: "/blog/claim-your-business-on-chatgpt-singapore",
+    image: "/assets/case-studies/restaurant-ai-search-visibility-changi-singapore/ai-recommendation-chatgpt.png",
+    category: "AI SEARCH VISIBILITY",
+    date: "Dec 2026",
+    readTime: "10 min",
+    isNew: true,
+    moment: "do",
+  },
+  {
     title: "Share of Local Voice: The Geogrid Metric",
     summary:
       "Share of local voice shows how much of your service area you truly own in the Map Pack, by district. How to track and report it monthly.",
