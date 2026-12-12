@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 
 const CASE_STUDIES = [
   {
+    href: "/case-studies/restaurant-ai-search-visibility-changi-singapore",
+    badge: "AI Search Visibility (GEO) · Singapore · 19 Hours",
+    title: "How We Got a Changi Restaurant to #1 on ChatGPT, Gemini and Google AI in Under 24 Hours",
+    result: "0 → #1 on ChatGPT, Gemini & Google AI Overview in 19 hours",
+  },
+  {
     href: "/case-studies/google-review-removal-wins",
     badge: "Review Removal · Singapore · 5 Businesses",
     title: "Google Review Removal Wins: Five Real Removals Across Five Different Businesses",
