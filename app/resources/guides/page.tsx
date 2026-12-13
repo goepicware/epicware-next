@@ -19,6 +19,15 @@ export const metadata: Metadata = {
 
 const GUIDES = [
   {
+    badge: "AI WORKFLOWS",
+    title: "10 Claude Workflows for Local SEO & GBP Management",
+    summary:
+      "Ten ready-to-paste Claude prompts for GBP audits, review replies, rank tracking, AI search visibility and reporting — built for Singapore SMBs running their own local SEO.",
+    href: "/resources/guides/claude-workflows-for-local-seo",
+    readTime: "11 min",
+    cta: "Read guide →",
+  },
+  {
     badge: "LOCAL SEO",
     title: "Local Business Playbook 2026 — Google Maps, AI Search & Reputation",
     summary:
@@ -57,6 +66,7 @@ const GUIDES = [
 ];
 
 const BADGE_COLORS: Record<string, string> = {
+  "AI WORKFLOWS": "bg-violet-500/10 text-violet-700 border-violet-500/20",
   "LOCAL SEO": "bg-primary/10 text-primary border-primary/20",
   "RESTAURANTS": "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
   "BAD REVIEW REMOVAL": "bg-rose-500/10 text-rose-600 border-rose-500/20",
