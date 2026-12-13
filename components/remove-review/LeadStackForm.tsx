@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/meta-tracking";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 
 const FORM_ID = "nelz1TUKVkt30P8LxELP";
 const SUBMIT_URL = `https://atomos-one.vercel.app/api/forms/${FORM_ID}/submit`;
@@ -82,6 +83,7 @@ export default function LeadStackForm({ id }: LeadStackFormProps) {
       // Google Ads conversion — navigation (if any) happens from
       // onComplete, after Google's own event_callback fires or a 1s
       // timeout, whichever is first — never before.
+      trackOpenAiAppointmentScheduled();
       trackGoogleAdsLead({
         transactionId: createLeadTransactionId(),
         leadType: "remove-review",

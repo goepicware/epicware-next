@@ -7,6 +7,7 @@ import { getCountry } from "@/lib/site/countries";
 import { LEAD_CTA_CONFIG } from "@/lib/site/leadCTA";
 import { trackEvent } from "@/lib/meta-tracking";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 
 /**
@@ -136,6 +137,7 @@ function LeadForm({
               email: payload.email as string,
               phone: payload.phone as string,
             });
+            trackOpenAiAppointmentScheduled();
             return;
           }
         } catch {
