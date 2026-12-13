@@ -14,14 +14,10 @@ export const BOOKING_HREF = BOOKING_LINK || "#book";
 
 /**
  * WhatsApp number in international format, digits only (e.g. "6584446582").
- * Empty = not wired yet; falls back to "#book".
- *
- * Note: the site already uses +65 8444 6582 for WhatsApp elsewhere
- * (case-study pages, components/maps-fix). Left empty here per the build
- * spec ("never invent a link") — set this to "6584446582" if that's the
- * number to use for this offer too.
+ * Same number the site already uses elsewhere (case-study pages,
+ * components/maps-fix): +65 8444 6582.
  */
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "6584446582";
 export const WHATSAPP_MESSAGE = "AUTHORITY";
 export const WHATSAPP_HREF = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
