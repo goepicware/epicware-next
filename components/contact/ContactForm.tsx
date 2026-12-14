@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { createLeadTransactionId, trackGoogleAdsLead, GOOGLE_ADS_CONTACT_LABEL } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 
 // Contact Us stays on its own conversion label (GOOGLE_ADS_CONTACT_LABEL) —
@@ -89,6 +90,7 @@ export default function ContactForm() {
         email: form.email,
         phone: form.phone,
       });
+      trackOpenAiAppointmentScheduled();
 
       setStatus("success");
       setForm({ fullName: "", phone: "+65 ", email: "", companyName: "", industry: "", revenueRange: "", outlets: "", interestedIn: "" });

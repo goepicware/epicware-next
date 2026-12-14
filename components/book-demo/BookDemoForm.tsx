@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/meta-tracking";
 import { SERVICES } from "@/lib/site/services";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 
 const INDUSTRIES = [
@@ -158,6 +159,7 @@ export default function BookDemoForm({
         email: formData.email,
         phone: formData.phone,
       });
+      trackOpenAiAppointmentScheduled();
       setStatus("success");
       setFormData({ fullName: "", phone: "", email: "", companyName: "", industry: "", country: "", revenueRange: "", outlets: "", interests: [] });
     } catch {

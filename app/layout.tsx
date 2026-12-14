@@ -51,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://www.clarity.ms" />
         <link rel="preconnect" href="https://scripts.clarity.ms" />
         <link rel="preconnect" href="https://connect.facebook.net" />
+        <link rel="preconnect" href="https://bzrcdn.openai.com" />
       </head>
       <body className="font-sans antialiased">
         {/* Meta Pixel noscript fallback — for browsers with JS disabled */}
@@ -103,6 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             explicit pixel ID fires for every inited pixel, so trackPageView() needs no changes. */}
         <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');${process.env.NEXT_PUBLIC_META_PIXEL_ID ? `fbq('init','${process.env.NEXT_PUBLIC_META_PIXEL_ID}');` : ""}fbq('init','${LEGACY_META_PIXEL_ID}');`}
+        </Script>
+        {/* OpenAI Ads Manager Pixel */}
+        <Script id="openai-ads-pixel" strategy="afterInteractive">
+          {`!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qc9zxPE686qnPVhBJzUQWq"});`}
         </Script>
       </body>
     </html>

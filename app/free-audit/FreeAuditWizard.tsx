@@ -14,6 +14,7 @@ import StepLocation from "./StepLocation";
 import type { GBPSnapshot, EnrichedKeyword } from "./types";
 import { trackEvent } from "@/lib/meta-tracking";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 import { AUDIT_COUNTRIES, type AuditCountryId } from "./countries";
 
@@ -690,6 +691,7 @@ export default function FreeAuditWizard() {
             email: payload.email as string,
             phone: payload.phone as string,
           });
+          trackOpenAiAppointmentScheduled();
           return;
         }
       } catch {

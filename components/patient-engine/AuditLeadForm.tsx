@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { trackEvent } from "@/lib/meta-tracking";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 
 /**
@@ -72,6 +73,7 @@ export default function AuditLeadForm() {
             email: payload.email as string,
             phone: payload.phone as string,
           });
+          trackOpenAiAppointmentScheduled();
           return;
         }
       } catch {

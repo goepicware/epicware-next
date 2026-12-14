@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createLeadTransactionId, trackGoogleAdsLead } from "@/lib/tracking/google-ads";
+import { trackOpenAiAppointmentScheduled } from "@/lib/tracking/openai-ads";
 import { getStoredClickIds } from "@/lib/tracking/click-ids";
 
 const FORM_ID = "1iTvX81N9ctpHWxvvPKU";
@@ -46,6 +47,7 @@ export default function LeadstackForm() {
       // Navigation (if any) happens from onComplete, after Google's own
       // event_callback fires or a 1s timeout, whichever is first — never
       // before, so the conversion beacon isn't cut off by the redirect.
+      trackOpenAiAppointmentScheduled();
       trackGoogleAdsLead({
         transactionId: createLeadTransactionId(),
         leadType: "ai-visibility-audit",
