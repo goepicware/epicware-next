@@ -118,6 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: pageDate("/blog"), changeFrequency: "weekly", priority: 0.8 },
 
     // Guides
+    { url: `${BASE}/resources/guides/claude-workflows-for-local-seo`, lastModified: pageDate("/resources/guides/claude-workflows-for-local-seo"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/resources/guides/restaurant-digital-growth-guide`, lastModified: pageDate("/resources/guides/restaurant-digital-growth-guide"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/resources/guides/local-business-playbook-2026`, lastModified: pageDate("/resources/guides/local-business-playbook-2026"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/resources/guides/bad-review-removal-guide`, lastModified: pageDate("/resources/guides/bad-review-removal-guide"), changeFrequency: "monthly", priority: 0.75 },
