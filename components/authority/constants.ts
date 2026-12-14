@@ -3,16 +3,6 @@
 // stay free of hardcoded values. See each constant's comment for TODOs.
 
 /**
- * Where "Book a free strategy call" buttons go. Empty = not wired yet;
- * buttons fall back to "#book" (the on-page final CTA) so the page never
- * ships a dead/invented link. Set this before running ads — until then,
- * every "Book a free strategy call" click fires a Lead event even though
- * it only scrolls the page, which will inflate/pollute Lead counts.
- */
-export const BOOKING_LINK = "";
-export const BOOKING_HREF = BOOKING_LINK || "#book";
-
-/**
  * WhatsApp number in international format, digits only (e.g. "6584446582").
  * Same number the site already uses elsewhere (case-study pages,
  * components/maps-fix): +65 8444 6582.
@@ -22,6 +12,15 @@ export const WHATSAPP_MESSAGE = "AUTHORITY";
 export const WHATSAPP_HREF = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
   : "#book";
+
+/**
+ * Where "Book a free strategy call" buttons go. Empty = the AtomOS booking
+ * form isn't created yet, so buttons fall back to WhatsApp — a real,
+ * working lead channel — instead of a dead "#book" self-link. Set this to
+ * the AtomOS form URL once it exists.
+ */
+export const BOOKING_LINK = "";
+export const BOOKING_HREF = BOOKING_LINK || WHATSAPP_HREF;
 
 /** Walkthrough video embed URL (YouTube/Vimeo/Loom-style embed URL). Empty = show the placeholder. */
 export const VIDEO_URL = "";
