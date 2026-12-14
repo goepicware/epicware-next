@@ -1,6 +1,6 @@
 import { PROOF } from "@/lib/site/proof";
 import BookingButton from "./BookingButton";
-import { VIDEO_URL } from "./constants";
+import { VIDEO_URL, DECK_EMBED_URL } from "./constants";
 
 export default function Hero() {
   return (
@@ -45,6 +45,15 @@ export default function Hero() {
                 title="Epicware Authority plan walkthrough"
                 className="absolute inset-0 w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : DECK_EMBED_URL ? (
+              <iframe
+                loading="lazy"
+                src={DECK_EMBED_URL}
+                title="Epicware Authority Plan — full deck"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="fullscreen"
                 allowFullScreen
               />
             ) : (

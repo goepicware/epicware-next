@@ -22,8 +22,15 @@ export const WHATSAPP_HREF = WHATSAPP_NUMBER
 export const BOOKING_LINK = "";
 export const BOOKING_HREF = BOOKING_LINK || WHATSAPP_HREF;
 
-/** Walkthrough video embed URL (YouTube/Vimeo/Loom-style embed URL). Empty = show the placeholder. */
+/** Walkthrough video embed URL (YouTube/Vimeo/Loom-style embed URL). Empty = fall back to DECK_EMBED_URL, then the placeholder. */
 export const VIDEO_URL = "";
+
+/**
+ * Public, view-only embed URL for the "Epicware Authority Plan" Canva sales
+ * deck (shared as "Anyone with the link can view"). Shown in the hero in
+ * place of a walkthrough video until a real video exists.
+ */
+export const DECK_EMBED_URL = "https://www.canva.com/design/DAHdceaTPqM/3EmUoMwDrDlxk2T0kV9NjQ/view?embed";
 
 export interface ProofScreenshot {
   /** Public path, e.g. "/authority/grid-scan.png" */
