@@ -32,6 +32,8 @@ const articleSchema = {
   description:
     "How we got a Changi rooftop restaurant recommended #1 on ChatGPT, Gemini and Google AI Overview — from zero mentions — in 19 hours. Verified on camera.",
   datePublished: "2026-12-12",
+  dateModified: "2026-12-12",
+  image: { "@type": "ImageObject", url: "https://www.epicware.ai/assets/HeroBanner-og.jpg", width: 1448, height: 1086 },
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   url: "https://www.epicware.ai/case-studies/restaurant-ai-search-visibility-changi-singapore",
