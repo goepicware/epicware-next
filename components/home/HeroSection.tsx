@@ -77,7 +77,7 @@ export default function HeroSection() {
         >
           {playing ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${VSL_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+              src={`https://www.youtube-nocookie.com/embed/${VSL_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1`}
               title="The Epicware 360° Visibility System — how established businesses get found, get trusted and get chosen"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
@@ -92,7 +92,7 @@ export default function HeroSection() {
               className="absolute inset-0 w-full h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
             >
               <Image
-                src={`https://img.youtube.com/vi/${VSL_VIDEO_ID}/maxresdefault.jpg`}
+                src="/assets/vsl-cover.jpg"
                 alt="Vignesh, founder of Epicware, introducing the Epicware 360° Visibility System"
                 fill
                 sizes="(max-width: 960px) 100vw, 960px"
