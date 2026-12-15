@@ -37,29 +37,32 @@ export default function HeroSection() {
 
       <div className="mx-auto max-w-4xl px-6 pt-28 pb-20 text-center relative z-10">
 
-        <p
-          className="hero-fade-up font-semibold text-primary mb-3"
-          style={{ fontSize: "1.05rem", animationDelay: "0ms" }}
+        <div
+          className="hero-fade-up inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklch,var(--secondary)_25%,transparent)] bg-[color-mix(in_oklch,var(--secondary)_8%,transparent)] px-4 py-1.5 mb-6"
+          style={{ animationDelay: "0ms" }}
         >
-          Get Found on Google. Get Cited by AI. Get Chosen Every Time.
-        </p>
+          <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
+          <span className="text-[0.75rem] font-bold uppercase tracking-wide text-secondary">
+            Get Found on Google. Get Cited by AI. Get Chosen Every Time.
+          </span>
+        </div>
 
         <h1
-          className="hero-fade-up font-bold text-gray-950 leading-[1.1] tracking-[-0.035em] mb-4"
+          className="hero-fade-up font-bold text-gray-950 leading-[1.1] tracking-[-0.035em] mb-5"
           style={{ fontSize: "clamp(2.3rem, 4.2vw, 3.4rem)", animationDelay: "40ms" }}
         >
           AI-Powered Digital Marketing Agency in Singapore
         </h1>
 
         <p
-          className="hero-fade-up text-[1.2rem] font-medium text-gray-700 mb-5"
+          className="hero-fade-up text-[1.075rem] leading-[1.7] text-gray-600 max-w-xl mx-auto mb-2"
           style={{ animationDelay: "80ms" }}
         >
           You&apos;ve built a great business. Let&apos;s help more customers discover it.
         </p>
 
         <p
-          className="hero-fade-up text-[1.075rem] leading-[1.75] text-gray-500 mb-10 max-w-2xl mx-auto"
+          className="hero-fade-up text-[1rem] leading-[1.75] text-gray-500 mb-10 max-w-2xl mx-auto"
           style={{ animationDelay: "120ms" }}
         >
           From dominating Google Maps to getting recommended by ChatGPT and Gemini, Epicware
