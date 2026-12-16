@@ -28,7 +28,7 @@ const schema = {
   "@type": "Article",
   "headline": "What Counts as a Good Google Rating in Singapore?",
   "description": DESCRIPTION,
-  "datePublished": "2027-01-05",
+  "datePublished": "2026-12-16",
   "author": { "@type": "Person", "name": "Vignesh", "url": "https://www.epicware.ai" },
   "publisher": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "url": CANONICAL
@@ -45,7 +45,7 @@ export default function Post() {
       h1="What Counts as a Good Google Rating in Singapore?"
       author="Vignesh"
       authorRole="Founder, Epicware"
-      publishDate="Jan 2027"
+      publishDate="Dec 2026"
       readTime="10 min read"
       intro={
         <>

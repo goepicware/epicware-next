@@ -30,6 +30,15 @@ const CATEGORY_COLORS: Record<string, string> = {
   "DIGITAL MARKETING": "bg-indigo-500/10 text-indigo-700 border-indigo-500/20",
 };
 
+const NEW_POST_WINDOW_DAYS = 60;
+
+function isRecentPost(dateLabel: string): boolean {
+  const parsed = new Date(`1 ${dateLabel}`);
+  if (Number.isNaN(parsed.getTime())) return false;
+  const ageDays = (Date.now() - parsed.getTime()) / (1000 * 60 * 60 * 24);
+  return ageDays >= 0 && ageDays <= NEW_POST_WINDOW_DAYS;
+}
+
 const posts = [
   {
     title: "Cost Per Review: Spot an Overpriced Reputation Package",
@@ -38,9 +47,8 @@ const posts = [
     href: "/blog/cost-per-review-spot-an-overpriced-reputation-package",
     image: "/assets/blog/cost-per-review-spot-an-overpriced-reputation-package/hero-calculator-financial-papers-desk.jpg",
     category: "REPUTATION MANAGEMENT",
-    date: "Jan 2027",
+    date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "buy",
   },
   {
@@ -50,9 +58,8 @@ const posts = [
     href: "/blog/what-counts-as-a-good-google-rating-in-singapore",
     image: "/assets/blog/what-counts-as-a-good-google-rating-in-singapore/hero-cafe-storefront-tree-lined-street.jpg",
     category: "REVIEW MANAGEMENT",
-    date: "Jan 2027",
+    date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -64,7 +71,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -76,7 +82,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Dec 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -88,7 +93,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -100,7 +104,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Dec 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -112,7 +115,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -124,7 +126,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Nov 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -136,7 +137,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Nov 2026",
     readTime: "13 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -148,7 +148,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Nov 2026",
     readTime: "12 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -160,7 +159,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Dec 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -172,7 +170,6 @@ const posts = [
     category: "REVIEW POLICY",
     date: "Nov 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -184,7 +181,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Nov 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -196,7 +192,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Nov 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -208,7 +203,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Nov 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -220,7 +214,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Nov 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -232,7 +225,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Nov 2026",
     readTime: "12 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -244,7 +236,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Oct 2026",
     readTime: "9 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -256,7 +247,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Oct 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -268,7 +258,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Oct 2026",
     readTime: "9 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -280,7 +269,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Oct 2026",
     readTime: "10 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -292,7 +280,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Sep 2026",
     readTime: "14 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -304,7 +291,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Aug 2026",
     readTime: "15 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -316,7 +302,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Aug 2026",
     readTime: "19 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -328,7 +313,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Aug 2026",
     readTime: "14 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -340,7 +324,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Jul 2026",
     readTime: "13 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -352,7 +335,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jul 2026",
     readTime: "15 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -364,7 +346,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jul 2026",
     readTime: "11 min",
-    isNew: true,
     moment: "buy",
   },
   {
@@ -376,7 +357,6 @@ const posts = [
     category: "AI SEARCH VISIBILITY",
     date: "Jul 2026",
     readTime: "8 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -388,7 +368,6 @@ const posts = [
     category: "GBP OPTIMISATION",
     date: "Jul 2026",
     readTime: "9 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -400,7 +379,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Jul 2026",
     readTime: "7 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -412,7 +390,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "7 min",
-    isNew: true,
     moment: "buy",
   },
   {
@@ -424,7 +401,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Jun 2026",
     readTime: "8 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -436,7 +412,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "9 min",
-    isNew: true,
     moment: "buy",
   },
   {
@@ -448,7 +423,6 @@ const posts = [
     category: "REPUTATION MANAGEMENT",
     date: "Jun 2026",
     readTime: "8 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -460,7 +434,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "7 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -472,7 +445,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "6 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -484,7 +456,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "6 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -496,7 +467,6 @@ const posts = [
     category: "REVIEW POLICY",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: true,
     moment: "know",
   },
   {
@@ -508,7 +478,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "8 min",
-    isNew: true,
     moment: "do",
   },
   {
@@ -520,7 +489,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "6 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -532,7 +500,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Jun 2026",
     readTime: "7 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -544,7 +511,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -556,7 +522,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -568,7 +533,6 @@ const posts = [
     category: "REVIEW GENERATION",
     date: "Jun 2026",
     readTime: "4 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -580,7 +544,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -592,7 +555,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -604,7 +566,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -615,7 +576,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -627,7 +587,6 @@ const posts = [
     category: "REVIEW POLICY",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -639,7 +598,6 @@ const posts = [
     category: "REVIEW POLICY",
     date: "Jun 2026",
     readTime: "4 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -651,7 +609,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "4 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -662,7 +619,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "3 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -674,7 +630,6 @@ const posts = [
     category: "LOCAL SEO",
     date: "Jun 2026",
     readTime: "4 min",
-    isNew: false,
     moment: "know",
   },
   {
@@ -686,7 +641,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "do",
   },
   {
@@ -698,7 +652,6 @@ const posts = [
     category: "REVIEW MANAGEMENT",
     date: "Jun 2026",
     readTime: "5 min",
-    isNew: false,
     moment: "buy",
   },
 ];
@@ -771,7 +724,7 @@ export default function BlogHubPage() {
             <div className="p-7 lg:p-8">
               {/* Meta chips */}
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                {featured.isNew && (
+                {isRecentPost(featured.date) && (
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-widest bg-primary text-white">
                     NEW
                   </span>
@@ -818,7 +771,7 @@ export default function BlogHubPage() {
                 <div className="p-5">
                   {/* Meta chips */}
                   <div className="flex flex-wrap items-center gap-2 mb-3">
-                    {post.isNew && (
+                    {isRecentPost(post.date) && (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-widest bg-primary text-white">
                         NEW
                       </span>
