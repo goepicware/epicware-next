@@ -470,7 +470,7 @@ export default function RestaurantAISearchVisibilityCaseStudyPage() {
               Live screenshots from the &ldquo;after&rdquo; test, taken 18 Nov 2026. The restaurant&rsquo;s name and
               address are blurred throughout, consistent with the disclosure above.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <Figure
                 src="ai-recommendation-google-ai-overview.png"
                 w={1467}
@@ -498,11 +498,41 @@ export default function RestaurantAISearchVisibilityCaseStudyPage() {
           {/* Shorts proof video */}
           <div className="mb-16">
             <h3 className="font-display font-bold text-foreground text-xl mb-5">Watch It Happen</h3>
-            <p className="text-xs text-muted-foreground italic mb-5">
-              The full before-and-after, screen-recorded unedited — same incognito test, same Singapore time on
-              screen.
-            </p>
-            <ShortsEmbed />
+            <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 items-center">
+              <ShortsEmbed />
+              <div>
+                <p className="text-[15px] leading-relaxed text-foreground/90 mb-6">
+                  The full before-and-after, screen-recorded unedited — same incognito test, same Singapore time on
+                  screen, same three platforms.
+                </p>
+                <ul className="space-y-3 mb-7">
+                  <li className="flex items-start gap-3 bg-card border border-border/60 rounded-xl px-5 py-4">
+                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span className="text-[15px] text-foreground/90">
+                      The exact search, before: zero mentions on ChatGPT, Gemini or Google AI Overview
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 bg-card border border-border/60 rounded-xl px-5 py-4">
+                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span className="text-[15px] text-foreground/90">
+                      The same search, 19 hours later: #1 on all three AI platforms
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 bg-card border border-border/60 rounded-xl px-5 py-4">
+                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span className="text-[15px] text-foreground/90">
+                      What changed in between — explained in under a minute
+                    </span>
+                  </li>
+                </ul>
+                <Button asChild className="bg-foreground hover:bg-foreground/90 text-background h-12 px-7 rounded-full font-semibold">
+                  <Link href="/free-audit" className="flex items-center gap-2 w-fit">
+                    Get Your Free AI Visibility Audit
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
           </div>
 
           <CtaBanner
