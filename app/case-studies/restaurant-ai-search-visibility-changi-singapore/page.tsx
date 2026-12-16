@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import ShortsEmbed from "./ShortsEmbed";
 
 export const metadata: Metadata = {
   title: "Restaurant AI Search Visibility Case Study Singapore",
@@ -492,6 +493,16 @@ export default function RestaurantAISearchVisibilityCaseStudyPage() {
                 caption="#1 top pick — ChatGPT"
               />
             </div>
+          </div>
+
+          {/* Shorts proof video */}
+          <div className="mb-16">
+            <h3 className="font-display font-bold text-foreground text-xl mb-5">Watch It Happen</h3>
+            <p className="text-xs text-muted-foreground italic mb-5">
+              The full before-and-after, screen-recorded unedited — same incognito test, same Singapore time on
+              screen.
+            </p>
+            <ShortsEmbed />
           </div>
 
           <CtaBanner
