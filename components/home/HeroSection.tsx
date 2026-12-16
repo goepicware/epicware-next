@@ -98,11 +98,13 @@ export default function HeroSection() {
         events: {
           onReady: () => {
             if (!wrapperRef.current) return;
+            playerRef.current?.mute();
             observer = new IntersectionObserver(
               (entries) => {
                 entries.forEach((entry) => {
                   if (!playerRef.current) return;
                   if (entry.isIntersecting) {
+                    playerRef.current.mute();
                     playerRef.current.playVideo();
                     if (!hasStartedRef.current) {
                       hasStartedRef.current = true;

@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
               // CSP's XSS mitigation meaningful. unsafe-inline stays for now: Next.js's own
               // hydration bootstrap script is unnamed/un-nonced, so removing it needs a
               // nonce-based middleware setup first, not a one-line change.
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://maps.googleapis.com",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://maps.googleapis.com https://www.youtube.com https://s.ytimg.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self'",
