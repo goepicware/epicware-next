@@ -32,6 +32,78 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const posts = [
   {
+    title: "Cost Per Review: Spot an Overpriced Reputation Package",
+    summary:
+      "Reputation management packages are hard to compare. One number shows if the fee is fair: cost per review across retainers, staff time and incentives.",
+    href: "/blog/cost-per-review-spot-an-overpriced-reputation-package",
+    image: "/assets/blog/cost-per-review-spot-an-overpriced-reputation-package/hero-calculator-financial-papers-desk.jpg",
+    category: "REPUTATION MANAGEMENT",
+    date: "Jan 2027",
+    readTime: "10 min",
+    isNew: true,
+    moment: "buy",
+  },
+  {
+    title: "What Counts as a Good Google Rating in Singapore?",
+    summary:
+      "A 4.2 rating is not a crisis. How Google rating expectations differ by category in Singapore, and how to benchmark against local competitors.",
+    href: "/blog/what-counts-as-a-good-google-rating-in-singapore",
+    image: "/assets/blog/what-counts-as-a-good-google-rating-in-singapore/hero-cafe-storefront-tree-lined-street.jpg",
+    category: "REVIEW MANAGEMENT",
+    date: "Jan 2027",
+    readTime: "10 min",
+    isNew: true,
+    moment: "know",
+  },
+  {
+    title: "Three Google Business Profile Numbers That Predict Walk-Ins",
+    summary:
+      "Most Google Business Profile metrics are context, not outcomes. The three numbers that track real demand, and what fix each one points to.",
+    href: "/blog/three-google-business-profile-numbers-that-predict-walk-ins",
+    image: "/assets/blog/three-google-business-profile-numbers-that-predict-walk-ins/hero-laptop-business-graph-dashboard.jpg",
+    category: "GBP OPTIMISATION",
+    date: "Dec 2026",
+    readTime: "10 min",
+    isNew: true,
+    moment: "know",
+  },
+  {
+    title: "Google AI Mode and AI Overviews: Where Local Clicks Go",
+    summary:
+      "AI Mode and AI Overviews now answer local commercial queries above the Map Pack. What that does to clicks, and how to earn the answer.",
+    href: "/blog/when-google-answers-before-it-maps-local-clicks-at-risk",
+    image: "/assets/blog/when-google-answers-before-it-maps-local-clicks-at-risk/hero-person-maps-smartphone.jpg",
+    category: "AI SEARCH VISIBILITY",
+    date: "Dec 2026",
+    readTime: "11 min",
+    isNew: true,
+    moment: "know",
+  },
+  {
+    title: "How a 3.7 Star Business Reaches 4.3 Stars in 90 Days",
+    summary:
+      "The maths behind rating recovery: how a 180-review outlet at 3.7 stars gets to 4.3 in 90 days, without a single fake review.",
+    href: "/blog/how-a-37-star-business-reaches-43-stars-in-90-days",
+    image: "/assets/blog/how-a-37-star-business-reaches-43-stars-in-90-days/hero-cashier-handing-bag-cafe.jpg",
+    category: "REVIEW GENERATION",
+    date: "Dec 2026",
+    readTime: "10 min",
+    isNew: true,
+    moment: "do",
+  },
+  {
+    title: "Moving or Renaming? When to Edit a Google Business Profile",
+    summary:
+      "Moved, renamed or rebranded? When to edit your Google Business Profile instead of starting over, and how to protect reviews and profile age.",
+    href: "/blog/moving-or-renaming-when-to-edit-a-google-business-profile",
+    image: "/assets/blog/moving-or-renaming-when-to-edit-a-google-business-profile/hero-modern-storefront-sign.jpg",
+    category: "GBP OPTIMISATION",
+    date: "Dec 2026",
+    readTime: "11 min",
+    isNew: true,
+    moment: "do",
+  },
+  {
     title: "Claim Your Business on ChatGPT: A Singapore Guide",
     summary:
       "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and it isn't only for the U.S. What Singapore SMBs should check, and what actually earns a recommendation.",
