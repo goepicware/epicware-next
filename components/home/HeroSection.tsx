@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { PROOF } from "@/lib/site/proof";
 
 /** youtu.be/oM9e7aeJt_s — founder-led VSL. Swap this id to update the video. */
@@ -12,7 +12,24 @@ const VSL_VIDEO_ID = "oM9e7aeJt_s";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    YT?: typeof YT;
+    onYouTubeIframeAPIReady?: () => void;
   }
+}
+
+namespace YT {
+  export class Player {
+    constructor(element: HTMLElement, options: Record<string, unknown>) {
+      void element;
+      void options;
+    }
+    playVideo(): void {}
+    pauseVideo(): void {}
+    mute(): void {}
+    unMute(): void {}
+    destroy(): void {}
+  }
+  export const PlayerState = { PLAYING: 1 };
 }
 
 function trackHeroEvent(eventName: string) {
@@ -24,11 +41,114 @@ function trackHeroEvent(eventName: string) {
   }
 }
 
-export default function HeroSection() {
-  const [playing, setPlaying] = useState(false);
+/** Loads the YouTube IFrame API once per page, resolving when window.YT.Player is ready. */
+function loadYouTubeIframeApi(): Promise<void> {
+  return new Promise((resolve) => {
+    if (window.YT?.Player) {
+      resolve();
+      return;
+    }
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousCallback?.();
+      resolve();
+    };
+    if (!document.getElementById("youtube-iframe-api")) {
+      const tag = document.createElement("script");
+      tag.id = "youtube-iframe-api";
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    }
+  });
+}
 
-  function handlePlay() {
-    setPlaying(true);
+export default function HeroSection() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const playerSlotRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<InstanceType<typeof YT.Player> | null>(null);
+  const hasStartedRef = useRef(false);
+
+  const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [reducedMotionFallback, setReducedMotionFallback] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      setReducedMotionFallback(true);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    let cancelled = false;
+
+    loadYouTubeIframeApi().then(() => {
+      if (cancelled || !playerSlotRef.current || !window.YT) return;
+
+      playerRef.current = new window.YT.Player(playerSlotRef.current, {
+        videoId: VSL_VIDEO_ID,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          cc_load_policy: 1,
+          playsinline: 1,
+          mute: 1,
+        },
+        events: {
+          onReady: () => {
+            if (!wrapperRef.current) return;
+            playerRef.current?.mute();
+            observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (!playerRef.current) return;
+                  if (entry.isIntersecting) {
+                    playerRef.current.mute();
+                    playerRef.current.playVideo();
+                    if (!hasStartedRef.current) {
+                      hasStartedRef.current = true;
+                      trackHeroEvent("video_autoplay_start");
+                    }
+                  } else if (hasStartedRef.current) {
+                    playerRef.current.pauseVideo();
+                  }
+                });
+              },
+              { threshold: 0.5 }
+            );
+            observer.observe(wrapperRef.current);
+          },
+          onStateChange: (event: { data: number }) => {
+            if (event.data === window.YT?.PlayerState.PLAYING) {
+              setStarted(true);
+            }
+          },
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      playerRef.current?.destroy();
+    };
+  }, []);
+
+  function toggleMute() {
+    if (!playerRef.current) return;
+    if (muted) {
+      playerRef.current.unMute();
+      setMuted(false);
+      trackHeroEvent("video_unmute");
+    } else {
+      playerRef.current.mute();
+      setMuted(true);
+    }
+  }
+
+  function handleFallbackPlay() {
+    setStarted(true);
     trackHeroEvent("video_play");
   }
 
@@ -70,52 +190,82 @@ export default function HeroSection() {
           searches into calls, bookings, and revenue.
         </p>
 
-        {/* VSL — click to load, privacy-enhanced (youtube-nocookie), space reserved to avoid layout shift */}
+        {/* VSL — autoplays muted when scrolled into view (youtube-nocookie), space reserved to avoid layout shift */}
         <div
+          ref={wrapperRef}
           className="hero-fade-up relative mx-auto w-full max-w-[960px] aspect-video rounded-[28px] overflow-hidden border border-gray-200 bg-gray-100 shadow-[0_12px_60px_rgba(0,0,0,0.14)] mb-10"
           style={{ animationDelay: "160ms" }}
         >
-          {playing ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${VSL_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1`}
-              title="The Epicware 360° Visibility System — how established businesses get found, get trusted and get chosen"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 w-full h-full border-0"
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={handlePlay}
-              aria-label="Play video: The Epicware 360° Visibility System — how established businesses get found, get trusted and get chosen"
-              className="absolute inset-0 w-full h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
-            >
-              <Image
-                src="/assets/vsl-cover.jpg"
-                alt="Vignesh, founder of Epicware, introducing the Epicware 360° Visibility System"
-                fill
-                sizes="(max-width: 960px) 100vw, 960px"
-                className="object-cover"
-                priority
-                fetchPriority="high"
+          {reducedMotionFallback ? (
+            started ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VSL_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1`}
+                title="The Epicware 360° Visibility System — how established businesses get found, get trusted and get chosen"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 w-full h-full border-0"
               />
-
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.3),transparent_55%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-white/95 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <svg
-                    className="w-6 h-6 lg:w-8 lg:h-8 text-secondary translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+            ) : (
+              <button
+                type="button"
+                onClick={handleFallbackPlay}
+                aria-label="Play video: The Epicware 360° Visibility System — how established businesses get found, get trusted and get chosen"
+                className="absolute inset-0 w-full h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+              >
+                <Image
+                  src="/assets/vsl-cover.jpg"
+                  alt="Vignesh, founder of Epicware, introducing the Epicware 360° Visibility System"
+                  fill
+                  sizes="(max-width: 960px) 100vw, 960px"
+                  className="object-cover"
+                  priority
+                  fetchPriority="high"
+                />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.3),transparent_55%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-white/95 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <svg
+                      className="w-6 h-6 lg:w-8 lg:h-8 text-secondary translate-x-0.5"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
                 </div>
+              </button>
+            )
+          ) : (
+            <>
+              <div ref={playerSlotRef} className="absolute inset-0 w-full h-full" />
+
+              <div
+                className={`absolute inset-0 transition-opacity duration-500 ${started ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+              >
+                <Image
+                  src="/assets/vsl-cover.jpg"
+                  alt="Vignesh, founder of Epicware, introducing the Epicware 360° Visibility System"
+                  fill
+                  sizes="(max-width: 960px) 100vw, 960px"
+                  className="object-cover"
+                  priority
+                  fetchPriority="high"
+                />
               </div>
-            </button>
+
+              {started && (
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? "Unmute video" : "Mute video"}
+                  className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                </button>
+              )}
+            </>
           )}
         </div>
 
