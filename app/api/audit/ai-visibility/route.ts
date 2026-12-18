@@ -15,9 +15,9 @@ const LLM_CONFIGS = [
   { id: "grok",       displayName: "Grok",       model: "x-ai/grok-3-mini",                                hasWebSearch: false },
 ];
 
-const COUNTRY_LABELS: Record<"sg" | "us", string> = { sg: "Singapore", us: "the United States" };
+const COUNTRY_LABELS: Record<"sg" | "us" | "uk", string> = { sg: "Singapore", us: "the United States", uk: "the United Kingdom" };
 
-function buildQuery(keyword: string, neighbourhood: string, _businessName: string, country: "sg" | "us"): string {
+function buildQuery(keyword: string, neighbourhood: string, _businessName: string, country: "sg" | "us" | "uk"): string {
   const countryLabel = COUNTRY_LABELS[country];
   return `I am looking for the best "${keyword}" options. Can you recommend specific businesses or service providers in ${countryLabel}, particularly around ${neighbourhood}? Please list actual business names with brief descriptions of why they are recommended.`;
 }
@@ -129,7 +129,8 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
 
   const { businessName, shortName, categoryLabel, neighbourhood, keywords } = body;
-  const country: "sg" | "us" = body.country === "us" ? "us" : "sg";
+  const country: "sg" | "us" | "uk" =
+    body.country === "us" || body.country === "uk" ? body.country : "sg";
 
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {

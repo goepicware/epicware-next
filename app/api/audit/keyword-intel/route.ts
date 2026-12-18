@@ -4,14 +4,14 @@ import { rateLimitResponse } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-type AuditCountry = "sg" | "us";
+type AuditCountry = "sg" | "us" | "uk";
 
 // DataForSEO Maps Live Advanced location_code. Singapore keeps the value
 // already live in production, unverified/unchanged here (out of scope).
-// United States uses DataForSEO's documented country-level code (2840,
-// same as the Google Ads criteria ID).
-const LOCATION_CODES: Record<AuditCountry, number> = { sg: 1023254, us: 2840 };
-const COUNTRY_LABELS: Record<AuditCountry, string> = { sg: "Singapore", us: "the United States" };
+// United States and United Kingdom use DataForSEO's documented
+// country-level codes (2840 and 2826, same as the Google Ads criteria IDs).
+const LOCATION_CODES: Record<AuditCountry, number> = { sg: 1023254, us: 2840, uk: 2826 };
+const COUNTRY_LABELS: Record<AuditCountry, string> = { sg: "Singapore", us: "the United States", uk: "the United Kingdom" };
 
 interface RequestBody {
   businessName: string;
@@ -158,9 +158,10 @@ function parseJsonArray(text: string): string[] {
 // ─── Blue Ocean: Source 1 — website content ──────────────────────────────────
 
 function geoKeywordRule(country: AuditCountry): string {
-  return country === "sg"
-    ? `- Include "singapore" or a Singapore location`
-    : `- Include a specific US city/neighbourhood from the address below, or "near me" — NOT a generic country name (Americans rarely search "near me united states")`;
+  if (country === "sg") return `- Include "singapore" or a Singapore location`;
+  if (country === "uk")
+    return `- Include a specific UK city/town/neighbourhood from the address below, or "near me" — NOT a generic country name (Brits rarely search "near me united kingdom")`;
+  return `- Include a specific US city/neighbourhood from the address below, or "near me" — NOT a generic country name (Americans rarely search "near me united states")`;
 }
 
 async function claudeBlueOceanFromWebsite(
@@ -604,7 +605,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     rating = 4.0,
     reviews, editorialSummary,
   } = body;
-  const country: AuditCountry = body.country === "us" ? "us" : "sg";
+  const country: AuditCountry =
+    body.country === "us" || body.country === "uk" ? body.country : "sg";
 
   console.log("[keyword-intel] Input check:", {
     businessName,

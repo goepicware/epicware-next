@@ -5,9 +5,9 @@ const PLACES_API = "https://maps.googleapis.com/maps/api/place";
 const SG_CENTER = "1.3521,103.8198";
 
 // No single center+radius usefully biases a Text Search across a country the
-// size of the US, so the US path relies on the query text alone (the
+// size of the US or UK, so those paths rely on the query text alone (the
 // extracted name + any address fragment already in the share URL).
-type AuditCountry = "sg" | "us";
+type AuditCountry = "sg" | "us" | "uk";
 
 function formatCategory(raw: string) {
   return raw.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -71,7 +71,8 @@ export async function POST(req: NextRequest) {
   if (!url) {
     return NextResponse.json({ error: "No URL provided" }, { status: 400 });
   }
-  const country: AuditCountry = body.country === "us" ? "us" : "sg";
+  const country: AuditCountry =
+    body.country === "us" || body.country === "uk" ? body.country : "sg";
 
   // Step 1 — follow redirects to get the final URL
   let finalUrl = url;
