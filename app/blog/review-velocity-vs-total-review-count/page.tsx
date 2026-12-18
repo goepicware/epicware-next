@@ -108,6 +108,7 @@ export default function Post() {
         { title: "How Many Google Reviews Do You Need to Compete Locally?", href: "/blog/how-many-google-reviews-do-you-need-to-compete-locally" },
         { title: "Google Maps Ranking Factors Explained", href: "/blog/google-maps-ranking-factors" },
         { title: "Google Reviews Strategy: 90-Day Plan", href: "/blog/google-reviews-strategy" },
+        { title: "How a 3.7 Star Business Reaches 4.3 Stars in 90 Days", href: "/blog/how-a-37-star-business-reaches-43-stars-in-90-days" },
       ]}
     />
   );

@@ -572,6 +572,7 @@ export default function Post() {
           { title: "Manage Multiple Google Business Profiles", href: "/use-cases/manage-multiple-gbp-locations" },
           { title: "GBP Category Optimisation Singapore", href: "/locations/singapore/google-business-profile" },
           { title: "Clinic Owners: 2–4 Week Checklist to Change Google Categories Safely", href: "/blog/clinic-google-categories" },
+          { title: "Moving or Renaming? When to Edit a Google Business Profile", href: "/blog/moving-or-renaming-when-to-edit-a-google-business-profile" },
         ]}
       />
     </>
