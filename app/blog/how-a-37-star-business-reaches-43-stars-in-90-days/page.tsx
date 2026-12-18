@@ -131,7 +131,7 @@ export default function Post() {
           <p>The compliance line settled, recovery now depends on what you measure each week. The headline average is the last number to move and the least useful to watch. Track four inputs instead.</p>
           <p><strong>Star sum and review count, separately.</strong> The average hides both. The formula runs on the raw sums, so 666 stars across 180 reviews is the figure to update, not 3.7.</p>
           <p><strong>New reviews by star rating, every week.</strong> A run of one and two star arrivals surfaces here weeks before it drags the average down, which gives you time to act.</p>
-          <p><strong>Requests sent and completion rate.</strong> Read together, these separate a loop that is not asking enough from one asking at the wrong moment or on the wrong channel. A sound <Link href="/reputation-management-singapore/review-generation">review request flow</Link> makes the rate measurable rather than assumed.</p>
+          <p><strong>Requests sent and completion rate.</strong> Read together, these separate a loop that is not asking enough from one asking at the wrong moment or on the wrong channel. A sound <Link href="/services/review-management#review-generation">review request flow</Link> makes the rate measurable rather than assumed.</p>
           <p><strong>Count of the named complaint in the newest 15 reviews.</strong> This is the leading indicator that the Phase 2 fix is still holding under real volume.</p>
           <p>Those four are measured against your weekly run rate: reviews still needed divided by weeks remaining. Two consecutive weeks below it is the trigger to move to the next section.</p>
 
@@ -146,7 +146,7 @@ export default function Post() {
           <p>If the arithmetic says your volume cannot carry the target, move the target and keep the method. And when you shortlist reputation management providers in Singapore, ask how each one decides who gets asked. That single question separates a compliant loop from an exposure.</p>
         </>
       }
-      ctaHref="/reputation-management-singapore/review-generation"
+      ctaHref="/services/review-management#review-generation"
       ctaLabel="See EpicReview Review Generation"
       ctaContext="EpicReview automates the request loop in Phase 3 — sending, tracking and reporting review requests at the moment of satisfaction — so the arithmetic in this guide runs on autopilot instead of a sticky note."
       relatedPosts={[
