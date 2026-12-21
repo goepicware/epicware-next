@@ -55,6 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/locations/singapore/local-seo`, lastModified: pageDate("/locations/singapore/local-seo"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/locations/singapore/google-business-profile`, lastModified: pageDate("/locations/singapore/google-business-profile"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/locations/singapore/ai-search-visibility`, lastModified: pageDate("/locations/singapore/ai-search-visibility"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/locations/singapore/ai-search-visibility/aeo`, lastModified: pageDate("/locations/singapore/ai-search-visibility/aeo"), changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE}/locations/singapore/ai-search-visibility/geo`, lastModified: pageDate("/locations/singapore/ai-search-visibility/geo"), changeFrequency: "monthly", priority: 0.75 },
 
     // Products
     { url: `${BASE}/products`, lastModified: pageDate("/products"), changeFrequency: "monthly", priority: 0.9 },

@@ -87,9 +87,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       "AEO, GEO, and AI citation building so your business appears in ChatGPT, Gemini, and Google AI Overviews.",
     subFeatures: [
-      { slug: "aeo", name: "Answer Engine Optimisation", currentUrl: "/ai-search-visibility-singapore/aeo" },
       { slug: "ai-citation-building", name: "AI Citation Building", currentUrl: "/ai-search-visibility-singapore/ai-citation-building" },
-      { slug: "geo-optimisation", name: "GEO Optimisation", currentUrl: "/ai-search-visibility-singapore/geo-optimisation" },
     ],
     planKey: "domination",
     hasPage: true,
