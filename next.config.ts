@@ -124,9 +124,14 @@ const nextConfig: NextConfig = {
       { source: "/local-seo-singapore/gbp-setup", destination: "/services/google-business-profile/setup", permanent: true },
       { source: "/seo-agency-singapore", destination: "/locations/singapore/seo", permanent: true },
       { source: "/ai-search-visibility-singapore", destination: "/locations/singapore/ai-search-visibility", permanent: true },
-      { source: "/ai-search-visibility-singapore/aeo", destination: "/services/ai-search-visibility/aeo", permanent: true },
+      { source: "/ai-search-visibility-singapore/aeo", destination: "/locations/singapore/ai-search-visibility/aeo", permanent: true },
       { source: "/ai-search-visibility-singapore/ai-citation-building", destination: "/services/ai-search-visibility/ai-citation-building", permanent: true },
-      { source: "/ai-search-visibility-singapore/geo-optimisation", destination: "/services/ai-search-visibility/geo-optimisation", permanent: true },
+      { source: "/ai-search-visibility-singapore/geo-optimisation", destination: "/locations/singapore/ai-search-visibility/geo", permanent: true },
+      // The two old /services stub pages below were never finished (draft
+      // placeholders with no real copy) — superseded by the dedicated
+      // Singapore AEO/GEO pages, so old links to them land on the new pages.
+      { source: "/services/ai-search-visibility/aeo", destination: "/locations/singapore/ai-search-visibility/aeo", permanent: true },
+      { source: "/services/ai-search-visibility/geo-optimisation", destination: "/locations/singapore/ai-search-visibility/geo", permanent: true },
       { source: "/reputation-management-singapore", destination: "/locations/singapore/review-management", permanent: true },
       // Same one-hop fix as citation-building above — ai-review-response,
       // reputation-analytics, review-generation and review-widgets are
