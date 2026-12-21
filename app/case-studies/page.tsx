@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 
 const CASE_STUDIES = [
   {
+    href: "/case-studies/pet-ambulance-ai-search-visibility-singapore",
+    badge: "AI Search Visibility (GEO) · Singapore · 10 Weeks",
+    title: "How a Singapore Pet Ambulance Became the #1 Answer on ChatGPT, Gemini and Google Maps",
+    result: "8 #1 AI search placements, #1 Maps grid rank, +89% GBP interactions",
+  },
+  {
     href: "/case-studies/restaurant-ai-search-visibility-changi-singapore",
     badge: "AI Search Visibility (GEO) · Singapore · 19 Hours",
     title: "How We Got a Changi Restaurant to #1 on ChatGPT, Gemini and Google AI in Under 24 Hours",

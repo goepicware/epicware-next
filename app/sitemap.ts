@@ -132,6 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Case studies
     { url: `${BASE}/case-studies/restaurant-ai-search-visibility-changi-singapore`, lastModified: pageDate("/case-studies/restaurant-ai-search-visibility-changi-singapore"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/case-studies/pet-ambulance-ai-search-visibility-singapore`, lastModified: pageDate("/case-studies/pet-ambulance-ai-search-visibility-singapore"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/case-studies/aesthetic-clinic-seo-singapore`, lastModified: pageDate("/case-studies/aesthetic-clinic-seo-singapore"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/case-studies/restaurant-multi-outlet-growth-singapore`, lastModified: pageDate("/case-studies/restaurant-multi-outlet-growth-singapore"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/case-studies/clinic-review-growth-singapore`, lastModified: pageDate("/case-studies/clinic-review-growth-singapore"), changeFrequency: "monthly", priority: 0.7 },
