@@ -32,6 +32,13 @@ const articleSchema = {
   description:
     "How a 24/7 Singapore pet ambulance went from a profile stuck in verification to 8 #1 AI search placements and a #1 Google Maps grid rank in 10 weeks.",
   datePublished: "2026-12-21",
+  dateModified: "2026-12-21",
+  image: {
+    "@type": "ImageObject",
+    url: "https://www.epicware.ai/assets/HeroBanner-og.jpg",
+    width: 1448,
+    height: 1086,
+  },
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   url: "https://www.epicware.ai/case-studies/pet-ambulance-ai-search-visibility-singapore",
@@ -176,6 +183,9 @@ const KEY_TAKEAWAYS = [
 
 const RELATED_READING: { href: string; label: string }[] = [
   { href: "/locations/singapore/ai-search-visibility", label: "AI & GEO Visibility" },
+  { href: "/locations/singapore/ai-search-visibility/geo", label: "GEO Agency Singapore" },
+  { href: "/locations/singapore/ai-search-visibility/aeo", label: "AEO Agency Singapore" },
+  { href: "/case-studies/restaurant-ai-search-visibility-changi-singapore", label: "Changi Restaurant AI Case Study" },
   { href: "/locations/singapore/google-business-profile", label: "GBP Optimisation" },
   { href: "/locations/singapore/review-management", label: "Review Management" },
   { href: "/locations/singapore/local-seo", label: "Local SEO Services" },
