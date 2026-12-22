@@ -24,6 +24,8 @@ const schema = {
   description:
     "Ten ready-to-paste Claude prompts for GBP audits, review replies, local rank tracking, AI search visibility and reporting, built for Singapore SMBs.",
   datePublished: "2026-12-13",
+  dateModified: "2026-12-13",
+  image: { "@type": "ImageObject", url: "https://www.epicware.ai/assets/HeroBanner-og.jpg", width: 1448, height: 1086 },
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   url: "https://www.epicware.ai/resources/guides/claude-workflows-for-local-seo",

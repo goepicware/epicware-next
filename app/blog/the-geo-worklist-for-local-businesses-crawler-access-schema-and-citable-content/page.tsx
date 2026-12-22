@@ -191,6 +191,8 @@ export default function Post() {
       ctaLabel="See AI Search Visibility Tracking Singapore"
       ctaContext="Epicware audits crawler access, schema, and page copy across your whole site, and runs the recurring checks most teams forget to schedule."
       relatedPosts={[
+        { title: "Claim Your Business on ChatGPT: A Singapore Guide", href: "/blog/claim-your-business-on-chatgpt-singapore" },
+        { title: "Case Study: Restaurant AI Search Visibility in Singapore", href: "/case-studies/restaurant-ai-search-visibility-changi-singapore" },
         { title: "AI Visibility Metrics That Matter Beyond ChatGPT Hype", href: "/blog/ai-visibility-metrics-that-matter-beyond-chatgpt-hype" },
         { title: "Does ChatGPT Make Up Citations? What It Means for Your Business", href: "/blog/does-chatgpt-make-up-citations" },
         { title: "Small Businesses in Singapore: The 2026 Visibility Reality", href: "/blog/small-businesses-singapore-visibility-2026" },
