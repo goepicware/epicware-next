@@ -107,6 +107,7 @@ export default function Post() {
         { title: "Review Velocity vs Total Review Count", href: "/blog/review-velocity-vs-total-review-count" },
         { title: "Google Maps Ranking Factors Explained", href: "/blog/google-maps-ranking-factors" },
         { title: "Reviews vs Rating — What Matters More for Maps Rank?", href: "/blog/reviews-vs-rating-what-matters-more" },
+        { title: "What Counts as a Good Google Rating in Singapore?", href: "/blog/what-counts-as-a-good-google-rating-in-singapore" },
       ]}
     />
   );

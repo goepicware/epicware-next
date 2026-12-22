@@ -166,7 +166,7 @@ export default function Post() {
           <p><strong>Publish a range where fixed pricing is not realistic,</strong> and state what moves it: access difficulty, time of day, parts required. A range with drivers is more useful in an answer than silence, and it pre-qualifies the enquiries that arrive.</p>
           <p><strong>Keep it current.</strong> Stale prices and turnaround claims will be repeated against the business if a system quotes them, so diarise a review, quarterly at minimum.</p>
           <p>For how businesses earn AI citations beyond their own pages, see{" "}
-            <Link href="/ai-search-visibility-singapore/ai-citation-building">
+            <Link href="/services/ai-search-visibility">
               how businesses earn AI citations
             </Link>.</p>
 

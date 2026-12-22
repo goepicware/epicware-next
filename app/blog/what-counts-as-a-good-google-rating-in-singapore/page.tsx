@@ -152,7 +152,7 @@ export default function Post() {
           <p>Next step: open a simple review log this week and record those three numbers for your business and your top three local competitors. Repeat it monthly, and your real benchmark will emerge from the market around you rather than from a published average.</p>
         </>
       }
-      ctaHref="/reputation-management-singapore"
+      ctaHref="/locations/singapore/review-management"
       ctaLabel="See Reputation Management Singapore"
       ctaContext="Epicware's reputation management tracks your rating, review count and recency against your own top three local competitors every month, so you have a real benchmark instead of a national average."
       relatedPosts={[
