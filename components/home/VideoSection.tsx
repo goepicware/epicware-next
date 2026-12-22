@@ -10,10 +10,30 @@ const COPY = {
   eyebrow: "RANKED #1 ON GOOGLE MAPS, CHATGPT & GEMINI — SG · MY · UAE · UK · US",
   headline: "See how businesses get found first",
   subline:
-    "A 2-minute walkthrough of the exact system we use to rank clients #1 on Google Maps, ChatGPT, and Gemini — proven with real Singapore clients, built for SMBs across SG, MY, UAE, UK & US.",
-  playLabel: "▶ See How It Works (2 min)",
+    "A 4-minute walkthrough of the exact system we use to rank clients #1 on Google Maps, ChatGPT, and Gemini — proven with real Singapore clients, built for SMBs across SG, MY, UAE, UK & US.",
+  playLabel: "▶ See How It Works (4 min)",
   ariaLabel:
     "Play video: How Epicware ranks you on Google Maps, ChatGPT and Gemini",
+};
+
+// Facts from the public YouTube watch page (read 2026-12-04): title,
+// description (first two paragraphs, verbatim), upload date, length 3:54.
+const VIDEO_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "The New Local SEO: How We Get Clients Ranked #1 on ChatGPT, Gemini & Google Maps",
+  description:
+    "Google stopped being a search engine. It became an answer engine — and it now decides which local business gets recommended before anyone scrolls. In this video, we break down what Local SEO & AEO (Answer Engine Optimization) actually means in 2026, and show you the exact system we use to get clients ranked #1 in the Google Map Pack, AI Overviews, ChatGPT, and Gemini.",
+  thumbnailUrl: [`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`],
+  uploadDate: "2026-08-11T01:44:11-07:00",
+  duration: "PT3M54S",
+  embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
+  contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
+  publisher: {
+    "@type": "Organization",
+    name: "Epicware",
+    url: "https://www.epicware.ai",
+  },
 };
 
 declare global {
@@ -47,6 +67,10 @@ export default function VideoSection() {
 
   return (
     <section className="bg-white py-20 lg:py-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(VIDEO_SCHEMA) }}
+      />
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Header */}
