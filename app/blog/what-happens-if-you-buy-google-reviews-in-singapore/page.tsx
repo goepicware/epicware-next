@@ -33,6 +33,7 @@ export default function Post() {
   return (
     <BlogArticle
       schema={schema}
+      dateModified="2026-11-30"
       ogImage={OG_IMAGE}
       ogImageWidth={1125}
       ogImageHeight={750}
@@ -72,6 +73,7 @@ export default function Post() {
               <li>• The 45 businesses had to stop the practice, remove the fake reviews, and run a public apology for six months across their own websites, social media, and premises.</li>
               <li>• CCS enforced against the businesses that bought the reviews as well as the seller who sold them.</li>
               <li>• A second investigation phase is open and ongoing.</li>
+              <li>• On Google&apos;s side, a profile that breaks the fake engagement policy can lose the fake reviews, be blocked from new reviews for a set period, have existing reviews hidden, and carry a warning that fake reviews were removed.</li>
               <li>• The compliant alternative: ask every customer, at the moment of delivered value, in one tap — no gating, no filtering, no discount attached.</li>
             </ul>
           </div>
@@ -135,7 +137,18 @@ export default function Post() {
             />
             <figcaption>Photo by Jack Sparrow via Pexels</figcaption>
           </figure>
-          <p>The undertaking sits with the regulator. The platform side is separate, and it begins with Google&apos;s own Business Profile review policy, which prohibits fake, incentivised, and misattributed reviews and provides for removal. Profile-level restrictions are reported anecdotally, but the published policy doesn&apos;t detail them.</p>
+          <p>The undertaking sits with the regulator. The platform side is separate, and it begins with Google&apos;s own Business Profile review policy, which prohibits fake, incentivised, and misattributed reviews and provides for removal.</p>
+          <p>Removal isn&apos;t the only consequence. Google&apos;s help page on{" "}
+            <a href="https://support.google.com/business/answer/14114287?hl=en" target="_blank" rel="noopener noreferrer">
+              Business Profile restrictions for policy violations
+            </a>{" "}
+            says a business that breaks its fake engagement policy can, on top of having the fake reviews removed:</p>
+          <ul>
+            <li>be blocked from receiving new reviews or ratings for a set period,</li>
+            <li>have its existing reviews and ratings unpublished for a set period, and</li>
+            <li>show a warning on its profile telling customers that fake reviews were removed.</li>
+          </ul>
+          <p>Google lists these as examples, not a complete list, and doesn&apos;t say how long a restriction lasts. It emails the owner before applying one, and the owner can appeal for a re-review. Note what that means in practice: a freeze on new reviews also blocks the genuine ones you collect while it runs.</p>
           <p>Filtering works on pattern recognition across the whole profile, rather than a verdict on any single review. Google&apos;s policy targets unusual volumes or patterns of contributions and multiple accounts acting together. Shared phrasing, thin reviewer histories, sudden bursts, and dates tied to a payment schedule read as plausible signals here, though Google has never published the exact criteria, its detection logic, removal timing, or sweep frequency.</p>
           <p>In Singapore, the CCS release records the regulator&apos;s action only; it doesn&apos;t describe Google-side removal or suspension against the profiles involved. A bought review still has no customer behind it, so anyone who spots the pattern can challenge it, and the profile owner answers for it. See what{" "}
             <Link href="/blog/review-management-singapore">
