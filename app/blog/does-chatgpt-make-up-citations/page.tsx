@@ -365,6 +365,7 @@ export default function Post() {
       ctaLabel="Build Your AI Citation Profile"
       ctaContext="Epicware identifies and corrects inconsistencies across 100+ online data sources — ensuring your business appears accurately in AI-powered search results and local directories."
       relatedPosts={[
+        { title: "Claim Your Business on ChatGPT: A Singapore Guide", href: "/blog/claim-your-business-on-chatgpt-singapore" },
         { title: "Google Maps Ranking Factors Explained — Where Reviews Fit In", href: "/blog/google-maps-ranking-factors" },
         { title: "Why Review Recency Matters for Local Rankings", href: "/blog/why-review-recency-matters-for-local-rankings" },
         { title: "Review Velocity vs Total Review Count — Which Matters More for Google Maps?", href: "/blog/review-velocity-vs-total-review-count" },

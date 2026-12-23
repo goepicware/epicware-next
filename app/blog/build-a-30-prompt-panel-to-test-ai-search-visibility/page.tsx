@@ -209,6 +209,8 @@ export default function Post() {
       ctaLabel="Check Your AI Visibility Score"
       ctaContext="Epicware's AI visibility tracker runs the same 30-prompt panel across ChatGPT, Gemini and Perplexity automatically, and reports mention, position and sentiment per engine every month, no spreadsheet required."
       relatedPosts={[
+        { title: "Claim Your Business on ChatGPT: A Singapore Guide", href: "/blog/claim-your-business-on-chatgpt-singapore" },
+        { title: "10 Claude Workflows for Local SEO & GBP Management", href: "/resources/guides/claude-workflows-for-local-seo" },
         { title: "AI Visibility Metrics That Matter Beyond ChatGPT Hype", href: "/blog/ai-visibility-metrics-that-matter-beyond-chatgpt-hype" },
         { title: "10 GBP Optimisation Tips Every Local Business Needs", href: "/blog/10-gbp-optimisation-tips-every-local-business-needs" },
         { title: "How Many Google Reviews Do You Need?", href: "/blog/how-many-google-reviews-do-you-need-to-compete-locally" },
