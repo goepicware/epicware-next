@@ -121,11 +121,13 @@ https://www.firstpagedigital.sg/reputation-management/
 https://www.firstpagedigital.sg/resellers/
 https://www.firstpagedigital.sg/resources/ai-seo/aeo-pricing-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/answer-engine-optimisation-guide/
+https://www.firstpagedigital.sg/resources/ai-seo/best-aeo-agencies-in-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/best-ai-seo-tools-that-actually-work-in-2025-tested-reviewed/
-https://www.firstpagedigital.sg/resources/ai-seo/best-geo-agencies-in-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/can-ai-crawlers-read-your-website/
+https://www.firstpagedigital.sg/resources/ai-seo/chatgpt-business-hub-for-singapore-businesses/
 https://www.firstpagedigital.sg/resources/ai-seo/chatgpt-fan-out-queries-change/
 https://www.firstpagedigital.sg/resources/ai-seo/does-cloudflare-block-ai-bots-by-default/
+https://www.firstpagedigital.sg/resources/ai-seo/does-schema-markup-help-ai-visibility/
 https://www.firstpagedigital.sg/resources/ai-seo/gemini-4-hydrogen/
 https://www.firstpagedigital.sg/resources/ai-seo/generative-engine-optimization-geo/
 https://www.firstpagedigital.sg/resources/ai-seo/geo-ethics-the-standard-ai-search-work-should-meet/
@@ -137,6 +139,8 @@ https://www.firstpagedigital.sg/resources/ai-seo/how-to-rank-on-chatgpt-aeo/
 https://www.firstpagedigital.sg/resources/ai-seo/how-to-rank-on-perplexity-aeo/
 https://www.firstpagedigital.sg/resources/ai-seo/is-linkedin-pulse-worth-it-for-ai-search/
 https://www.firstpagedigital.sg/resources/ai-seo/is-the-ai-overview-becoming-the-whole-page/
+https://www.firstpagedigital.sg/resources/ai-seo/lost-ai-citations-recovery/
+https://www.firstpagedigital.sg/resources/ai-seo/openai-not-sharing-chatgpt-prompt-data/
 https://www.firstpagedigital.sg/resources/ai-seo/reddit-for-ai-search-citations-in-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/social-media-forums-cited-by-ai-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/study-when-ai-and-google-results-disagree/
@@ -380,6 +384,7 @@ https://www.firstpagedigital.sg/resources/seo/blog-seo-101/
 https://www.firstpagedigital.sg/resources/seo/bounce-rate-seo/
 https://www.firstpagedigital.sg/resources/seo/broken-linkbuilding/
 https://www.firstpagedigital.sg/resources/seo/canonical-tag/
+https://www.firstpagedigital.sg/resources/seo/cdn-seo-setup/
 https://www.firstpagedigital.sg/resources/seo/competitor-keyword-analysis-research/
 https://www.firstpagedigital.sg/resources/seo/core-web-vitals/
 https://www.firstpagedigital.sg/resources/seo/crawled-currently-not-indexed/
@@ -401,6 +406,7 @@ https://www.firstpagedigital.sg/resources/seo/google-algorithm-updates-2025/
 https://www.firstpagedigital.sg/resources/seo/google-business-profile-tips-for-singapore-restaurants/
 https://www.firstpagedigital.sg/resources/seo/google-dance-rank-transition/
 https://www.firstpagedigital.sg/resources/seo/google-eeat-guide/
+https://www.firstpagedigital.sg/resources/seo/google-fake-reviews-punishments/
 https://www.firstpagedigital.sg/resources/seo/google-manual-actions/
 https://www.firstpagedigital.sg/resources/seo/google-pagerank/
 https://www.firstpagedigital.sg/resources/seo/google-rankings-dropped/
