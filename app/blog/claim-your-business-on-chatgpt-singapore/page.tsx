@@ -6,13 +6,13 @@ import BlogArticle from "@/components/blog/BlogArticle";
 export const metadata: Metadata = {
   title: "Claim Your Business on ChatGPT: A Singapore Guide",
   description:
-    "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and it isn't only for the U.S. Here's what Singapore SMBs should check, and what actually earns a recommendation.",
+    "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and not only in the U.S. What Singapore SMBs should check, and what earns a recommendation.",
   alternates: { canonical: "https://www.epicware.ai/blog/claim-your-business-on-chatgpt-singapore" },
   openGraph: {
     images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Claim Your Business on ChatGPT: A Singapore Guide | Epicware",
     description:
-      "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and it isn't only for the U.S. Here's what Singapore SMBs should check, and what actually earns a recommendation.",
+      "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and not only in the U.S. What Singapore SMBs should check, and what earns a recommendation.",
     url: "https://www.epicware.ai/blog/claim-your-business-on-chatgpt-singapore",
   },
 };
@@ -22,7 +22,7 @@ const schema = {
   "@type": "Article",
   headline: "Claim Your Business on ChatGPT: A Singapore Guide",
   description:
-    "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and it isn't only for the U.S. Here's what Singapore SMBs should check, and what actually earns a recommendation.",
+    "OpenAI's Business Hub lets businesses claim a ChatGPT profile, and not only in the U.S. What Singapore SMBs should check, and what earns a recommendation.",
   datePublished: "2026-12-12",
   author: { "@type": "Person", name: "Vignesh", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
@@ -33,6 +33,9 @@ export default function Post() {
   return (
     <BlogArticle
       schema={schema}
+      ogImage="https://www.epicware.ai/assets/HeroBanner-og.jpg"
+      ogImageWidth={1448}
+      ogImageHeight={1086}
       badge="AI SEARCH VISIBILITY · HOW-TO"
       h1="Claim Your Business on ChatGPT: A Singapore Guide"
       author="Vignesh"
