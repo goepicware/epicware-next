@@ -101,6 +101,7 @@ export default function Post() {
         { title: "Google Maps Ranking Factors Explained", href: "/blog/google-maps-ranking-factors" },
         { title: "Review Velocity vs Total Review Count", href: "/blog/review-velocity-vs-total-review-count" },
         { title: "Do Photo Reviews Matter for Local SEO?", href: "/blog/do-photo-reviews-matter-for-local-seo" },
+        { title: "When Google Answers Before It Maps: Local Clicks at Risk", href: "/blog/when-google-answers-before-it-maps-local-clicks-at-risk" },
       ]}
     />
   );
