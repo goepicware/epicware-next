@@ -147,6 +147,7 @@ https://www.firstpagedigital.sg/resources/ai-seo/is-the-ai-overview-becoming-the
 https://www.firstpagedigital.sg/resources/ai-seo/lost-ai-citations-recovery/
 https://www.firstpagedigital.sg/resources/ai-seo/openai-not-sharing-chatgpt-prompt-data/
 https://www.firstpagedigital.sg/resources/ai-seo/reddit-for-ai-search-citations-in-singapore/
+https://www.firstpagedigital.sg/resources/ai-seo/self-promoting-listicles/
 https://www.firstpagedigital.sg/resources/ai-seo/social-media-forums-cited-by-ai-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/study-when-ai-and-google-results-disagree/
 https://www.firstpagedigital.sg/resources/ai-seo/the-15-websites-ai-search-cites-most-in-singapore/
@@ -418,6 +419,7 @@ https://www.firstpagedigital.sg/resources/seo/google-business-profile-tips-for-s
 https://www.firstpagedigital.sg/resources/seo/google-dance-rank-transition/
 https://www.firstpagedigital.sg/resources/seo/google-eeat-guide/
 https://www.firstpagedigital.sg/resources/seo/google-fake-reviews-punishments/
+https://www.firstpagedigital.sg/resources/seo/google-incognito-sign-in/
 https://www.firstpagedigital.sg/resources/seo/google-manual-actions/
 https://www.firstpagedigital.sg/resources/seo/google-pagerank/
 https://www.firstpagedigital.sg/resources/seo/google-rankings-dropped/
