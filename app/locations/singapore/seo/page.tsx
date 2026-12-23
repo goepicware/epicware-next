@@ -1067,8 +1067,8 @@ export default function SeoAgencySingaporePage() {
           </div>
           <p className="text-sm text-muted-foreground">
             {/* "5 markets" removed — Epicware is Singapore-built with no confirmed active presence in 4 other markets; don't claim one.
-                "5 published case studies" corrected to 8 — actual count of app/case-studies/* subdirectories. */}
-            {PROOF.outletsManaged.value} outlets managed · 6 dated #1 results · 8 published case studies
+                "5 published case studies" corrected to 10 — actual count of app/case-studies/* subdirectories. */}
+            {PROOF.outletsManaged.value} outlets managed · 6 dated #1 results · 10 published case studies
           </p>
         </div>
       </section>

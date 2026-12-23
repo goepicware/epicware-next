@@ -16,10 +16,10 @@ const MANUAL_CHECKS = "review replies, how often you post updates, keywords in t
 const AI_ASSISTANTS = "ChatGPT, Claude, Gemini, Perplexity, Llama and Grok";
 
 const STEPS = [
-  "Choose your market (Singapore or the United States), then find your business on Google Maps by name or paste its Maps link.",
+  "Choose your market (Singapore, the United States or the United Kingdom), then find your business on Google Maps by name or paste its Maps link.",
   "Confirm the profile and pick the keywords customers search for you (we suggest some).",
   "Set the area you serve, from 1 km to 10 km around your outlet.",
-  "Enter your name and email so we can send you the report.",
+  "Enter your name, email and phone number so we can send you the report.",
   "Read your scorecard on screen; a summary also arrives by email.",
 ];
 

@@ -124,7 +124,7 @@ const AI_SERVICES = [
   },
   {
     name: "AEO (Answer Engine Optimisation)",
-    href: "/services/ai-search-visibility",
+    href: "/locations/singapore/ai-search-visibility/aeo",
     description: "Structure your content so AI assistants recommend your business by name.",
   },
 ];

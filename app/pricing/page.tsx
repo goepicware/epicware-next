@@ -8,13 +8,13 @@ import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { PRICING } from "@/lib/site/proof";
 
 export const metadata: Metadata = {
-  title: { absolute: `SEO Pricing in Singapore: Plans from S$${PRICING.plans.foundation.monthly}/mo | Epicware` },
+  title: { absolute: "Pricing: SEO, Local SEO & Reputation Plans | Epicware" },
   description:
     "SEO pricing in Singapore, published: Epicware plans run S$299 to S$3,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
   alternates: { canonical: "https://www.epicware.ai/pricing" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
-    title: `SEO Pricing in Singapore: Plans from S$${PRICING.plans.foundation.monthly}/mo | Epicware`,
+    title: "Pricing: SEO, Local SEO & Reputation Plans | Epicware",
     description:
       "SEO pricing in Singapore, published: Epicware plans run S$299 to S$3,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
     url: "https://www.epicware.ai/pricing",
@@ -242,7 +242,7 @@ export default function PricingPage() {
             TRANSPARENT PRICING · NO LOCK-IN
           </div>
           <h1 className="font-display font-bold text-foreground mb-3 leading-tight">
-            SEO Pricing in Singapore: Local SEO, Maps &amp; Reviews
+            Local SEO &amp; Reputation Management Pricing — Singapore
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
             Epicware&apos;s SEO plans in Singapore cost S${PRICING.plans.foundation.monthly} to S${PRICING.plans.fullStack.monthly.toLocaleString("en-SG")} a month, published here so you can compare before you call. Every plan is month to month with 30 days&apos; notice, and extra outlets are S${PRICING.plans.foundation.perOutlet}/month each.
