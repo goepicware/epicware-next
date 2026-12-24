@@ -33,6 +33,8 @@ const articleSchema = {
   description:
     "How Epicware grew a 5-outlet Singapore restaurant chain's organic traffic 24%, won #1 Google rankings and AI Overview citations. Real local SEO results.",
   datePublished: "2026-08-30",
+  dateModified: "2026-11-23",
+  image: { "@type": "ImageObject", url: "https://www.epicware.ai/assets/HeroBanner-og.jpg", width: 1448, height: 1086 },
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   url: "https://www.epicware.ai/case-studies/multi-outlet-restaurant-seo-case-study-singapore",
@@ -45,7 +47,7 @@ const FAQS = [
   },
   {
     q: "Can Epicware manage multiple outlets on one account?",
-    a: "Yes. This client runs five outlets through a single Epicware dashboard, with individual keyword strategies, posting schedules and review workflows per location. Our platform is built for multi-outlet SMBs.",
+    a: "Yes. This client runs five outlets through a single Epicware dashboard, with individual keyword strategies, posting schedules and review workflows per location. Our team and software are built for multi-outlet SMBs.",
   },
   {
     q: "How do you rank a business inside AI Overviews and ChatGPT?",

@@ -21,6 +21,8 @@ const schema = [
   "headline": "Epicware vs BrightLocal — Singapore Local SEO Platform Comparison",
   "description": "Compare Epicware and BrightLocal for Singapore local SEO. GBP optimisation, review management, rank tracking, and bad review removal compared.",
   "datePublished": "2026-06-01",
+  "dateModified": "2026-10-27",
+  "image": { "@type": "ImageObject", "url": "https://www.epicware.ai/assets/HeroBanner-og.jpg", "width": 1448, "height": 1086 },
   "author": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "publisher": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "url": "https://www.epicware.ai/comparison/epicware-vs-brightlocal"
@@ -58,7 +60,7 @@ export default function Page() {
       subtitle="A feature-by-feature comparison of Epicware and BrightLocal for Singapore businesses and agencies managing local SEO."
       trustSignals={["Action vs Reporting", "Singapore Market", "WhatsApp Campaigns", "Bad Review Removal"]}
       competitorName="BrightLocal"
-      epicwareSummary="Epicware is built for Singapore SMB owners who want outcomes, not reports. The platform executes GBP optimisation, review generation, rank tracking, and bad review removal — with automation handling the ongoing work."
+      epicwareSummary="Epicware is built for Singapore SMB owners who want outcomes, not reports. Epicware's team runs GBP optimisation, review generation, rank tracking, and bad review removal — with automation handling the ongoing work."
       competitorSummary={
         <>
           BrightLocal is a UK-based local SEO platform primarily designed for agencies managing multiple client accounts. Its strengths are in reporting, citation auditing, and white-label client dashboards. It provides data and tracking; execution is typically done by the agency using the data. Epicware is that agency: an{" "}

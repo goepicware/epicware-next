@@ -5,7 +5,7 @@ import BlogArticle from "@/components/blog/BlogArticle";
 export const metadata: Metadata = {
   title: "SEO vs Local SEO: What's the Difference?",
   description:
-    "SEO and Local SEO are not the same game. If your traffic went up but calls didn't — here's the distinction that explains why, and what Singapore SMBs should prioritise.",
+    "SEO and local SEO are different games. If traffic went up but calls didn't, this distinction explains why, and what Singapore SMBs should prioritise.",
   alternates: { canonical: "https://www.epicware.ai/blog/seo-vs-local-seo" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
@@ -21,7 +21,7 @@ const schema = {
   "@type": "Article",
   headline: "SEO vs Local SEO: The Difference That Could Be Costing You Walk-In Customers",
   description:
-    "SEO and Local SEO are not the same game. If your traffic went up but calls didn't — here's the distinction that explains why, and what Singapore SMBs should prioritise.",
+    "SEO and local SEO are different games. If traffic went up but calls didn't, this distinction explains why, and what Singapore SMBs should prioritise.",
   datePublished: "2026-06-14",
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
