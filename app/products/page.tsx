@@ -8,7 +8,7 @@ import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 export const metadata: Metadata = {
   title: "Products — Local SEO & Reputation Tools",
   description:
-    "The four tools Epicware's team runs every client account on: EpicMap, EpicReview, EpicEngage and EpicSocial. Live rankings, reviews and AI mentions in one dashboard.",
+    "The four tools Epicware's team runs every client account on: EpicMap, EpicReview, EpicEngage and EpicSocial. Live rankings, reviews and AI mentions.",
   alternates: { canonical: "https://www.epicware.ai/products" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],

@@ -102,6 +102,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   seo: {
     slug: "seo",
     h1: "SEO Services",
+    metaDescription:
+      "Website and content SEO beyond the Google Maps Pack: technical fixes, on-page optimisation, content and link building, tracked live, not in a monthly PDF.",
     heroDescription:
       "Website and content SEO for organic search visibility beyond the Google Maps Pack — technical fixes, on-page optimisation, content, and link building, run on software you can watch live instead of a monthly PDF.",
     outcomes: [
@@ -203,7 +205,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     heroDescription:
       "When someone nearby searches for what you sell, Google shows three businesses on a map and everyone else gets scrolled past. Local SEO is the work that decides which three — categories, citations, competitor gaps and rank tracking, measured street by street on our own software.",
     metaDescription:
-      "Local SEO services that win the Map Pack: category strategy, citations, competitor gap analysis and grid-based rank tracking on our own software. Free local visibility scan.",
+      "Local SEO services that win the Map Pack: category strategy, citations, competitor gap analysis and grid-based rank tracking. Free local visibility scan.",
     narrative: [
       {
         heading: "You can rank #1 at your door and be invisible two streets away",
@@ -356,6 +358,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   "google-business-profile": {
     slug: "google-business-profile",
     h1: "Google Business Profile Services",
+    metaDescription:
+      "Google Business Profile setup, optimisation and ongoing post scheduling that keep your profile complete and ranking-ready. Run by Epicware's team.",
     heroDescription:
       "Setup, optimisation, and ongoing post scheduling to keep your Google Business Profile complete and ranking-ready — the single biggest lever most businesses leave half-finished.",
     outcomes: [
@@ -438,6 +442,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   "ai-search-visibility": {
     slug: "ai-search-visibility",
     h1: "AI Search Visibility",
+    metaDescription:
+      "Answer Engine Optimisation, GEO and AI citation building: the work that helps ChatGPT, Gemini and Google AI Overviews recommend your business.",
     heroDescription:
       "Answer Engine Optimisation, GEO, and AI citation building — the work that determines whether ChatGPT, Gemini, and Google AI Overviews recommend your business when someone asks.",
     outcomes: [
@@ -510,7 +516,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     heroDescription:
       "Your reviews are the first thing a stranger checks before they call. We keep new reviews coming in, make sure every one gets a thoughtful reply, and show you what customers are really saying — across every location, in one place.",
     metaDescription:
-      "Review management that keeps reviews coming and every one answered: real-time monitoring, AI-drafted replies, policy-safe review requests and analytics. Free review health check.",
+      "Review management that gets every review answered: real-time monitoring, AI-drafted replies, policy-safe review requests, analytics. Free review health check.",
     narrative: [
       {
         heading: "Silence costs more than a bad review",

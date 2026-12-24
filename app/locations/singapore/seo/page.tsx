@@ -429,6 +429,10 @@ const FAQS: { q: string; a: string }[] = [
     a: "SEO wins rankings in Google's organic results. GEO (generative engine optimisation) wins citations in AI answers like ChatGPT and Google AI Overviews. See our GEO services at /locations/singapore/ai-search-visibility.",
   },
   {
+    q: "What does an AI SEO agency in Singapore do?",
+    a: "An AI SEO agency gets your business found in AI answers as well as Google results. The work is clear business facts, schema markup, pages that answer real customer questions, and mentions on sites that AI tools trust. Epicware does this alongside technical SEO, content and Google Maps, and tracks where you appear.",
+  },
+  {
     q: "Can SEO get my business recommended by ChatGPT or Google AI Overviews?",
     a: "SEO work strengthens the entity and content signals AI tools rely on, which improves your odds — but no one can guarantee a specific AI citation. Our dated proof above shows real AI Overview and ChatGPT results we've achieved.",
   },

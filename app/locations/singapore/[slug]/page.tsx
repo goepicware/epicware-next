@@ -34,7 +34,7 @@ const DISTRICT_META: Record<string, { title: string; description: string }> = {
   tampines: {
     title: "AI SEO Agency in Tampines | Epicware",
     description:
-      "Tampines businesses compete across three major malls. Epicware tracks your Google Maps rank and keeps your profile visible to shoppers at Tampines Mall, Century Square and Our Tampines Hub.",
+      "Tampines businesses compete across three major malls. Epicware keeps you visible on Google Maps near Tampines Mall, Century Square and Our Tampines Hub.",
   },
   woodlands: {
     title: "AI SEO Agency in Woodlands | Epicware",
@@ -69,7 +69,7 @@ const DISTRICT_META: Record<string, { title: string; description: string }> = {
   bedok: {
     title: "AI SEO Agency in Bedok | Epicware",
     description:
-      "Bedok's heartland shopping belt drives heavy local search volume. Epicware helps Bedok businesses rank in the Google Maps 3-Pack near Bedok Mall and the Bedok Interchange.",
+      "Bedok's shopping belt drives heavy local search volume. Epicware helps businesses rank in the Google Maps 3-Pack near Bedok Mall and Bedok Interchange.",
   },
   yishun: {
     title: "AI SEO Agency in Yishun | Epicware",
@@ -84,7 +84,7 @@ const DISTRICT_META: Record<string, { title: string; description: string }> = {
   "jurong-east": {
     title: "AI SEO Agency in Jurong East | Epicware",
     description:
-      "Thousands pass through Jurong East's MRT interchange daily, comparing shops at JEM and Westgate on their phones in seconds. Epicware helps you win that comparison.",
+      "Thousands pass through Jurong East's MRT interchange daily, comparing shops at JEM and Westgate on their phones. Epicware helps you win that comparison.",
   },
   "paya-lebar": {
     title: "AI SEO Agency in Paya Lebar | Epicware",

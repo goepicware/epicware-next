@@ -4,12 +4,12 @@ import GuidePage from "@/components/content/GuidePage";
 
 export const metadata: Metadata = {
   title: { absolute: "How to Remove a Google Review: Step-by-Step Guide | Epicware" },
-  description: "How to remove a Google review: which reviews break Google's policies, how to report them in Maps, how to escalate a rejected flag and what to do when Google says no.",
+  description: "How to remove a Google review: which reviews break Google's policies, how to report them in Maps, and what to do when your flag is rejected.",
   alternates: { canonical: "https://www.epicware.ai/resources/guides/bad-review-removal-guide" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "How to Remove a Google Review: Step-by-Step Guide | Epicware",
-    description: "How to remove a Google review: which reviews break Google's policies, how to report them in Maps, how to escalate a rejected flag and what to do when Google says no.",
+    description: "How to remove a Google review: which reviews break Google's policies, how to report them in Maps, and what to do when your flag is rejected.",
     url: "https://www.epicware.ai/resources/guides/bad-review-removal-guide",
   },
 };
@@ -20,6 +20,8 @@ const schema = {
   "headline": "How to Remove a Google Review — Step-by-Step Guide",
   "description": "The complete guide to removing bad Google reviews from your Singapore business profile. Policy violations, removal process, escalation paths, and professional removal service.",
   "datePublished": "2026-06-01",
+  "dateModified": "2026-11-23",
+  "image": { "@type": "ImageObject", "url": "https://www.epicware.ai/assets/HeroBanner-og.jpg", "width": 1448, "height": 1086 },
   "author": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "publisher": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "url": "https://www.epicware.ai/resources/guides/bad-review-removal-guide"

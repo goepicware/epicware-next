@@ -6,13 +6,13 @@ import BlogArticle from "@/components/blog/BlogArticle";
 export const metadata: Metadata = {
   title: "Does ChatGPT Make Up Citations? What to Know",
   description:
-    "ChatGPT and AI search engines do hallucinate business citations — and the fix is accurate, consistent NAP data across the web. Here's why AI citations matter and what Singapore SMBs need to do.",
+    "ChatGPT and AI search engines do make up business citations. The fix is accurate, consistent NAP data across the web. What Singapore SMBs need to do.",
   alternates: { canonical: "https://www.epicware.ai/blog/does-chatgpt-make-up-citations" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Does ChatGPT Make Up Citations? What It Means for Your Business | Epicware",
     description:
-      "ChatGPT and AI search engines do hallucinate business citations — and the fix is accurate, consistent NAP data across the web. Here's why AI citations matter and what Singapore SMBs need to do.",
+      "ChatGPT and AI search engines do make up business citations. The fix is accurate, consistent NAP data across the web. What Singapore SMBs need to do.",
     url: "https://www.epicware.ai/blog/does-chatgpt-make-up-citations",
   },
 };
@@ -22,7 +22,7 @@ const schema = {
   "@type": "Article",
   headline: "Does ChatGPT Make Up Citations? What It Means for Your Business",
   description:
-    "ChatGPT and AI search engines do hallucinate business citations — and the fix is accurate, consistent NAP data across the web. Here's why AI citations matter and what Singapore SMBs need to do.",
+    "ChatGPT and AI search engines do make up business citations. The fix is accurate, consistent NAP data across the web. What Singapore SMBs need to do.",
   datePublished: "2026-07-03",
   author: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
   publisher: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
