@@ -91,6 +91,15 @@ export default function Post() {
           <p>This piece is not ChatGPT versus Google. It is Google&apos;s own generated answers competing with its own local results for the same screen space and the same click.</p>
 
           <h2>The Click Supply Problem on Commercial Local Queries</h2>
+          <figure>
+            <Image
+              src="/assets/blog/when-google-answers-before-it-maps-local-clicks-at-risk/click-supply-aircon-repair.webp"
+              alt="Aircon repair technician servicing a wall-mounted unit"
+              width={1536}
+              height={1152}
+              className="rounded-lg w-full"
+            />
+          </figure>
           <p>Consider a buying-intent local query: an emergency aircon repair at 9pm, a same-day clinic slot, a weekend table for six. These are short, urgent and place-specific. For years the Map Pack turned them into a valuable click for a local business: a call button, a directions link, a booking page. That is what{" "}
             <Link href="/blog/what-is-seo-local-business">
               local search visibility explained
