@@ -51,6 +51,17 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  { q: "How much do local SEO services cost in Singapore?", a: "Cost depends on your number of outlets and how competitive your keywords are. One clinic in a quiet estate needs less work than five restaurants in Orchard. A free audit shows which plan fits; see our pricing page.", href: "/pricing", anchor: "pricing page" },
+  { q: "How long do local SEO services take to work?", a: "Local rankings can move within 30 to 60 days of fixing your listings and citations. Review-driven gains usually take three to six months, longer in busy districts." },
+  { q: "Can you guarantee a #1 local ranking?", a: "No. No agency can honestly guarantee #1 in local results: Google says no one can pay for a better local ranking. We promise the work and show you every weekly scan." },
+  { q: "Do Google reviews help local SEO?", a: "Yes. Google says more reviews and positive ratings can help your local ranking, and it advises replying to them. Google's policy bans paid or rewarded reviews and asking only happy customers; we do neither." },
+  { q: "Do I need a physical shop for local SEO?", a: "No, but you must meet customers in person. Service-area businesses, like aircon servicing and movers, should hide their address on Google and list the areas they serve instead. We track those areas." },
+  { q: "Can you manage local SEO for multiple outlets?", a: "Yes. Each outlet gets its own keyword list, review tracking and rank grid, side by side in one dashboard. We have managed more than 100 outlets, including a five-outlet restaurant chain and a four-outlet salon chain." },
+  { q: "How do I choose a local SEO agency or tool in Singapore?", a: "Ask for dated ranking proof for businesses like yours, a list of first-month fixes and your own login to see rankings across your district. Avoid anyone who guarantees #1 or offers to buy reviews." },
+  { q: "What makes the best local SEO agency in Singapore?", a: "Four things, in order: dated proof of real local ranking movement (not a template screenshot), a live login so you can check rankings yourself instead of waiting for a monthly report, coverage of Google Maps and your Google Business Profile — not just the website — and honesty about timelines and what can't be guaranteed. The 'best' answer differs by business: a single-outlet clinic and a six-outlet restaurant chain need different depth of multi-location reporting." },
+];
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -106,15 +117,11 @@ const schema = {
     {
       "@type": "FAQPage",
       "@id": "https://www.epicware.ai/locations/singapore/local-seo#faq",
-      mainEntity: [
-        { "@type": "Question", name: "How much do local SEO services cost in Singapore?", acceptedAnswer: { "@type": "Answer", text: "Cost depends on your number of outlets and how competitive your keywords are. One clinic in a quiet estate needs less work than five restaurants in Orchard. A free audit shows which plan fits; see our pricing page." } },
-        { "@type": "Question", name: "How long do local SEO services take to work?", acceptedAnswer: { "@type": "Answer", text: "Local rankings can move within 30 to 60 days of fixing your listings and citations. Review-driven gains usually take three to six months, longer in busy districts." } },
-        { "@type": "Question", name: "Can you guarantee a #1 local ranking?", acceptedAnswer: { "@type": "Answer", text: "No. No agency can honestly guarantee #1 in local results: Google says no one can pay for a better local ranking. We promise the work and show you every weekly scan." } },
-        { "@type": "Question", name: "Do Google reviews help local SEO?", acceptedAnswer: { "@type": "Answer", text: "Yes. Google says more reviews and positive ratings can help your local ranking, and it advises replying to them. Google's policy bans paid or rewarded reviews and asking only happy customers; we do neither." } },
-        { "@type": "Question", name: "Do I need a physical shop for local SEO?", acceptedAnswer: { "@type": "Answer", text: "No, but you must meet customers in person. Service-area businesses, like aircon servicing and movers, should hide their address on Google and list the areas they serve instead. We track those areas." } },
-        { "@type": "Question", name: "Can you manage local SEO for multiple outlets?", acceptedAnswer: { "@type": "Answer", text: "Yes. Each outlet gets its own keyword list, review tracking and rank grid, side by side in one dashboard. We have managed more than 100 outlets, including a five-outlet restaurant chain and a four-outlet salon chain." } },
-        { "@type": "Question", name: "How do I choose a local SEO agency or tool in Singapore?", acceptedAnswer: { "@type": "Answer", text: "Ask for dated ranking proof for businesses like yours, a list of first-month fixes and your own login to see rankings across your district. Avoid anyone who guarantees #1 or offers to buy reviews." } },
-      ],
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
     },
   ],
 };
@@ -188,17 +195,6 @@ const districtPins = [
   { name: "Woodlands", slug: "woodlands", x: 40, y: 6 },
   { name: "Tampines", slug: "tampines", x: 80, y: 26 },
   { name: "Bedok", slug: "bedok", x: 74, y: 36 },
-];
-
-const faqs = [
-  { q: "How much do local SEO services cost in Singapore?", a: "Cost depends on your number of outlets and how competitive your keywords are. One clinic in a quiet estate needs less work than five restaurants in Orchard. A free audit shows which plan fits; see our pricing page.", href: "/pricing", anchor: "pricing page" },
-  { q: "How long do local SEO services take to work?", a: "Local rankings can move within 30 to 60 days of fixing your listings and citations. Review-driven gains usually take three to six months, longer in busy districts." },
-  { q: "Can you guarantee a #1 local ranking?", a: "No. No agency can honestly guarantee #1 in local results: Google says no one can pay for a better local ranking. We promise the work and show you every weekly scan." },
-  { q: "Do Google reviews help local SEO?", a: "Yes. Google says more reviews and positive ratings can help your local ranking, and it advises replying to them. Google's policy bans paid or rewarded reviews and asking only happy customers; we do neither." },
-  { q: "Do I need a physical shop for local SEO?", a: "No, but you must meet customers in person. Service-area businesses, like aircon servicing and movers, should hide their address on Google and list the areas they serve instead. We track those areas." },
-  { q: "Can you manage local SEO for multiple outlets?", a: "Yes. Each outlet gets its own keyword list, review tracking and rank grid, side by side in one dashboard. We have managed more than 100 outlets, including a five-outlet restaurant chain and a four-outlet salon chain." },
-  { q: "How do I choose a local SEO agency or tool in Singapore?", a: "Ask for dated ranking proof for businesses like yours, a list of first-month fixes and your own login to see rankings across your district. Avoid anyone who guarantees #1 or offers to buy reviews." },
-  { q: "What makes the best local SEO agency in Singapore?", a: "Four things, in order: dated proof of real local ranking movement (not a template screenshot), a live login so you can check rankings yourself instead of waiting for a monthly report, coverage of Google Maps and your Google Business Profile — not just the website — and honesty about timelines and what can't be guaranteed. The 'best' answer differs by business: a single-outlet clinic and a six-outlet restaurant chain need different depth of multi-location reporting." },
 ];
 
 export default function LocalSEOSingaporePage() {
