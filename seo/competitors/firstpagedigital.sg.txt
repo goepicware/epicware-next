@@ -1,10 +1,5 @@
 https://www.firstpagedigital.sg/
 https://www.firstpagedigital.sg/888-voucher-for-2025/
-https://www.firstpagedigital.sg/ai-seo/
-https://www.firstpagedigital.sg/ai-seo/seo-chatgpt/
-https://www.firstpagedigital.sg/ai-seo/seo-claude/
-https://www.firstpagedigital.sg/ai-seo/seo-gemini/
-https://www.firstpagedigital.sg/ai-seo/seo-perplexity/
 https://www.firstpagedigital.sg/amazon-ppc/
 https://www.firstpagedigital.sg/amazon-seo/
 https://www.firstpagedigital.sg/amex-1000-offer/
@@ -91,6 +86,7 @@ https://www.firstpagedigital.sg/free-marketing-strategy/
 https://www.firstpagedigital.sg/free-proposal-2025-new/
 https://www.firstpagedigital.sg/free-proposal/
 https://www.firstpagedigital.sg/free-strategy-session/
+https://www.firstpagedigital.sg/geo-aeo/
 https://www.firstpagedigital.sg/google-ads-audit/
 https://www.firstpagedigital.sg/google-ads/
 https://www.firstpagedigital.sg/google-display/
@@ -146,6 +142,7 @@ https://www.firstpagedigital.sg/resources/ai-seo/is-linkedin-pulse-worth-it-for-
 https://www.firstpagedigital.sg/resources/ai-seo/is-the-ai-overview-becoming-the-whole-page/
 https://www.firstpagedigital.sg/resources/ai-seo/lost-ai-citations-recovery/
 https://www.firstpagedigital.sg/resources/ai-seo/openai-not-sharing-chatgpt-prompt-data/
+https://www.firstpagedigital.sg/resources/ai-seo/prompt-research-for-aeo/
 https://www.firstpagedigital.sg/resources/ai-seo/reddit-for-ai-search-citations-in-singapore/
 https://www.firstpagedigital.sg/resources/ai-seo/self-promoting-listicles/
 https://www.firstpagedigital.sg/resources/ai-seo/social-media-forums-cited-by-ai-singapore/
@@ -395,6 +392,7 @@ https://www.firstpagedigital.sg/resources/seo/bounce-rate-seo/
 https://www.firstpagedigital.sg/resources/seo/broken-linkbuilding/
 https://www.firstpagedigital.sg/resources/seo/canonical-tag/
 https://www.firstpagedigital.sg/resources/seo/cdn-seo-setup/
+https://www.firstpagedigital.sg/resources/seo/cloudflare-please-wait-while-your-request-is-being-verified/
 https://www.firstpagedigital.sg/resources/seo/competitor-keyword-analysis-research/
 https://www.firstpagedigital.sg/resources/seo/core-web-vitals/
 https://www.firstpagedigital.sg/resources/seo/crawled-currently-not-indexed/
@@ -571,8 +569,12 @@ https://www.firstpagedigital.sg/search-engine-marketing/
 https://www.firstpagedigital.sg/sentr/
 https://www.firstpagedigital.sg/seo-2-months-free/
 https://www.firstpagedigital.sg/seo-audit/
+https://www.firstpagedigital.sg/seo-chatgpt/
+https://www.firstpagedigital.sg/seo-claude/
 https://www.firstpagedigital.sg/seo-copywriting/
+https://www.firstpagedigital.sg/seo-gemini/
 https://www.firstpagedigital.sg/seo-generic/
+https://www.firstpagedigital.sg/seo-perplexity/
 https://www.firstpagedigital.sg/seo-resource-hub/
 https://www.firstpagedigital.sg/seo-roi-calculator/
 https://www.firstpagedigital.sg/seo/
