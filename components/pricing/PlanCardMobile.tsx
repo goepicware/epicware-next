@@ -13,7 +13,7 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
 
   return (
     <article
-      className={`rounded-[26px] border p-6 ${
+      className={`plan-card-mobile rounded-[26px] border p-6 ${
         dark ? "bg-[#42203F] border-[#42203F] text-white" : "bg-card border-border/60 text-foreground"
       }`}
     >
@@ -45,8 +45,8 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
       {groupsWithItems.map((group, i) => (
         <details key={group.key} open={i === 0} className={`group border-t ${dark ? "border-white/15" : "border-border/60"}`}>
           <summary
-            className={`list-none cursor-pointer flex items-center gap-2 min-h-[50px] font-display font-semibold text-base marker:content-none [&::-webkit-details-marker]:hidden ${
-              dark ? "text-white" : "text-[#532B50]"
+            className={`list-none cursor-pointer flex items-center gap-2 min-h-[50px] rounded-[10px] px-3.5 font-display font-semibold text-base marker:content-none [&::-webkit-details-marker]:hidden ${
+              dark ? "bg-[#643E60] text-white" : "bg-[#F1E8EF] text-[#532B50]"
             }`}
           >
             {group.heading}
@@ -61,7 +61,13 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
           {group.note && <p className={`pb-1.5 text-sm ${dark ? "text-white/70" : "text-muted-foreground"}`}>{group.note}</p>}
           <ul className="pb-3 text-[15px] leading-snug">
             {group.items.map((item) => (
-              <li key={item.label} className={`py-1.5 ${item.isNew ? "font-semibold" : ""}`}>
+              <li key={item.label} className={`py-1.5 font-normal ${item.isNew ? "relative pl-3" : ""}`}>
+                {item.isNew && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-[11px] h-1.5 w-1.5 rounded-full ${dark ? "bg-[#CFCBFF]" : "bg-[#8A3F83]"}`}
+                  />
+                )}
                 {item.label}
               </li>
             ))}
@@ -69,17 +75,13 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
         </details>
       ))}
 
-      <div
-        className={`mt-2 rounded-2xl p-4 text-sm leading-relaxed ${dark ? "bg-[#56314F]" : "bg-[#F6F1F5] text-foreground"}`}
-      >
-        {plan.guarantee ? (
-          <>
-            <strong>Our guarantee.</strong> {plan.guarantee}
-          </>
-        ) : (
-          "No guarantee."
-        )}
-      </div>
+      {plan.guarantee && (
+        <div
+          className={`mt-2 rounded-2xl p-4 text-sm leading-relaxed ${dark ? "bg-[#56314F]" : "bg-[#F6F1F5] text-foreground"}`}
+        >
+          <strong>Our guarantee.</strong> {plan.guarantee}
+        </div>
+      )}
     </article>
   );
 }

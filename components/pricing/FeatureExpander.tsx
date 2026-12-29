@@ -6,10 +6,16 @@ export default function FeatureExpander({ item, dark }: { item: FeatureLine; dar
   return (
     <details className={`group border-t ${dark ? "border-white/15" : "border-border/60"}`}>
       <summary
-        className={`list-none cursor-pointer flex items-center justify-between gap-3 py-[9px] text-[15px] leading-snug marker:content-none [&::-webkit-details-marker]:hidden ${
-          item.isNew ? "font-semibold" : "font-normal"
+        className={`list-none cursor-pointer flex items-center justify-between gap-3 py-[9px] text-[15px] leading-snug font-normal marker:content-none [&::-webkit-details-marker]:hidden ${
+          item.isNew ? "relative pl-3" : ""
         } ${dark ? "text-white" : "text-foreground/90"}`}
       >
+        {item.isNew && (
+          <span
+            aria-hidden="true"
+            className={`absolute left-0 top-[17px] h-1.5 w-1.5 rounded-full ${dark ? "bg-[#CFCBFF]" : "bg-[#8A3F83]"}`}
+          />
+        )}
         {item.label}
         <span aria-hidden="true" className={`shrink-0 text-lg ${dark ? "text-white/60" : "text-muted-foreground"}`}>
           <span className="group-open:hidden">+</span>

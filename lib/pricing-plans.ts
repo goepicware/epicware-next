@@ -52,9 +52,9 @@ export const FEATURE_DESCRIPTIONS: Record<string, string> = {
   "Keyword and competitor research": "The searches worth winning and who holds them now.",
   "19-point Google profile audit and optimisation": "Categories, services, description, photos and links, set up properly.",
   "Maps rank tracking": "See where you rank across your area.",
-  "Website SEO for 20 searches": "We improve your pages for the searches your customers make.",
-  "AI citation work for 1 search a month": "We work to get your business named when customers ask AI for what you sell.",
-  "AI citation work for 3 searches a month": "We work to get your business named when customers ask AI for what you sell.",
+  "Website SEO for 25 keywords": "We improve your pages for the keywords your customers search.",
+  "AI citation work for 1 keyword a month": "We work to get your business named when customers ask AI for what you sell.",
+  "AI citation work for 3 keywords a month": "We work to get your business named when customers ask AI for what you sell.",
   "AI search audit, setup and monitoring": "We fix what stops AI from understanding your business, then check it monthly.",
   "Articles and backlinks": "Search-focused articles, plus links from websites with a domain authority of 20 or more.",
   "10 articles a month": "Search-focused articles written for your business.",
@@ -124,7 +124,7 @@ export const PLANS_V2: Plan[] = [
     annual: PRICING.plans.authority.annual,
     perOutlet: PRICING.plans.authority.perOutlet,
     dark: false,
-    guarantee: "Top 3 on Google Maps for 1 agreed search within 90 days, or we work free until you are.",
+    guarantee: "Top 3 on Google Maps for 1 agreed keyword within 90 days, or we work free until you are.",
     groups: [
       {
         key: "found",
@@ -140,7 +140,7 @@ export const PLANS_V2: Plan[] = [
         key: "cited",
         heading: "Get Cited by AI",
         items: [
-          { label: "AI citation work for 1 search a month", isNew: true },
+          { label: "AI citation work for 1 keyword a month", isNew: true },
           { label: "Articles and backlinks", isNew: true },
         ],
       },
@@ -180,13 +180,13 @@ export const PLANS_V2: Plan[] = [
     badge: "Most complete",
     dark: true,
     guarantee:
-      "Top 3 for 3 agreed searches and cited by ChatGPT or Gemini within 120 days, or we work free until you are.",
+      "Top 3 for 3 agreed keywords and cited by ChatGPT or Gemini within 120 days, or we work free until you are.",
     groups: [
       {
         key: "found",
         heading: "Get Found on Google",
         items: [
-          { label: "Website SEO for 20 searches", isNew: true },
+          { label: "Website SEO for 25 keywords", isNew: true },
           { label: "19-point Google profile audit and optimisation" },
           { label: "5 Google posts a week" },
           { label: "Maps rank tracking" },
@@ -197,7 +197,7 @@ export const PLANS_V2: Plan[] = [
         key: "cited",
         heading: "Get Cited by AI",
         items: [
-          { label: "AI citation work for 3 searches a month", isNew: true },
+          { label: "AI citation work for 3 keywords a month", isNew: true },
           { label: "AI search audit, setup and monitoring", isNew: true },
           { label: "10 articles a month", isNew: true },
           { label: "Quality backlinks every month", isNew: true },
@@ -344,7 +344,7 @@ export const ENTERPRISE = {
 
 export const PRICING_FAQ_NEW: { q: string; a: string }[] = [
   {
-    q: "What is an agreed search?",
+    q: "What is an agreed keyword?",
     a: 'A phrase your customers type or ask, such as "facial near me". We agree it with you at the start.',
   },
   {
