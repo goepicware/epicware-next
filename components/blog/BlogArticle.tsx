@@ -25,6 +25,14 @@ interface BlogArticleProps {
   ogImageHeight?: number;
 }
 
+/** Site share image: the og:image of posts that don't pass their own. */
+const DEFAULT_IMAGE = {
+  "@type": "ImageObject",
+  url: "https://www.epicware.ai/assets/HeroBanner-og.jpg",
+  width: 1448,
+  height: 1086,
+};
+
 export default function BlogArticle({
   schema,
   dateModified,
@@ -57,9 +65,9 @@ export default function BlogArticle({
     "@type": "BlogPosting",
     url: schemaUrl,
     dateModified: dateModified ?? datePublished,
-    ...(ogImage
-      ? { image: { "@type": "ImageObject", url: ogImage, width: ogImageWidth, height: ogImageHeight } }
-      : {}),
+    image: ogImage
+      ? { "@type": "ImageObject", url: ogImage, width: ogImageWidth, height: ogImageHeight }
+      : (schema.image ?? DEFAULT_IMAGE),
     publisher: {
       ...publisher,
       logo: {

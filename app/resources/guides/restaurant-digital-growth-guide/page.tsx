@@ -20,6 +20,7 @@ const schema = {
   "headline": "Restaurant Digital Growth Guide — Rank Higher, Get More Reviews, Fill Tables",
   "description": "The complete digital growth playbook for Singapore restaurant owners. GBP optimisation, review generation, and bad review removal strategies for F&B businesses.",
   "datePublished": "2026-06-01",
+  "image": { "@type": "ImageObject", "url": "https://www.epicware.ai/assets/HeroBanner-og.jpg", "width": 1448, "height": 1086 },
   "author": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "publisher": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "url": "https://www.epicware.ai/resources/guides/restaurant-digital-growth-guide"
@@ -28,6 +29,7 @@ const schema = {
 export default function Page() {
   return (
     <GuidePage
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Guides", href: "/resources/guides" }, { label: "Restaurant Digital Growth Guide" }]}
       schema={schema}
       badge="RESTAURANT GUIDE · SINGAPORE"
       h1="Restaurant Digital Growth Guide — Rank Higher, Get More Reviews, Fill Tables"
