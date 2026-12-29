@@ -21,6 +21,72 @@ const ROOT = path.join(__dirname, "..");
 const MIN_MARKET_FACTS = 4;
 const MIN_FAQS = 5;
 
+/**
+ * Hosts confirmed to block Vercel's build-server requests specifically,
+ * while loading fine for a normal browser/network. Confirmed 2026-12-29
+ * for federalregister.gov: a request without a convincing browser
+ * User-Agent gets redirected to an anti-bot interstitial
+ * (unblock.federalregister.gov), and from Vercel's build IPs that
+ * resolves to a 403; the exact same document URL, fetched with a real
+ * browser User-Agent, returns a direct 200 with no redirect. Re-verified
+ * the real target of
+ * https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials
+ * (the FTC's 16 CFR Part 465 rule, effective 2024-10-21) against the
+ * Federal Register API: title, effective date and abstract all match what
+ * the 6 citing pages say. Keep this list narrow and host-specific — it
+ * only forgives the one symptom below (a 403 from this exact host), not
+ * a genuinely broken link.
+ */
+const BUILD_BLOCKED_HOSTS = new Set(["www.federalregister.gov", "federalregister.gov"]);
+
+function isBuildBlockedHost(url: string): boolean {
+  try {
+    return BUILD_BLOCKED_HOSTS.has(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+type SourceUrlVerdict =
+  | { kind: "ok" }
+  | { kind: "warning"; message: string }
+  | { kind: "problem"; message: string };
+
+/**
+ * Turns an HTTP status (or null for a network error/timeout/DNS failure)
+ * into a pass/warn/fail verdict for one marketFacts[].sourceUrl. Exported
+ * so scripts/check-substance-gate-allowlist.ts can test it directly
+ * against simulated statuses without hitting the network.
+ */
+export function classifySourceUrlStatus(sourceUrl: string, status: number | null): SourceUrlVerdict {
+  if (status === 200) return { kind: "ok" };
+
+  const blocked = isBuildBlockedHost(sourceUrl);
+
+  if (status === null) {
+    // No response proves nothing by itself: it's indistinguishable from a
+    // transient network blip or a host blocking the build server's IP
+    // (observed with natlawreview.com from Vercel's build infra while the
+    // same URL loads fine from a normal browser/network) — so a normal
+    // host still just gets a warning here. But a host on the allowlist
+    // above gets no further benefit of the doubt: that allowlist exists
+    // for one confirmed, specific symptom (a 403, not a network failure),
+    // so a timeout/DNS error from it is still treated as broken.
+    return blocked
+      ? { kind: "problem", message: `sourceUrl could not be reached (network error/timeout/DNS, not a 403 — not forgiven even for an allowlisted host): ${sourceUrl}` }
+      : { kind: "warning", message: `sourceUrl could not be reached (network error/timeout — not necessarily dead): ${sourceUrl}` };
+  }
+
+  if (status === 403 && blocked) {
+    return {
+      kind: "warning",
+      message: `sourceUrl returned 403 from an allowlisted host (confirmed to block build-server requests while loading fine for a normal browser) — not treated as dead: ${sourceUrl}`,
+    };
+  }
+
+  return { kind: "problem", message: `sourceUrl returned ${status} (expected 200): ${sourceUrl}` };
+}
+
 interface CheckResult {
   id: string;
   draft: boolean;
@@ -64,15 +130,11 @@ async function checkFrontmatter(id: string, data: Record<string, unknown>, body:
         problems.push(`marketFacts[${i}].sourceUrl missing`);
       } else {
         const status = await checkUrlStatus(sourceUrl);
-        if (status === null) {
-          // No response proves nothing: it's indistinguishable from a transient
-          // network blip or a host blocking the build server's IP (observed with
-          // natlawreview.com from Vercel's build infra while the same URL loads
-          // fine from a normal browser/network). Only a confirmed bad status
-          // code below is treated as evidence the link is actually dead.
-          warnings.push(`marketFacts[${i}].sourceUrl could not be reached (network error/timeout — not necessarily dead): ${sourceUrl}`);
-        } else if (status !== 200) {
-          problems.push(`marketFacts[${i}].sourceUrl returned ${status} (expected 200): ${sourceUrl}`);
+        const verdict = classifySourceUrlStatus(sourceUrl, status);
+        if (verdict.kind === "problem") {
+          problems.push(`marketFacts[${i}].${verdict.message} — cited by ${id}`);
+        } else if (verdict.kind === "warning") {
+          warnings.push(`marketFacts[${i}].${verdict.message} — cited by ${id}`);
         }
       }
     }
@@ -224,8 +286,12 @@ async function main() {
   console.log("\nAll live (draft:false) pages pass the substance gate.");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+// Only run the gate when this file is executed directly (tsx scripts/check-page-substance.ts),
+// not when scripts/check-substance-gate-host-allowlist.ts imports classifySourceUrlStatus from it.
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
 

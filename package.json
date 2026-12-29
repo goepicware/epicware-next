@@ -15,7 +15,7 @@
     "check:sitemap-noindex": "tsx scripts/check-sitemap-noindex.ts",
     "check:no-raw-gtag-conversion": "tsx scripts/check-no-raw-gtag-conversion.ts",
     "check:google-ads-tracking": "tsx scripts/check-google-ads-tracking.ts",
-    "check:pages": "tsx scripts/check-page-similarity.ts && tsx scripts/check-page-substance.ts && tsx scripts/check-page-honesty.ts && tsx scripts/check-sitemap-noindex.ts && tsx scripts/check-no-raw-gtag-conversion.ts && tsx scripts/check-google-ads-tracking.ts && tsx scripts/check-meta-description-length.ts",
+    "check:pages": "tsx scripts/check-page-similarity.ts && tsx scripts/check-page-substance.ts && tsx scripts/check-substance-gate-host-allowlist.ts && tsx scripts/check-page-honesty.ts && tsx scripts/check-sitemap-noindex.ts && tsx scripts/check-no-raw-gtag-conversion.ts && tsx scripts/check-google-ads-tracking.ts && tsx scripts/check-meta-description-length.ts",
     "check:live-endpoints": "tsx --env-file-if-exists=.env.local scripts/check-live-endpoints.ts",
     "check:breadcrumb-schema": "tsx scripts/check-breadcrumb-schema.ts",
     "check:image-dimensions": "tsx scripts/check-image-dimensions.ts"
