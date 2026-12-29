@@ -7,6 +7,7 @@ import MoneyPageLinkRings from "@/components/site/MoneyPageLinkRings";
 import ServiceLeadCTA from "@/components/site/ServiceLeadCTA";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { LEAD_CTA_CONFIG } from "@/lib/site/leadCTA";
+import { getServiceLanguages } from "@/lib/site/content";
 
 /**
  * Merged from app/reputation-management-singapore/page.tsx (used as the
@@ -27,7 +28,10 @@ export const metadata: Metadata = {
   title: { absolute: "Google Reviews & Reputation Management Singapore | Epicware" },
   description:
     "Online reputation management services in Singapore: our agency team grows your Google reviews, replies to every review and removes policy-breaking ones.",
-  alternates: { canonical: "https://www.epicware.ai/locations/singapore/review-management" },
+  alternates: {
+    canonical: "https://www.epicware.ai/locations/singapore/review-management",
+    languages: getServiceLanguages("review-management"),
+  },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Google Reviews & Reputation Management Singapore | Epicware",
