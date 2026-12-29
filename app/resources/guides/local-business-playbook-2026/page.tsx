@@ -20,6 +20,7 @@ const schema = {
   "headline": "Local Business Playbook 2026 — Google Maps, AI Search & Reputation",
   "description": "The 2026 guide to local SEO for Singapore SMBs. AI search, Google Maps, GBP optimisation, and reputation management strategies that work in the current landscape.",
   "datePublished": "2026-06-01",
+  "image": { "@type": "ImageObject", "url": "https://www.epicware.ai/assets/HeroBanner-og.jpg", "width": 1448, "height": 1086 },
   "author": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "publisher": { "@type": "Organization", "name": "Epicware Pte. Ltd.", "url": "https://www.epicware.ai" },
   "url": "https://www.epicware.ai/resources/guides/local-business-playbook-2026"
@@ -28,6 +29,7 @@ const schema = {
 export default function Page() {
   return (
     <GuidePage
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Guides", href: "/resources/guides" }, { label: "Local Business Playbook 2026" }]}
       schema={schema}
       badge="LOCAL BUSINESS PLAYBOOK 2026"
       h1="Local Business Playbook 2026 — Google Maps, AI Search & Reputation"

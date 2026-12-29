@@ -289,6 +289,12 @@ const WONT_DO = [
 
 const CASE_STUDIES = [
   {
+    tag: "Furniture & mattress retail · 1 showroom",
+    title: "From 1 Keyword to 22: How a Singapore Furniture Store Won Google, Maps and AI Search",
+    stats: ["1 → 22 page-one keywords", "7 #1 rankings", "3 AI Overview citations"],
+    href: "/case-studies/furniture-store-seo-singapore",
+  },
+  {
     tag: "Medical Aesthetics · 2 outlets",
     title: "Top 3 in 60 Days: How a Singapore Medical Aesthetic Clinic Won Orchard and Hougang",
     stats: ["#1 Map Pack, Hougang", "#1 ChatGPT recommendation, Orchard", "+25% calls & enquiries"],
@@ -421,6 +427,10 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "What is the difference between SEO and GEO?",
     a: "SEO wins rankings in Google's organic results. GEO (generative engine optimisation) wins citations in AI answers like ChatGPT and Google AI Overviews. See our GEO services at /locations/singapore/ai-search-visibility.",
+  },
+  {
+    q: "What does an AI SEO agency in Singapore do?",
+    a: "An AI SEO agency gets your business found in AI answers as well as Google results. The work is clear business facts, schema markup, pages that answer real customer questions, and mentions on sites that AI tools trust. Epicware does this alongside technical SEO, content and Google Maps, and tracks where you appear.",
   },
   {
     q: "Can SEO get my business recommended by ChatGPT or Google AI Overviews?",
@@ -1061,8 +1071,8 @@ export default function SeoAgencySingaporePage() {
           </div>
           <p className="text-sm text-muted-foreground">
             {/* "5 markets" removed — Epicware is Singapore-built with no confirmed active presence in 4 other markets; don't claim one.
-                "5 published case studies" corrected to 6 — actual count of app/case-studies/* subdirectories. */}
-            {PROOF.outletsManaged.value} outlets managed · 6 dated #1 results · 6 published case studies
+                "5 published case studies" corrected to 10 — actual count of app/case-studies/* subdirectories. */}
+            {PROOF.outletsManaged.value} outlets managed · 6 dated #1 results · 10 published case studies
           </p>
         </div>
       </section>
