@@ -1,47 +1,60 @@
-const ADD_ONS = [
-  {
-    name: "Bad Review Removal",
-    price: "$200 / review",
-    note: "Charged upfront. Refunded in full if not removed within 3 months.",
-    highlight: true,
-  },
-  {
-    name: "10-Page Website Build",
-    price: "$3,000 one-time",
-    note: "A professionally designed 10-page website, built for local SEO and conversions.",
-    highlight: false,
-  },
-  {
-    name: "WordPress Maintenance",
-    price: "$500 / month",
-    note: "Ongoing updates, security hardening, backups, and performance monitoring for your WordPress site.",
-    highlight: false,
-  },
-];
+import { ADDON_GROUPS, type AddOnTile } from "@/lib/pricing-plans";
+
+function Tile({ tile }: { tile: AddOnTile }) {
+  return (
+    <div className="flex flex-col gap-2 rounded-[20px] border border-border/60 bg-card p-6">
+      <h4 className="font-display font-semibold text-[19px]">{tile.name}</h4>
+      <div className="font-display font-semibold text-2xl">
+        {tile.status === "coming-soon" ? (
+          <span className="text-muted-foreground text-lg">Coming soon</span>
+        ) : (
+          <>
+            {tile.price} <small className="font-sans font-medium text-sm text-muted-foreground">{tile.period}</small>
+          </>
+        )}
+      </div>
+      <p className="text-[15px] leading-relaxed text-muted-foreground">{tile.body}</p>
+      {(tile.includes || tile.includesNew) && (
+        <ul className="mt-1 text-[15px] leading-snug">
+          {tile.includes?.map((line) => (
+            <li key={line} className="border-t border-border/60 py-[9px]">
+              {line}
+            </li>
+          ))}
+          {tile.includesNew?.map((line) => (
+            <li key={line} className="border-t border-border/60 py-[9px] font-semibold">
+              {line}
+            </li>
+          ))}
+        </ul>
+      )}
+      {tile.footer && <p className="mt-auto pt-3 text-sm font-semibold text-[#532B50]">{tile.footer}</p>}
+    </div>
+  );
+}
 
 export default function AddOns() {
   return (
-    <div className="rounded-3xl border border-border/60 bg-muted/30 p-8">
-      <h3 className="font-display font-semibold text-foreground text-lg mb-5">
-        Add-Ons
-      </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        {ADD_ONS.map((a) => (
+    <div className="rounded-[28px] bg-[#F6F1F5] px-6 py-11 lg:px-10 lg:py-16">
+      <h2 className="font-display font-bold text-[clamp(1.75rem,4vw,2.75rem)] leading-tight tracking-tight mb-10">
+        Add what you need.
+      </h2>
+
+      <div className="flex flex-col gap-10">
+        {ADDON_GROUPS.map((group, i) => (
           <div
-            key={a.name}
-            className={`rounded-2xl p-5 border ${a.highlight ? "border-primary/30 bg-primary/5" : "border-border/60 bg-card"}`}
+            key={group.key}
+            className={`flex flex-wrap gap-6 lg:gap-10 ${i > 0 ? "border-t border-[#DDD2DB] pt-10" : ""}`}
           >
-            <p className="font-semibold text-foreground text-sm mb-1">
-              {a.name}
-            </p>
-            <p
-              className={`font-bold text-lg mb-2 ${a.highlight ? "text-primary" : "text-foreground"}`}
-            >
-              {a.price}
-            </p>
-            <p className="text-xs text-muted-foreground leading-snug">
-              {a.note}
-            </p>
+            <div className="flex-1 min-w-[220px] max-w-[280px]">
+              <h3 className="font-display font-semibold text-2xl text-[#532B50]">{group.heading}</h3>
+              {group.note && <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{group.note}</p>}
+            </div>
+            <div className="flex-[999] min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {group.tiles.map((tile) => (
+                <Tile key={tile.name} tile={tile} />
+              ))}
+            </div>
           </div>
         ))}
       </div>

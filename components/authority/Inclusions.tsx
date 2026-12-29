@@ -35,7 +35,7 @@ export default function Inclusions() {
         <div className="rounded-2xl border border-primary/20 bg-primary/5 px-6 py-5 text-center">
           <p className="text-sm font-semibold text-foreground">
             <span className="text-primary">Outcome: </span>
-            top 5 in the Map Pack and AI search.
+            top 3 in the Map Pack and AI search.
           </p>
         </div>
       </div>

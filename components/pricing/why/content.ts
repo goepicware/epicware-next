@@ -11,7 +11,7 @@ export const STACK_VALUES: {
   total: string | null;
 } = {
   posts: null,
-  reviewRemovals: "S$1,000",
+  reviewRemovals: "$1,000",
   aiCitation: null,
   backlinks: null,
   geo: null,
@@ -43,9 +43,9 @@ export const WHY_CONTENT = {
     header: "TYPICAL AGENCY RECEIPT",
     sub: "Retainer · 12-month term",
     rows: [
-      { label: "Monthly retainer", value: "S$1,890", tone: "ink" as const },
+      { label: "Monthly retainer", value: "$1,890", tone: "ink" as const },
       { label: "Blog uploads, page fixes", value: "+ per hour", tone: "orange" as const },
-      { label: "Months 1–2, before the guarantee clock starts", value: "S$3,780", tone: "orange" as const, nowrap: true },
+      { label: "Months 1–2, before the guarantee clock starts", value: "$3,780", tone: "orange" as const, nowrap: true },
       { label: "Prepay for the best rate", value: "6–12 mo locked", tone: "orange" as const },
     ],
     totalLabel: "Rankings delivered",
@@ -116,17 +116,17 @@ export const WHY_CONTENT = {
     boxHeader: "Domination · monthly",
     boxBadge: "BEST VALUE",
     items: [
-      { label: "10 SEO blog posts, published on your site", key: "posts" as const },
+      { label: "10 articles published on your site", key: "posts" as const },
       { label: "5 bad review removals", key: "reviewRemovals" as const },
-      { label: "AI citation work on 3 tracked keywords", key: "aiCitation" as const },
+      { label: "AI citation work on 3 searches a month", key: "aiCitation" as const },
       { label: "DA20+ backlinks", key: "backlinks" as const },
-      { label: "GEO audit, schema and authority signals", key: "geo" as const },
+      { label: "AI search audit, setup and monthly monitoring", key: "geo" as const },
       { label: "Live dashboard + Revenue Impact Report", key: "dashboard" as const },
       { label: "Competitors you choose, tracked weekly", key: null, fixedValue: "Included" },
     ],
     totalLabelPre: "Total value ",
     priceLabel: "You pay ",
-    price: "S$1,800",
+    price: "$1,800",
     priceSuffix: "/mo",
   },
 
@@ -141,18 +141,17 @@ export const WHY_CONTENT = {
     heading: "We don't promise effort. We guarantee rankings.",
     sub: "If we miss the target, you don't pay to keep waiting.",
     tiers: [
-      { name: "Authority", terms: "Top 3 on Google Maps · 1 keyword · 90 days", orangeName: false },
+      { name: "Authority", terms: "Top 3 on Google Maps · 1 agreed search · 90 days", orangeName: false },
       {
         name: "Domination",
-        terms: "Top 3 on 3 keywords + named by ChatGPT or Gemini · 120 days",
+        terms: "Top 3 on 3 agreed searches + named by ChatGPT or Gemini · 120 days",
         orangeName: true,
       },
-      { name: "Full Stack", terms: "Ad leads in 30 days · Top 3 in 120 days", orangeName: false },
     ],
     effortLabel: "ALL WE NEED FROM YOU:",
-    pills: ["✓ Approve keywords once", "✓ Share access"],
+    pills: ["✓ Approve searches once", "✓ Share access"],
     smallPrint:
-      "Bad review removal: S$200 per review, fully refunded if it isn't removed within 3 months.",
+      "Bad review removal: $200 per review, fully refunded if it isn't removed within 3 months.",
   },
 
   proof: {

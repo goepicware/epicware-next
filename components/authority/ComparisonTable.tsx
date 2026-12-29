@@ -3,14 +3,14 @@ import { formatPrice } from "@/lib/pricing-data";
 
 const ROWS = [
   { feature: "Bad review removal", foundation: "None", authority: "1 per month ($200 value)" },
-  { feature: "GBP posts", foundation: "2 per week", authority: "5 per week" },
+  { feature: "GBP posts", foundation: "3 per week", authority: "5 per week" },
   { feature: "GBP audit", foundation: "Optimization", authority: "Full 19-point audit + optimization" },
   { feature: "Keyword research", foundation: "Keywords + competitors", authority: "Blue Ocean + competitor monitoring" },
   { feature: "Maps grid scan + ranking dashboard", foundation: "None", authority: "Included" },
   { feature: "GEO/AEO AI citation", foundation: "None", authority: "1 tracked keyword per month" },
   { feature: "Article generation + backlinking", foundation: "None", authority: "Included" },
   { feature: "Monthly performance report", foundation: "Dashboard only", authority: "Included" },
-  { feature: "Outcome", foundation: "Better visibility", authority: "Top 5 in Map Pack and AI search" },
+  { feature: "Outcome", foundation: "Better visibility", authority: "Top 3 in Map Pack and AI search" },
   { feature: "Guarantee", foundation: "None", authority: "Top 3 on Maps in 90 days, or work continues free" },
 ];
 

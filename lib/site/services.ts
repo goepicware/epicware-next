@@ -34,7 +34,7 @@ export interface Service {
   name: string;
   shortDescription: string;
   subFeatures: SubFeature[];
-  /** Omitted for offerings with no standalone plan price (e.g. paid-ads, bundled into Full Stack). */
+  /** Omitted for offerings with no standalone plan price (e.g. paid-ads, sold as an add-on). */
   planKey?: PlanKey;
   /**
    * False for an offering that exists in the taxonomy (so forms like
@@ -122,7 +122,7 @@ export const SERVICES: Service[] = [
   {
     slug: "paid-ads",
     name: "Paid Ads (Google & Meta)",
-    shortDescription: "Paid ad management across Meta and Google, bundled with Full Stack.",
+    shortDescription: "Paid ad management across Google, Meta and ChatGPT, available as an add-on to any plan.",
     subFeatures: [],
     hasPage: false,
   },
