@@ -368,3 +368,43 @@
     transform: none !important;
   }
 }
+
+/* /pricing plan cards — 3-up grid where every card shares the same row
+   tracks (name+outcome, price+CTA, 6 feature groups, guarantee — 9 rows)
+   via CSS subgrid, so a short card (Foundation) still lines up with a
+   tall one (Domination). */
+.plan-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .plan-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  .plan-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 9;
+  }
+}
+
+/* Desktop/mobile split for plan cards. Plain CSS, not Tailwind's
+   hidden/lg:block utilities: those two utilities reproducibly failed to
+   toggle correctly in testing (hidden lg:block stayed display:none past
+   the lg breakpoint) even in a clean production build. */
+.plan-card-desktop {
+  display: none;
+}
+.plan-card-mobile {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .plan-card-desktop {
+    display: block;
+  }
+  .plan-card-mobile {
+    display: none;
+  }
+}
