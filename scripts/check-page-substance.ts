@@ -20,6 +20,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const MIN_MARKET_FACTS = 4;
 const MIN_FAQS = 5;
+/** Statuses that mean "this host refused an automated request", not "this page is gone". */
+const BOT_REFUSAL_STATUSES = new Set([401, 403, 429]);
+
+/**
+ * True when a non-200 response doesn't prove the source is dead: the host
+ * refused a script (e.g. whitespark.beehiiv.com answers 403 to some clients
+ * and 200 to browsers) or was failing itself (5xx). 404, 410 and any other
+ * status still block the build.
+ */
+function isInconclusiveStatus(status: number): boolean {
+  return BOT_REFUSAL_STATUSES.has(status) || status >= 500;
+}
 
 interface CheckResult {
   id: string;
@@ -69,8 +81,10 @@ async function checkFrontmatter(id: string, data: Record<string, unknown>, body:
           // network blip or a host blocking the build server's IP (observed with
           // natlawreview.com from Vercel's build infra while the same URL loads
           // fine from a normal browser/network). Only a confirmed bad status
-          // code below is treated as evidence the link is actually dead.
+          // code (404, 410, …) below is treated as evidence the link is actually dead.
           warnings.push(`marketFacts[${i}].sourceUrl could not be reached (network error/timeout — not necessarily dead): ${sourceUrl}`);
+        } else if (isInconclusiveStatus(status)) {
+          warnings.push(`marketFacts[${i}].sourceUrl returned ${status} (host refused or failed, not necessarily dead; check in a browser): ${sourceUrl}`);
         } else if (status !== 200) {
           problems.push(`marketFacts[${i}].sourceUrl returned ${status} (expected 200): ${sourceUrl}`);
         }
