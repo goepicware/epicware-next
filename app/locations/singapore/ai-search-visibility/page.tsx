@@ -7,12 +7,16 @@ import MoneyPageLinkRings from "@/components/site/MoneyPageLinkRings";
 import ServiceLeadCTA from "@/components/site/ServiceLeadCTA";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { LEAD_CTA_CONFIG } from "@/lib/site/leadCTA";
+import { getServiceLanguages } from "@/lib/site/content";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Search Agency Singapore | AI Visibility | Epicware" },
   description:
     "Epicware is an AI search agency in Singapore. Get your business recommended on ChatGPT, Gemini and Google AI Overviews. Book a free AI visibility audit.",
-  alternates: { canonical: "https://www.epicware.ai/locations/singapore/ai-search-visibility" },
+  alternates: {
+    canonical: "https://www.epicware.ai/locations/singapore/ai-search-visibility",
+    languages: getServiceLanguages("ai-search-visibility"),
+  },
   openGraph: {
     images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "AI Search Agency Singapore | AI Visibility | Epicware",

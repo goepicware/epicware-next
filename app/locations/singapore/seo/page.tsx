@@ -31,6 +31,7 @@ import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { PLANS, formatPrice } from "@/lib/pricing-data";
 import { PROOF, formatGoogleRatingBadge } from "@/lib/site/proof";
+import { getServiceLanguages } from "@/lib/site/content";
 
 const CANONICAL = "https://www.epicware.ai/locations/singapore/seo";
 
@@ -38,7 +39,10 @@ export const metadata: Metadata = {
   title: { absolute: "Best SEO Agency in Singapore | AI-Powered | Epicware" },
   description:
     "Epicware is an AI-powered SEO agency in Singapore. Our SEO services rank you on Google, Google Maps and AI search, with live data and dated proof.",
-  alternates: { canonical: CANONICAL },
+  alternates: {
+    canonical: CANONICAL,
+    languages: getServiceLanguages("seo"),
+  },
   openGraph: {
     title: "Best SEO Agency in Singapore | AI-Powered | Epicware",
     description:

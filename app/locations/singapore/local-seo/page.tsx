@@ -36,12 +36,16 @@ import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FinalCTA from "@/components/home/FinalCTA";
 import MoneyPageLinkRings from "@/components/site/MoneyPageLinkRings";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
+import { getServiceLanguages } from "@/lib/site/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Best Local SEO Agency in Singapore | Epicware" },
   description:
     `Best local SEO agency in Singapore? Epicware runs citations, reviews and rank tracking on our own software — ${PROOF.outletsManaged.value} outlets managed.`,
-  alternates: { canonical: "https://www.epicware.ai/locations/singapore/local-seo" },
+  alternates: {
+    canonical: "https://www.epicware.ai/locations/singapore/local-seo",
+    languages: getServiceLanguages("local-seo"),
+  },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Best Local SEO Agency in Singapore | Epicware",

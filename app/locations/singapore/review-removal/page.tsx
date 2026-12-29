@@ -7,12 +7,16 @@ import MoneyPageLinkRings from "@/components/site/MoneyPageLinkRings";
 import ServiceLeadCTA from "@/components/site/ServiceLeadCTA";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { LEAD_CTA_CONFIG } from "@/lib/site/leadCTA";
+import { getServiceLanguages } from "@/lib/site/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Bad Google Review Removal in Singapore | Epicware" },
   description:
     "Remove fake, malicious and policy-violating Google reviews in Singapore. Free eligibility check, formal Google requests and escalation until a decision.",
-  alternates: { canonical: "https://www.epicware.ai/locations/singapore/review-removal" },
+  alternates: {
+    canonical: "https://www.epicware.ai/locations/singapore/review-removal",
+    languages: getServiceLanguages("review-removal"),
+  },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Bad Google Review Removal in Singapore | Epicware",

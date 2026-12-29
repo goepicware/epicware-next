@@ -41,12 +41,16 @@ import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FinalCTA from "@/components/home/FinalCTA";
 import MoneyPageLinkRings from "@/components/site/MoneyPageLinkRings";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
+import { getServiceLanguages } from "@/lib/site/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Best Google Maps SEO Agency in Singapore | Epicware" },
   description:
     "Best Google Maps SEO agency in Singapore? Epicware runs a 19-point GBP audit, fixes in 48 hours, weekly posts and rank tracking. Get a quote.",
-  alternates: { canonical: "https://www.epicware.ai/locations/singapore/google-business-profile" },
+  alternates: {
+    canonical: "https://www.epicware.ai/locations/singapore/google-business-profile",
+    languages: getServiceLanguages("google-business-profile"),
+  },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Best Google Maps SEO Agency in Singapore | Epicware",
