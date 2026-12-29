@@ -15,7 +15,7 @@ export default function PlanCardDesktop({ plan, annual }: { plan: Plan; annual: 
 
   return (
     <article
-      className={`plan-card rounded-[28px] border p-7 ${
+      className={`plan-card-desktop rounded-[28px] border p-7 ${
         dark ? "bg-[#42203F] border-[#42203F] text-white" : "bg-card border-border/60 text-foreground"
       }`}
     >
@@ -57,7 +57,11 @@ export default function PlanCardDesktop({ plan, annual }: { plan: Plan; annual: 
       {/* 3–8. feature groups */}
       {plan.groups.map((group) => (
         <div key={group.key} className="pt-5">
-          <h4 className={`mb-1.5 font-display font-semibold text-[17px] ${dark ? "text-white" : "text-[#532B50]"}`}>
+          <h4
+            className={`mb-1.5 rounded-[10px] px-3.5 py-[9px] font-display font-semibold text-[17px] ${
+              dark ? "bg-[#643E60] text-white" : "bg-[#F1E8EF] text-[#532B50]"
+            }`}
+          >
             {group.heading}
           </h4>
           {group.badge && (
@@ -74,20 +78,18 @@ export default function PlanCardDesktop({ plan, annual }: { plan: Plan; annual: 
         </div>
       ))}
 
-      {/* 9. guarantee */}
-      <div
-        className={`mt-5 rounded-2xl px-5 py-[18px] text-[15px] leading-relaxed ${
-          dark ? "bg-[#56314F]" : "bg-[#F6F1F5] text-foreground"
-        }`}
-      >
-        {plan.guarantee ? (
-          <>
-            <strong>Our guarantee.</strong> {plan.guarantee}
-          </>
-        ) : (
-          "No guarantee."
-        )}
-      </div>
+      {/* 9. guarantee — empty when the plan has none, keeps the subgrid row */}
+      {plan.guarantee ? (
+        <div
+          className={`mt-5 rounded-2xl px-5 py-[18px] text-[15px] leading-relaxed ${
+            dark ? "bg-[#56314F]" : "bg-[#F6F1F5] text-foreground"
+          }`}
+        >
+          <strong>Our guarantee.</strong> {plan.guarantee}
+        </div>
+      ) : (
+        <div />
+      )}
     </article>
   );
 }

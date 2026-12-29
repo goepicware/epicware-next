@@ -369,10 +369,15 @@
   }
 }
 
-/* /pricing plan cards — 3-up grid where every card shares the same row
-   tracks (name+outcome, price+CTA, 6 feature groups, guarantee — 9 rows)
-   via CSS subgrid, so a short card (Foundation) still lines up with a
-   tall one (Domination). */
+/* /pricing plan cards — 3-up grid. The first 8 of each card's 9 top-level
+   rows (name+outcome, price+CTA, 6 feature groups) get their height
+   matched across the 3 cards at runtime (PricingCards.tsx) so a short
+   plan (Foundation) still lines up row for row with a tall one
+   (Domination). CSS subgrid was tried first but this browser does not
+   content-size subgrid rows that have no non-subgrid sibling — every
+   row came out equal-height instead of matched-to-content, so the match
+   is done in JS instead. The 9th row (guarantee) is left unmatched on
+   purpose: Foundation has none, and should end up shorter, not padded. */
 .plan-card-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -381,12 +386,7 @@
 @media (min-width: 1024px) {
   .plan-card-grid {
     grid-template-columns: repeat(3, 1fr);
-    align-items: stretch;
-  }
-  .plan-card {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 9;
+    align-items: start;
   }
 }
 
@@ -405,6 +405,23 @@
     display: block;
   }
   .plan-card-mobile {
+    display: none;
+  }
+}
+
+/* Same plain-CSS split as above, for the billing toggle on /pricing:
+   right of the headline on desktop, centered above the cards on phones. */
+.pricing-toggle-desktop {
+  display: none;
+}
+.pricing-toggle-mobile {
+  display: flex;
+}
+@media (min-width: 1024px) {
+  .pricing-toggle-desktop {
+    display: block;
+  }
+  .pricing-toggle-mobile {
     display: none;
   }
 }

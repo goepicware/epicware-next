@@ -118,7 +118,7 @@ export const WHY_CONTENT = {
     items: [
       { label: "10 articles published on your site", key: "posts" as const },
       { label: "5 bad review removals", key: "reviewRemovals" as const },
-      { label: "AI citation work on 3 searches a month", key: "aiCitation" as const },
+      { label: "AI citation work on 3 keywords a month", key: "aiCitation" as const },
       { label: "DA20+ backlinks", key: "backlinks" as const },
       { label: "AI search audit, setup and monthly monitoring", key: "geo" as const },
       { label: "Live dashboard + Revenue Impact Report", key: "dashboard" as const },
@@ -141,10 +141,10 @@ export const WHY_CONTENT = {
     heading: "We don't promise effort. We guarantee rankings.",
     sub: "If we miss the target, you don't pay to keep waiting.",
     tiers: [
-      { name: "Authority", terms: "Top 3 on Google Maps · 1 agreed search · 90 days", orangeName: false },
+      { name: "Authority", terms: "Top 3 on Google Maps · 1 agreed keyword · 90 days", orangeName: false },
       {
         name: "Domination",
-        terms: "Top 3 on 3 agreed searches + named by ChatGPT or Gemini · 120 days",
+        terms: "Top 3 on 3 agreed keywords + named by ChatGPT or Gemini · 120 days",
         orangeName: true,
       },
     ],

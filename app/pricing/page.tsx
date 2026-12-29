@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PricingCards from "@/components/pricing/PricingCards";
+import PricingHero from "@/components/pricing/PricingHero";
 import WhyEpicware from "@/components/pricing/WhyEpicware";
 import AddOns from "@/components/pricing/AddOns";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
@@ -35,9 +35,9 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which Epicware plan is right for a clinic or restaurant with one or two outlets?",
-    a: "Most single-outlet clinics, restaurants and salons start on the Foundation plan ($299/month), which covers Google profile optimisation, review management and AI social content. If you want to rank in the Map Pack for an agreed search and get AI citation work started, the Authority plan ($899/month) is the next step. Additional outlets can be added to any plan at $99/month each.",
+    a: "Most single-outlet clinics, restaurants and salons start on the Foundation plan ($299/month), which covers Google profile optimisation, review management and AI social content. If you want to rank in the Map Pack for an agreed keyword and get AI citation work started, the Authority plan ($899/month) is the next step. Additional outlets can be added to any plan at $99/month each.",
   },
-  PRICING_FAQ_NEW[0], // What is an agreed search?
+  PRICING_FAQ_NEW[0], // What is an agreed keyword?
   {
     q: "How does Epicware's pricing compare with other local SEO agencies in Singapore?",
     a: "A typical Singapore local SEO agency retainer runs $800–$2,500/month, with no guaranteed results and no bad review removal included. Epicware's Foundation plan starts at $299/month. Bad review removal is separate at $200/review, charged upfront and refunded in full if the review isn't removed within 3 months.",
@@ -148,18 +148,11 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaAddOns) }} />
 
       {/* Hero + plan cards */}
-      <section className="pt-16 pb-14 lg:pt-20">
+      {/* pt accounts for the fixed header's own ~100px footprint plus the
+          required clear space below it: 48px on phones, 80px on desktop. */}
+      <section className="pt-[148px] pb-14 lg:pt-[180px]">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="max-w-3xl mb-10">
-            <h1 className="font-display font-bold text-foreground text-[2.25rem] lg:text-[3.5rem] leading-[1.06] tracking-tight text-balance">
-              Your next customer will ask Google, Maps or AI. Be the answer.
-            </h1>
-            <p className="mt-5 text-lg lg:text-xl text-muted-foreground leading-relaxed">
-              Every deliverable, listed. No lock-in. Cancel with 30 days&apos; notice.
-            </p>
-          </div>
-
-          <PricingCards />
+          <PricingHero />
 
           <p className="text-center text-sm text-muted-foreground mt-6">
             See{" "}
