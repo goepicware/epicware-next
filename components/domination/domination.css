@@ -61,10 +61,34 @@
   margin: auto;
   padding-inline: max(16px, 2.5vw);
 }
+/* The site header is `position: fixed` (components/layout/Header.tsx), so it
+   takes no space in flow and would otherwise sit on top of the hero panel.
+   148px/180px match the top padding /pricing already uses to clear the same
+   fixed header (app/pricing/page.tsx's `pt-[148px] lg:pt-[180px]`), so the
+   hero lines up with how every other page handles this header. */
+.dom-wrap-top {
+  padding-top: 148px;
+}
+@media (min-width: 1024px) {
+  .dom-wrap-top {
+    padding-top: 180px;
+  }
+}
+/* "See all 20 deliverables" jumps to #deliverables — without this the fixed
+   header would cover the heading it scrolls to. */
+#deliverables {
+  scroll-margin-top: 120px;
+}
 .dom-sec {
   padding-block: clamp(56px, 8vw, 112px);
 }
-.dom-lead {
+/* `.dom-page .dom-lead` (two classes) rather than `.dom-lead` alone: a bare
+   single-class selector is LESS specific than the `.dom-page p { margin: 0 }`
+   reset above (one class + one element), so margin-top here would silently
+   lose to that reset regardless of source order. Same reasoning applies to
+   `.dom-for` and `.dom-reply` below — every margin set on a `p` in this file
+   needs at least two classes of specificity to survive the reset. */
+.dom-page .dom-lead {
   color: var(--soft);
   font-size: 19px;
   max-width: 60ch;
@@ -368,7 +392,7 @@
     transform: scale(1.7) rotate(-8deg);
   }
 }
-.dom-reply {
+.dom-page .dom-reply {
   margin-top: 12px;
   background: var(--tint);
   border-radius: 12px;
@@ -577,7 +601,10 @@
 }
 
 /* ---- How it works + guarantee -------------------------------------- */
-.dom-steps {
+/* `.dom-page .dom-steps`, not `.dom-steps`: it's a <ul>, and a bare single
+   class loses its margin-top to the `.dom-page ul { margin: 0 }` reset for
+   the same specificity reason as .dom-lead/.dom-for/.dom-reply above. */
+.dom-page .dom-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px;
@@ -833,7 +860,6 @@
 
 /* ---- Hero ------------------------------------------------------------ */
 .dom-hero {
-  margin-top: 20px;
   border-radius: clamp(28px, 4vw, 48px);
   background: var(--plum) linear-gradient(100deg, #74366f, #452142);
   color: #fff;
@@ -843,7 +869,7 @@
   gap: clamp(28px, 4vw, 64px);
   align-items: center;
 }
-.dom-for {
+.dom-page .dom-for {
   display: block;
   margin-bottom: 22px;
   padding: 7px 16px;
@@ -891,6 +917,9 @@
 }
 .dom-hero .dom-lead {
   color: #fff;
+  /* 24px here vs. the 16px default: the hero's lead sits right under the
+     white word box (.dom-pill), not a plain heading, so it gets extra room. */
+  margin-top: 24px;
 }
 .dom-hero .dom-note {
   color: #f0dfee;

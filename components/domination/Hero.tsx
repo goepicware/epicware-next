@@ -48,7 +48,7 @@ export default function Hero() {
   const businessName = name || "Your Business";
 
   return (
-    <div className="dom-wrap">
+    <div className="dom-wrap dom-wrap-top">
       <section className="dom-hero dom-dark">
         <div>
           <p className={`dom-for ${name ? "dom-for-shown" : ""}`}>Prepared for {name}</p>
