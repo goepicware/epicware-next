@@ -220,6 +220,8 @@ export default function Footer() {
                 <img
                   src="https://img.turbo0.com/badge-listed-light.svg"
                   alt="Listed on Turbo0"
+                  width={108}
+                  height={36}
                   style={{ height: 36, width: "auto" }}
                 />
               </a>

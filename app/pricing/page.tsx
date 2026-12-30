@@ -1,61 +1,65 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PricingCards from "@/components/pricing/PricingCards";
+import PricingHero from "@/components/pricing/PricingHero";
 import WhyEpicware from "@/components/pricing/WhyEpicware";
 import AddOns from "@/components/pricing/AddOns";
-import FinalCTA from "@/components/home/FinalCTA";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
-import { PRICING } from "@/lib/site/proof";
+import { PLANS_V2, ADDON_GROUPS, ENTERPRISE, PRICING_FAQ_NEW } from "@/lib/pricing-plans";
 
 export const metadata: Metadata = {
   title: { absolute: "Pricing: SEO, Local SEO & Reputation Plans | Epicware" },
   description:
-    "SEO pricing in Singapore, published: Epicware plans run S$299 to S$3,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
+    "SEO pricing in Singapore, published: Epicware plans run S$299 to S$1,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
   alternates: { canonical: "https://www.epicware.ai/pricing" },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
     title: "Pricing: SEO, Local SEO & Reputation Plans | Epicware",
     description:
-      "SEO pricing in Singapore, published: Epicware plans run S$299 to S$3,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
+      "SEO pricing in Singapore, published: Epicware plans run S$299 to S$1,800 a month for local SEO, Google Maps, AI search and reviews. Month to month.",
     url: "https://www.epicware.ai/pricing",
   },
 };
 
+const [FOUNDATION, AUTHORITY, DOMINATION] = PLANS_V2;
+const sgd = (n: number) => `S$${n.toLocaleString("en-SG")}`;
+
 // Single source of truth for the pricing FAQ — drives both the visible
-// accordion below and the FAQPage JSON-LD, so the two can never drift apart.
+// accordion below and the FAQPage JSON-LD, so the two can never drift
+// apart. The 4 items from PRICING_FAQ_NEW (lib/pricing-plans.ts) are
+// spliced in among the existing, still-accurate questions.
 const FAQS: { q: string; a: string }[] = [
   {
     q: "How much does SEO cost in Singapore with Epicware?",
-    a: `Epicware's plans cost S$${PRICING.plans.foundation.monthly} to S$${PRICING.plans.fullStack.monthly.toLocaleString("en-SG")} a month. Foundation (S$${PRICING.plans.foundation.monthly}) covers review collection and Google Business Profile optimisation; Authority (S$${PRICING.plans.authority.monthly}) adds full local SEO and Maps rank tracking; Domination (S$${PRICING.plans.domination.monthly.toLocaleString("en-SG")}) adds website SEO, blog content and AI search work; Full Stack (S$${PRICING.plans.fullStack.monthly.toLocaleString("en-SG")} plus ad spend) adds Google and Meta ads. Each extra outlet is S$${PRICING.plans.foundation.perOutlet}/month, and annual billing saves 15%.`,
+    a: `Epicware's plans cost ${sgd(FOUNDATION.monthly)} to ${sgd(DOMINATION.monthly)} a month. Foundation (${sgd(FOUNDATION.monthly)}) covers Google profile optimisation, review collection and AI review replies. Authority (${sgd(AUTHORITY.monthly)}) adds a 19-point Google profile audit, Maps rank tracking and AI citation work. Domination (${sgd(DOMINATION.monthly)}) adds website SEO for 25 keywords, 10 articles a month and AI search setup and monitoring. Each extra outlet is ${sgd(FOUNDATION.perOutlet)}/month, and annual billing saves 15%.`,
   },
   {
     q: "I've been burned by an SEO agency before. Why is Epicware different?",
-    a: "Most agencies sell advice and leave the implementation to you, start their guarantee clock in month 2, and lock you into 6–12 months prepaid. On Domination and above, Epicware publishes every page, blog post and schema change for you, starts your guarantee on day 1, and works month to month. If we miss the ranking target, we keep working free until it's achieved.",
+    a: "Most agencies sell advice and leave the implementation to you, start their guarantee clock in month 2, and lock you into 6–12 months prepaid. On Domination, Epicware publishes every page, blog post and schema change for you, starts your guarantee on day 1, and works month to month. If we miss the ranking target, we keep working free until it's achieved.",
   },
   {
     q: "How much does local SEO cost for a small business in Singapore?",
-    a: "Epicware's Foundation plan starts at $299/month and covers review collection, AI review replies, GBP optimisation and keyword research for one outlet. The Authority plan at $899/month adds full local SEO, a 19-point GBP audit, Maps grid scans and rank tracking. There are no setup fees and no lock-in contracts on any plan.",
+    a: "Epicware's Foundation plan starts at $299/month and covers Google profile optimisation, review collection with AI replies, and AI social content — for one outlet. The Authority plan at $899/month adds a 19-point Google profile audit, Maps rank tracking, AI citation work and monthly bad review removal. There are no setup fees and no lock-in contracts on any plan.",
   },
   {
     q: "Which Epicware plan is right for a clinic or restaurant with one or two outlets?",
-    a: "Most single-outlet clinics, restaurants, and salons start on the Foundation plan ($299/month), which covers review collection, AI review replies, GBP optimisation and AI social posts. If you need full local SEO, Maps grid scans, rank tracking or ongoing competitor monitoring, the Authority plan ($899/month) is the next step. Additional outlets can be added to any plan at $99/month each.",
+    a: "Most single-outlet clinics, restaurants and salons start on the Foundation plan ($299/month), which covers Google profile optimisation, review management and AI social content. If you want to rank in the Map Pack for an agreed keyword and get AI citation work started, the Authority plan ($899/month) is the next step. Additional outlets can be added to any plan at $99/month each.",
   },
+  PRICING_FAQ_NEW[0], // What is an agreed keyword?
   {
     q: "How does Epicware's pricing compare with other local SEO agencies in Singapore?",
     a: "A typical Singapore local SEO agency retainer runs $800–$2,500/month, with no guaranteed results and no bad review removal included. Epicware's Foundation plan starts at $299/month. Bad review removal is separate at $200/review, charged upfront and refunded in full if the review isn't removed within 3 months.",
   },
-  {
-    q: "Is there a lock-in contract?",
-    a: "No. All plans are month-to-month. You can cancel anytime with 30 days' notice. We keep clients with results, not contracts.",
-  },
+  PRICING_FAQ_NEW[1], // Am I locked in?
   {
     q: "What counts as an 'outlet'?",
-    a: "One outlet = one physical business location or Google Business Profile. If you have 3 restaurant branches, that's 3 outlets. The Authority, Domination, and Full Stack plans include 1 outlet with additional outlets at $99/month each.",
+    a: "One outlet = one physical business location or Google Business Profile. If you have 3 restaurant branches, that's 3 outlets. Every plan includes 1 outlet, with additional outlets at $99/month each.",
   },
+  PRICING_FAQ_NEW[3], // Is there a limit on customer contacts?
   {
     q: "How does bad review removal billing work?",
     a: "You pay $200 upfront per review. If it isn't removed from Google within 3 months, you get a full refund. We handle the escalation process — flagging, appeals, support tickets.",
   },
+  PRICING_FAQ_NEW[2], // Does AI Front Desk have usage limits?
   {
     q: "How does the annual discount work?",
     a: "Toggle to Annual on the pricing cards above. Annual plans are billed once a year at 15% off. You pay upfront for 12 months and save compared to monthly billing.",
@@ -86,136 +90,51 @@ const schemaPricing = {
   name: "Epicware Pricing Plans",
   description: "Local SEO and Reputation Management subscription plans for Singapore SMBs.",
   url: "https://www.epicware.ai/pricing",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      item: {
-        "@type": "Service",
-        name: "Foundation",
-        description: "Review collection, AI review replies, and GBP optimisation for a single outlet.",
-        offers: {
-          "@type": "Offer",
-          price: String(PRICING.plans.foundation.monthly),
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.plans.foundation.monthly), priceCurrency: "SGD", unitCode: "MON" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
+  itemListElement: PLANS_V2.map((plan, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: plan.name,
+      description: plan.outcome,
+      offers: {
+        "@type": "Offer",
+        price: String(plan.monthly),
+        priceCurrency: "SGD",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: String(plan.monthly), priceCurrency: "SGD", unitCode: "MON" },
+        url: "https://www.epicware.ai/pricing",
+        provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
       },
     },
-    {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "Service",
-        name: "Authority",
-        description: "Full Local SEO and rank tracking with EpicMap, EpicReview, and EpicSocial.",
-        offers: {
-          "@type": "Offer",
-          price: String(PRICING.plans.authority.monthly),
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.plans.authority.monthly), priceCurrency: "SGD", unitCode: "MON" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "Service",
-        name: "Domination",
-        description: "Full AI search visibility and SEO content on top of the Authority plan.",
-        offers: {
-          "@type": "Offer",
-          price: String(PRICING.plans.domination.monthly),
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.plans.domination.monthly), priceCurrency: "SGD", unitCode: "MON" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      item: {
-        "@type": "Service",
-        name: "Full Stack",
-        description: "Everything in Domination plus paid ad management across Meta and Google.",
-        offers: {
-          "@type": "Offer",
-          price: String(PRICING.plans.fullStack.monthly),
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.plans.fullStack.monthly), priceCurrency: "SGD", unitCode: "MON" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
-      },
-    },
-  ],
+  })),
 };
 
+// Only "live" add-on tiles get a price, so only those get an Offer — a
+// "coming-soon" tile (none exist yet) would have no real price to publish.
 const schemaAddOns = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Epicware Add-Ons",
   description: "Optional add-on services available with any Epicware plan.",
   url: "https://www.epicware.ai/pricing",
-  itemListElement: [
-    {
+  itemListElement: ADDON_GROUPS.flatMap((g) => g.tiles)
+    .filter((t) => t.status === "live")
+    .map((tile, i) => ({
       "@type": "ListItem",
-      position: 1,
+      position: i + 1,
       item: {
         "@type": "Service",
-        name: "Bad Review Removal",
-        description: "Charged upfront. Refunded in full if not removed within 3 months.",
+        name: tile.name,
+        description: tile.body,
         offers: {
           "@type": "Offer",
-          price: String(PRICING.reviewRemoval.SGD),
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.reviewRemoval.SGD), priceCurrency: "SGD", unitText: "per review" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "Service",
-        name: "10-Page Website Build",
-        description: "A professionally designed 10-page website, built for local SEO and conversions.",
-        offers: {
-          "@type": "Offer",
-          price: "3000",
+          price: tile.price!.replace(/[^0-9]/g, ""),
           priceCurrency: "SGD",
           url: "https://www.epicware.ai/pricing",
           provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
         },
       },
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "Service",
-        name: "WordPress Maintenance",
-        description: "Ongoing updates, security hardening, backups, and performance monitoring for your WordPress site.",
-        offers: {
-          "@type": "Offer",
-          price: "500",
-          priceCurrency: "SGD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: "500", priceCurrency: "SGD", unitCode: "MON" },
-          url: "https://www.epicware.ai/pricing",
-          provider: { "@type": "Organization", name: "Epicware Pte. Ltd." },
-        },
-      },
-    },
-  ],
+    })),
 };
 
 const schemaBreadcrumb = {
@@ -235,32 +154,13 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaPricing) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaAddOns) }} />
 
-      {/* Hero */}
-      <section className="hero-gradient pt-20 pb-8">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 bg-primary/8 border border-primary/15 rounded-full px-4 py-1.5 text-xs font-semibold text-primary tracking-wide mb-3">
-            TRANSPARENT PRICING · NO LOCK-IN
-          </div>
-          <h1 className="font-display font-bold text-foreground mb-3 leading-tight">
-            Local SEO &amp; Reputation Management Pricing — Singapore
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-            Epicware&apos;s SEO plans in Singapore cost S${PRICING.plans.foundation.monthly} to S${PRICING.plans.fullStack.monthly.toLocaleString("en-SG")} a month, published here so you can compare before you call. Every plan is month to month with 30 days&apos; notice, and extra outlets are S${PRICING.plans.foundation.perOutlet}/month each.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
-            {["No lock-in contracts", "Cancel anytime", "Bad review removal $200, refunded if not removed"].map((t) => (
-              <span key={t} className="inline-flex items-center gap-1.5 bg-muted/60 rounded-full px-3 py-1 text-xs font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block" />{t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing cards */}
-      <section className="pt-6 lg:pt-8">
+      {/* Hero + plan cards */}
+      {/* pt accounts for the fixed header's own ~100px footprint plus the
+          required clear space below it: 48px on phones, 80px on desktop. */}
+      <section className="pt-[148px] pb-14 lg:pt-[180px]">
         <div className="container mx-auto px-6 max-w-7xl">
-          <PricingCards />
+          <PricingHero />
+
           <p className="text-center text-sm text-muted-foreground mt-6">
             See{" "}
             <Link href="/locations/singapore/seo" className="text-primary font-medium hover:underline">
@@ -278,8 +178,44 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/* Enterprise */}
+      <section className="pb-16 lg:pb-24 border-t border-border/40">
+        <div className="container mx-auto px-6 max-w-7xl pt-10 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[17px] leading-relaxed">
+            <strong>Enterprise.</strong> {ENTERPRISE.line}
+          </p>
+          <Link href={ENTERPRISE.href} className="font-semibold text-primary hover:underline shrink-0">
+            Contact Us →
+          </Link>
+        </div>
+      </section>
+
       {/* Tried SEO before? */}
       <WhyEpicware />
+
+      {/* How Epicware compares */}
+      <section className="py-12 border-t border-border/40">
+        <div className="container mx-auto px-6 max-w-3xl text-center">
+          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-4">How We Compare</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              { label: "Epicware vs BirdEye", href: "/comparison/epicware-vs-birdeye" },
+              { label: "Epicware vs BrightLocal", href: "/comparison/epicware-vs-brightlocal" },
+              { label: "Epicware vs Yext", href: "/comparison/epicware-vs-yext" },
+              { label: "Epicware vs GradeUs", href: "/comparison/epicware-vs-gradeus" },
+              { label: "EpicReview vs QR Code Review", href: "/comparison/epicreview-vs-qr-code-review" },
+            ].map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="text-sm font-medium text-primary hover:underline bg-primary/5 border border-primary/15 rounded-full px-4 py-1.5 transition-colors hover:bg-primary/10"
+              >
+                {c.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="section-gradient-2 py-14 lg:py-20">
@@ -306,31 +242,21 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* How Epicware compares */}
-      <section className="py-12 border-t border-border/40">
-        <div className="container mx-auto px-6 max-w-3xl text-center">
-          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-4">How We Compare</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {[
-              { label: "Epicware vs BirdEye", href: "/comparison/epicware-vs-birdeye" },
-              { label: "Epicware vs BrightLocal", href: "/comparison/epicware-vs-brightlocal" },
-              { label: "Epicware vs Yext", href: "/comparison/epicware-vs-yext" },
-              { label: "Epicware vs GradeUs", href: "/comparison/epicware-vs-gradeus" },
-              { label: "EpicReview vs QR Code Review", href: "/comparison/epicreview-vs-qr-code-review" },
-            ].map((c) => (
-              <Link
-                key={c.href}
-                href={c.href}
-                className="text-sm font-medium text-primary hover:underline bg-primary/5 border border-primary/15 rounded-full px-4 py-1.5 transition-colors hover:bg-primary/10"
-              >
-                {c.label} →
-              </Link>
-            ))}
-          </div>
+      {/* Closing CTA */}
+      <section className="bg-[#42203F] text-white">
+        <div className="container mx-auto px-6 max-w-7xl py-16 lg:py-20 flex flex-wrap items-center justify-between gap-8">
+          <h2 className="font-display font-bold text-[1.9rem] lg:text-[2.75rem] leading-[1.1] tracking-tight max-w-xl text-balance">
+            Not sure which plan fits? Let&apos;s work it out together.
+          </h2>
+          <Link
+            href="/book-demo#form"
+            className="bg-white text-[#42203F] font-semibold text-base lg:text-[17px] rounded-full px-7 py-[18px] shrink-0"
+          >
+            Book a strategy call
+          </Link>
         </div>
       </section>
 
-      <FinalCTA />
       <StickyMobileCTA />
       <div className="h-20 lg:hidden" />
     </>

@@ -141,10 +141,15 @@ export const PRICING = {
    * Single source of truth for the 4 subscription tiers — confirmed by
    * the business owner 2026-10-28. Currency-neutral numbers: SGD in
    * Singapore, USD elsewhere, same number either way (no conversion),
-   * same pattern as reviewRemoval above. lib/pricing-data.ts's PLANS
-   * array, app/pricing/page.tsx's JSON-LD, and every USA money page's
-   * `pricing` frontmatter all read from this — nothing should hardcode
-   * a plan price independently.
+   * same pattern as reviewRemoval above. lib/pricing-plans.ts (the
+   * /pricing page's 3-card config), app/pricing/page.tsx's JSON-LD, and
+   * every USA money page's `pricing` frontmatter all read from this —
+   * nothing should hardcode a plan price independently.
+   *
+   * fullStack is no longer shown as a plan anywhere on /pricing (removed
+   * 2026-12-29 along with the Full Stack card) — it's kept here only
+   * because /90-day-patient-engine still reads it directly for its own,
+   * unrelated offer price. Don't remove it.
    *
    * Authority and Domination absorbed the previously-scheduled Sept 15,
    * 2026 price increase (lib/price-increase.ts's PRICE_INCREASES —
@@ -174,7 +179,7 @@ export const PRICING = {
   patientEngineOffer: {
     setupFee: 1500,
     minAdSpend: 1500,
-    /** 5x Bad Review Removal/month, same figure lib/pricing-data.ts's Full Stack tier already lists — value = this * reviewRemoval.SGD. */
+    /** 5x Bad Review Removal/month, same figure the Domination tier already lists in lib/pricing-plans.ts — value = this * reviewRemoval.SGD. */
     reviewsIncludedPerMonth: 5,
   },
 } as const;

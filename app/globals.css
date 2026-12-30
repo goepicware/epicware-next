@@ -368,3 +368,60 @@
     transform: none !important;
   }
 }
+
+/* /pricing plan cards — 3-up grid. The first 8 of each card's 9 top-level
+   rows (name+outcome, price+CTA, 6 feature groups) get their height
+   matched across the 3 cards at runtime (PricingCards.tsx) so a short
+   plan (Foundation) still lines up row for row with a tall one
+   (Domination). CSS subgrid was tried first but this browser does not
+   content-size subgrid rows that have no non-subgrid sibling — every
+   row came out equal-height instead of matched-to-content, so the match
+   is done in JS instead. The 9th row (guarantee) is left unmatched on
+   purpose: Foundation has none, and should end up shorter, not padded. */
+.plan-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .plan-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+
+/* Desktop/mobile split for plan cards. Plain CSS, not Tailwind's
+   hidden/lg:block utilities: those two utilities reproducibly failed to
+   toggle correctly in testing (hidden lg:block stayed display:none past
+   the lg breakpoint) even in a clean production build. */
+.plan-card-desktop {
+  display: none;
+}
+.plan-card-mobile {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .plan-card-desktop {
+    display: block;
+  }
+  .plan-card-mobile {
+    display: none;
+  }
+}
+
+/* Same plain-CSS split as above, for the billing toggle on /pricing:
+   right of the headline on desktop, centered above the cards on phones. */
+.pricing-toggle-desktop {
+  display: none;
+}
+.pricing-toggle-mobile {
+  display: flex;
+}
+@media (min-width: 1024px) {
+  .pricing-toggle-desktop {
+    display: block;
+  }
+  .pricing-toggle-mobile {
+    display: none;
+  }
+}
