@@ -5,7 +5,9 @@ const DESCRIPTION =
   "Pick one search your customers type into ChatGPT. We get your business recommended in 48 hours or refund you in full. Apply to qualify.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // absolute: TITLE already ends in "| Epicware"; the root "%s | Epicware"
+  // template would otherwise repeat the brand.
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "https://www.epicware.ai/chatgpt-challenge" },
   openGraph: {
@@ -14,9 +16,11 @@ export const metadata: Metadata = {
     url: "https://www.epicware.ai/chatgpt-challenge",
     siteName: "Epicware",
     type: "website",
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/assets/HeroBanner-og.jpg"],
     title: TITLE,
     description: DESCRIPTION,
   },

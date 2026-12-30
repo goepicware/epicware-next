@@ -12,9 +12,11 @@ export const metadata: Metadata = {
     url: "https://www.epicware.ai/maps-fix",
     siteName: "Epicware",
     type: "website",
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/assets/HeroBanner-og.jpg"],
     title: "The 48-Hour Maps Fix | Google Business Profile Fix for $299 | Epicware",
     description:
       "Your Google Business Profile, fully fixed in 48 hours for $299 one-time. Audit, rebuild, map scan, 30 days of posts. 48 hours or your money back.",

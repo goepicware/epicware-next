@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | Epicware" },
   description: "How Epicware collects, uses and protects your personal data across our website, software and services.",
   alternates: { canonical: "https://www.epicware.ai/privacy" },
+  openGraph: {
+    type: "website",
+    locale: "en_SG",
+    images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
+    url: "https://www.epicware.ai/privacy",
+  },
 };
 
 export default function PrivacyPage() {

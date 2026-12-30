@@ -16,6 +16,7 @@ import Pricing from "@/components/authority/Pricing";
 import Faq from "@/components/authority/Faq";
 import FinalCta from "@/components/authority/FinalCta";
 import { AUTHORITY_FAQ, PROOF_SCREENSHOTS } from "@/components/authority/constants";
+import { PRICING } from "@/lib/site/proof";
 
 export const metadata: Metadata = {
   title: { absolute: "The Authority Plan | Local SEO and AI Search for $899/mo | Epicware" },
@@ -47,6 +48,30 @@ const schemaFAQ = {
   })),
 };
 
+/** Same plan, price and currency as the Authority entry in /pricing's ItemList schema (the source of truth). */
+const schemaService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Authority",
+  serviceType: "Local SEO and AI search visibility",
+  description:
+    "Audits, weekly posts, review removal, AI citations and reporting to get into the top of the Map Pack and into AI answers.",
+  url: "https://www.epicware.ai/authority",
+  provider: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
+  offers: {
+    "@type": "Offer",
+    price: String(PRICING.plans.authority.monthly),
+    priceCurrency: "SGD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: String(PRICING.plans.authority.monthly),
+      priceCurrency: "SGD",
+      unitCode: "MON",
+    },
+    url: "https://www.epicware.ai/authority",
+  },
+};
+
 /** Only render a screenshot card if the file actually exists — never a broken image or a grey box. */
 function getExistingScreenshots() {
   return PROOF_SCREENSHOTS.filter((s) => fs.existsSync(path.join(process.cwd(), "public", s.src)));
@@ -58,6 +83,7 @@ export default function AuthorityPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaService) }} />
       <ViewContentPixel />
 
       <Nav />
