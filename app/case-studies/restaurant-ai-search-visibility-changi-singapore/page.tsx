@@ -170,6 +170,7 @@ const KEY_TAKEAWAYS = [
 
 const RELATED_READING: { href: string; label: string }[] = [
   { href: "/locations/singapore/ai-search-visibility", label: "AI & GEO Visibility" },
+  { href: "/case-studies/pet-ambulance-ai-search-visibility-singapore", label: "Pet Ambulance AI Case Study" },
   { href: "/locations/singapore/google-business-profile", label: "GBP Optimisation" },
   { href: "/locations/singapore/local-seo", label: "Local SEO Services" },
   { href: "/locations/singapore/seo", label: "SEO Agency Singapore" },
