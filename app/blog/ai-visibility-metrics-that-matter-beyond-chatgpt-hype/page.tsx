@@ -279,6 +279,7 @@ export default function Post() {
       ctaLabel="See AI Search Visibility Tracking Singapore"
       ctaContext="Epicware's AI Visibility Tracking runs your fixed prompt set on a schedule across ChatGPT, Gemini, Perplexity and AI Overviews, so you report a trend instead of a folder of screenshots."
       relatedPosts={[
+        { title: "Case Study: Restaurant AI Search Visibility in Singapore", href: "/case-studies/restaurant-ai-search-visibility-changi-singapore" },
         { title: "Does ChatGPT Make Up Citations? What It Means for Your Business", href: "/blog/does-chatgpt-make-up-citations" },
         { title: "Small Businesses in Singapore: The 2026 Visibility Reality", href: "/blog/small-businesses-singapore-visibility-2026" },
         { title: "Google Business Profile Suspended? Fix It Before You Appeal", href: "/blog/google-business-profile-suspended-fix-it-before-you-appeal" },
