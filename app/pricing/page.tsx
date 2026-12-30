@@ -30,7 +30,7 @@ const sgd = (n: number) => `S$${n.toLocaleString("en-SG")}`;
 const FAQS: { q: string; a: string }[] = [
   {
     q: "How much does SEO cost in Singapore with Epicware?",
-    a: `Epicware's plans cost ${sgd(FOUNDATION.monthly)} to ${sgd(DOMINATION.monthly)} a month. Foundation (${sgd(FOUNDATION.monthly)}) covers Google profile optimisation, review collection and AI review replies. Authority (${sgd(AUTHORITY.monthly)}) adds a 19-point Google profile audit, Maps rank tracking and AI citation work. Domination (${sgd(DOMINATION.monthly)}) adds website SEO for 25 keywords, 10 articles a month and AI search setup and monitoring. Each extra outlet is ${sgd(FOUNDATION.perOutlet)}/month, and annual billing saves 15%.`,
+    a: `Epicware's plans cost ${sgd(FOUNDATION.monthly)} to ${sgd(DOMINATION.monthly)} a month. Foundation (${sgd(FOUNDATION.monthly)}) covers Google profile optimisation, review collection and AI review replies. Authority (${sgd(AUTHORITY.monthly)}) adds a 19-point Google profile audit, Maps rank tracking and AI citation work. Domination (${sgd(DOMINATION.monthly)}) adds website SEO for 25 keywords, 10 articles a month and AI search setup and monitoring. Each extra outlet is ${sgd(FOUNDATION.perOutlet)}/month, and annual billing saves 15%. Large and multi-location businesses are quoted separately under Enterprise, S$5,000 to S$10,000 a month.`,
   },
   {
     q: "I've been burned by an SEO agency before. Why is Epicware different?",

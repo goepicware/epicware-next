@@ -215,9 +215,8 @@ export default function ServicesPage() {
             Epicware&apos;s digital marketing services cover local SEO and Google Maps, website SEO, AI search
             visibility, review management and bad review removal, social posting, and Meta and Google ad
             management, all run by our team on our own software. Plans start at S$
-            {PRICING.plans.foundation.monthly}/month for reviews and Google Business Profile; paid ads are
-            managed on the Full Stack plan at S${PRICING.plans.fullStack.monthly.toLocaleString("en-SG")}/month
-            plus ad spend.{" "}
+            {PRICING.plans.foundation.monthly}/month for reviews and Google Business Profile; Google
+            and Meta ad management is an add-on, S$1,000/month each, with ad spend separate.{" "}
             <Link href="/pricing" className="text-primary font-medium hover:underline">Compare plans and prices</Link>.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">

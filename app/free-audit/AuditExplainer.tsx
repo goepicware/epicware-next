@@ -53,7 +53,7 @@ export default function AuditExplainer() {
           For each keyword you pick, we run a live Google Maps search from your outlet&apos;s location and record
           where you rank and which businesses rank above you, with their rating and review count. The ranking map
           around your outlet is an estimate projected from that live result, not a measured scan of every point.
-          A measured Maps grid scan is included in the Authority plan on the{" "}
+          Measured Maps rank tracking starts with the Authority plan on the{" "}
           <Link href="/pricing" className="text-[#2563EB] underline">
             pricing page
           </Link>
