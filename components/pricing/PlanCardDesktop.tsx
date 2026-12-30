@@ -52,6 +52,14 @@ export default function PlanCardDesktop({ plan, annual }: { plan: Plan; annual: 
         >
           Book a strategy call
         </Link>
+        {plan.key === "domination" && (
+          <Link
+            href="/domination"
+            className={`block text-center mt-3 text-sm font-semibold hover:underline ${dark ? "text-white" : "text-primary"}`}
+          >
+            See everything you receive
+          </Link>
+        )}
       </div>
 
       {/* 3–8. feature groups */}

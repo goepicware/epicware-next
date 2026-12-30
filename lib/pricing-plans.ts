@@ -74,6 +74,21 @@ export const FEATURE_DESCRIPTIONS: Record<string, string> = {
   "Dedicated growth strategist": "One person who owns your plan and results.",
 };
 
+// Single source for add-on dollar amounts that are quoted in more than one
+// place (the plan cards' badges/notes, the add-on tiles themselves, and
+// /domination's value-bar maths) — every quoted figure derives from these
+// instead of repeating the number as a separate string literal.
+export const REVIEW_REMOVAL_PRICE = 200;
+export const AI_FRONT_DESK_PRICE = 399;
+export const AI_FRONT_DESK_VOICE_PRICE = 699;
+export const AI_FRONT_DESK_SETUP_PRICE = 500;
+
+// /domination's "two items alone are worth $X" value-bar maths reads this
+// directly instead of hardcoding it a second time — keep it in sync with
+// the Domination plan's own "chosen" group line below ("5 bad review
+// removals a month").
+export const DOMINATION_REVIEW_REMOVALS_PER_MONTH = 5;
+
 export const PLANS_V2: Plan[] = [
   {
     key: "foundation",
@@ -224,7 +239,7 @@ export const PLANS_V2: Plan[] = [
       {
         key: "everyLead",
         heading: "Get Every Lead with AI Front Desk",
-        badge: "Worth $399/mo",
+        badge: `Worth $${AI_FRONT_DESK_PRICE}/mo`,
         note: "No usage limits. Provider usage is billed to you directly.",
         items: [
           { label: "WhatsApp and web chat answered instantly", isNew: true },
@@ -270,11 +285,11 @@ export const ADDON_GROUPS: AddOnGroup[] = [
   {
     key: "everyLead",
     heading: "Get every lead",
-    note: "$500 one-time setup on either version. No usage limits. You connect your own provider accounts and pay them directly for messages, calls and AI usage.",
+    note: `$${AI_FRONT_DESK_SETUP_PRICE} one-time setup on either version. No usage limits. You connect your own provider accounts and pay them directly for messages, calls and AI usage.`,
     tiles: [
       {
         name: "AI Front Desk",
-        price: "$399",
+        price: `$${AI_FRONT_DESK_PRICE}`,
         period: "/mo",
         body: "Every WhatsApp, chat and form gets a reply.",
         includes: [
@@ -288,7 +303,7 @@ export const ADDON_GROUPS: AddOnGroup[] = [
       },
       {
         name: "AI Front Desk + Voice",
-        price: "$699",
+        price: `$${AI_FRONT_DESK_VOICE_PRICE}`,
         period: "/mo",
         body: "No call, chat, text or form goes unanswered.",
         includes: [
@@ -298,7 +313,7 @@ export const ADDON_GROUPS: AddOnGroup[] = [
           "Every lead saved in one place",
         ],
         includesNew: ["Phone calls answered by AI voice", "SMS replies", "Appointment booking"],
-        footer: "Domination clients upgrade for $300/mo.",
+        footer: `Domination clients upgrade for $${AI_FRONT_DESK_VOICE_PRICE - AI_FRONT_DESK_PRICE}/mo.`,
         status: "live",
       },
     ],
@@ -328,7 +343,7 @@ export const ADDON_GROUPS: AddOnGroup[] = [
     tiles: [
       {
         name: "Bad review removal",
-        price: "$200",
+        price: `$${REVIEW_REMOVAL_PRICE}`,
         period: "per review",
         body: "Paid upfront. Refunded if unsuccessful.",
         status: "live",

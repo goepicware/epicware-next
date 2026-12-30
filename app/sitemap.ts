@@ -154,6 +154,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Conversion pages
     { url: `${BASE}/pricing`, lastModified: pageDate("/pricing"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/domination`, lastModified: pageDate("/domination"), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/contact`, lastModified: pageDate("/contact"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/book-demo`, lastModified: pageDate("/book-demo"), changeFrequency: "monthly", priority: 0.85 },
 
