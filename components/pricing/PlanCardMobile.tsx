@@ -44,7 +44,7 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
       {plan.key === "domination" && (
         <Link
           href="/domination"
-          className={`block text-center mt-3 mb-[18px] text-sm font-semibold hover:underline ${dark ? "text-white" : "text-primary"}`}
+          className={`flex min-h-11 items-center justify-center mt-3 mb-[18px] text-sm font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-primary"}`}
         >
           See everything you receive
         </Link>

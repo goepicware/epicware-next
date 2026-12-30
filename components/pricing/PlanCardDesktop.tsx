@@ -55,7 +55,7 @@ export default function PlanCardDesktop({ plan, annual }: { plan: Plan; annual: 
         {plan.key === "domination" && (
           <Link
             href="/domination"
-            className={`block text-center mt-3 text-sm font-semibold hover:underline ${dark ? "text-white" : "text-primary"}`}
+            className={`flex min-h-11 items-center justify-center mt-3 text-sm font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-primary"}`}
           >
             See everything you receive
           </Link>

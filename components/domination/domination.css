@@ -467,51 +467,332 @@
   font-weight: 500;
 }
 
-/* ---- Group 5: AI Front Desk chat/leads graphic -------------------- */
-.dom-chat {
+/* ---- Group 5: AI Front Desk — wide layout + scripted demo --------- */
+/* This group is a single-column "wide" layout, not the alternating
+   2-col .dom-group panel/text layout the other five groups use — see
+   the reference's own `.group.wide` override. `.dom-group-wide`'s rules
+   need two classes (not one) to beat `.dom-group`'s own h3/dl/dl>div
+   rules regardless of source order, same reasoning as the .dom-lead/
+   .dom-for/.dom-reply/.dom-steps fix above. */
+.dom-group.dom-group-wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.dom-group.dom-group-wide h3 {
+  margin: 0;
+}
+.dom-group.dom-group-wide dl {
+  border: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 36px;
+}
+.dom-group.dom-group-wide dl > div {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.dom-fd-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px clamp(28px, 5vw, 76px);
+  align-items: end;
+}
+.dom-fd {
+  background: var(--plum);
+  color: #fff;
+  border-radius: 32px;
+  padding: clamp(16px, 2.6vw, 36px);
+}
+/* `.dom-fd .dom-note` (two classes): the plain `.dom-note` rule alone
+   would lose its margin-top to the `.dom-page p { margin: 0 }` reset,
+   same reasoning as .dom-lead/.dom-for/.dom-reply/.dom-steps above. */
+.dom-fd .dom-note {
+  color: #f0dfee;
+  margin-top: 16px;
+}
+.dom-fd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.dom-fd-bar button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 1.5px solid #ffffff70;
+  background: none;
+  color: #fff;
+  font: 500 16px var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.dom-fd-bar button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+.dom-fd-replay {
+  margin-left: auto;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-inline: 8px;
+}
+.dom-fd button:focus-visible {
+  outline-color: #fff;
+}
+.dom-fd-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+}
+.dom-fd-scenes {
+  display: grid;
+}
+.dom-fd-scene {
+  grid-area: 1 / 1;
+  visibility: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  padding: 18px;
 }
-.dom-chat p {
+.dom-fd-scene.dom-fd-now {
+  visibility: visible;
+}
+.dom-fd .dom-fd-when {
+  font: 600 clamp(20px, 2.1vw, 26px) / 1.2 var(--font-space-grotesk), var(--font-inter), sans-serif;
+  margin-bottom: 14px;
+}
+.dom-fd-win {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 372px;
+}
+.dom-fd-win header {
+  background: #0b5f4e;
+  color: #fff;
+  font-weight: 600;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dom-fd-win header span {
+  font-weight: 400;
+  font-size: 15px;
+}
+.dom-fd-win.dom-fd-dark header {
+  background: #0c080d;
+}
+.dom-fd-win.dom-fd-light header {
+  background: var(--tint);
+  color: var(--ink);
+}
+.dom-fd-msgs {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.dom-fd-msgs .dom-fd-m {
   border-radius: 14px;
   padding: 10px 15px;
   max-width: 86%;
   font-size: 16px;
   background: var(--tint);
+  align-self: flex-start;
+  position: relative;
 }
-.dom-chat p.dom-us {
+.dom-fd-msgs .dom-fd-us {
   align-self: flex-end;
-  background: var(--plum);
+  background: var(--bright);
   color: #fff;
 }
-.dom-chat time {
-  font-weight: 600;
-}
-.dom-leads {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 6px 18px;
-}
-.dom-leads li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 12px;
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
+.dom-fd-fld {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px;
   font-size: 16px;
 }
-.dom-leads li:first-child {
-  border: 0;
+.dom-fd-fld small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.dom-fd-fld span {
+  display: inline-block;
+}
+.dom-fd-msgs .dom-fd-sub {
+  align-self: flex-start;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 20px;
+}
+.dom-fd-inbox {
+  background: #0c080d;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.dom-fd-inbox h4 {
+  font: 600 22px / 1.2 var(--font-space-grotesk), var(--font-inter), sans-serif;
+  margin: 0 0 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.dom-fd-inbox h4 span {
+  color: var(--lime);
+}
+.dom-fd-inbox ul {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+.dom-fd-inbox li {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #231a26;
+  border: 1.5px solid #49394d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.dom-fd-inbox li > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
   font-weight: 600;
 }
-.dom-leads span {
-  color: var(--soft);
+.dom-fd-inbox li > div span {
+  color: var(--lime);
+  font-weight: 500;
+  font-size: 15px;
+}
+.dom-fd-inbox li p {
+  color: #d9ccdb;
+}
+.dom-fd-inbox li p b {
+  color: #fff;
+  font-weight: 600;
+}
+.dom-fd-inbox li.dom-fd-wait {
+  background: none;
+  border-style: dashed;
+}
+.dom-fd-inbox li.dom-fd-wait > * {
+  visibility: hidden;
+}
+.dom-fd-inbox li.dom-fd-land {
+  animation: dom-fd-land 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes dom-fd-land {
+  0% {
+    transform: translateX(-36px);
+    opacity: 0;
+    border-color: var(--lime);
+  }
+  60% {
+    border-color: var(--lime);
+  }
+}
+/* Message/field/button entrance animations only run while a scene
+   carries .dom-fd-play (added by FrontDeskGraphic.tsx's controller when
+   it plays that scene). `.play .m` in the reference reuses the exact
+   same keyframe shape as this file's own @keyframes dom-pop, so this
+   reuses dom-pop instead of duplicating it. */
+.dom-fd-scene.dom-fd-play .dom-fd-m {
+  animation: dom-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both;
+}
+.dom-fd-scene.dom-fd-play .dom-fd-fld span {
+  animation: dom-fd-type 1s steps(22) var(--d) both;
+}
+@keyframes dom-fd-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.dom-fd-scene.dom-fd-play .dom-fd-sub {
+  animation: dom-fd-press 0.4s var(--d);
+}
+@keyframes dom-fd-press {
+  50% {
+    transform: scale(0.92);
+    background: var(--bright);
+  }
+}
+.dom-fd-dots {
+  align-self: flex-end;
+  display: flex;
+  gap: 5px;
+  height: 0;
+  opacity: 0;
+  position: relative;
+  top: 4px;
+  right: 10px;
+}
+.dom-fd-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bright);
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots {
+  animation: dom-fd-dots-fade 1s var(--d);
+}
+@keyframes dom-fd-dots-fade {
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i {
+  animation: dom-fd-hop 0.5s var(--d) 2 alternate;
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i:nth-child(2) {
+  animation-delay: calc(var(--d) + 0.12s);
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i:nth-child(3) {
+  animation-delay: calc(var(--d) + 0.24s);
+}
+@keyframes dom-fd-hop {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 860px) {
+  .dom-fd-top,
+  .dom-fd-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dom-group.dom-group-wide dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .dom-fd-win {
+    min-height: 350px;
+  }
+}
+@media (max-width: 520px) {
+  .dom-fd-bar button {
+    padding: 8px 13px;
+  }
+  .dom-fd-replay {
+    margin-left: 0;
+  }
 }
 
 /* ---- Proof / results ---------------------------------------------- */
