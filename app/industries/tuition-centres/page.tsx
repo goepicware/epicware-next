@@ -21,21 +21,17 @@ export const metadata: Metadata = {
 const schema = [
   {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Epicware Pte. Ltd.",
-  url: "https://www.epicware.ai",
+  "@type": "Service",
+  name: "Local SEO and Reputation Management for Singapore tuition centres",
+  serviceType: "Local SEO",
   description:
-    "Local SEO and Reputation Management platform for Singapore tuition centres. Parent review generation and GBP optimisation.",
+    "Local SEO and reputation management service for Singapore tuition centres. Parent review generation and GBP optimisation.",
+  provider: {
+    "@type": "Organization",
+    name: "Epicware Pte. Ltd.",
+    url: "https://www.epicware.ai",
+  },
   areaServed: { "@type": "Country", name: "Singapore" },
-},
-  {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.epicware.ai" },
-    { "@type": "ListItem", position: 2, name: "Industries", item: "https://www.epicware.ai/industries" },
-    { "@type": "ListItem", position: 3, name: "Tuition Centres", item: "https://www.epicware.ai/industries/tuition-centres" },
-  ],
 },
 ];
 

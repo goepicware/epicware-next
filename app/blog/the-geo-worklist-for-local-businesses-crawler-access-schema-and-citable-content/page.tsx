@@ -7,7 +7,7 @@ const OG_IMAGE =
   "https://www.epicware.ai/assets/blog/the-geo-worklist-for-local-businesses-crawler-access-schema-and-citable-content/hero-code-screen.jpg";
 
 export const metadata: Metadata = {
-  title: "The GEO Worklist: Crawler Access, Schema, Citable Content",
+  title: "The GEO Worklist for Local Businesses",
   description: "Fix AI visibility for your local business in order: unblock crawlers, add LocalBusiness and Service schema, then rewrite service pages so they're extractable.",
   alternates: { canonical: "https://www.epicware.ai/blog/the-geo-worklist-for-local-businesses-crawler-access-schema-and-citable-content" },
   openGraph: {
@@ -191,6 +191,8 @@ export default function Post() {
       ctaLabel="See AI Search Visibility Tracking Singapore"
       ctaContext="Epicware audits crawler access, schema, and page copy across your whole site, and runs the recurring checks most teams forget to schedule."
       relatedPosts={[
+        { title: "Claim Your Business on ChatGPT: A Singapore Guide", href: "/blog/claim-your-business-on-chatgpt-singapore" },
+        { title: "Case Study: Restaurant AI Search Visibility in Singapore", href: "/case-studies/restaurant-ai-search-visibility-changi-singapore" },
         { title: "AI Visibility Metrics That Matter Beyond ChatGPT Hype", href: "/blog/ai-visibility-metrics-that-matter-beyond-chatgpt-hype" },
         { title: "Does ChatGPT Make Up Citations? What It Means for Your Business", href: "/blog/does-chatgpt-make-up-citations" },
         { title: "Small Businesses in Singapore: The 2026 Visibility Reality", href: "/blog/small-businesses-singapore-visibility-2026" },
