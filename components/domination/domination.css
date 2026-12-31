@@ -1,0 +1,1343 @@
+/*
+ * /domination page styles — ported from the approved reference
+ * (domination-page/reference/index.html, not committed to this repo).
+ * Plain, globally-scoped CSS rather than Tailwind utilities or a CSS
+ * module: every class is prefixed `dom-` to avoid colliding with the
+ * rest of the site, and this file is only ever imported by
+ * app/domination/page.tsx, so it only ships on that route's chunk.
+ * Fonts come from the next/font CSS vars already loaded site-wide
+ * (--font-inter, --font-space-grotesk) instead of the reference's
+ * Google Fonts <link> tag.
+ *
+ * Breakpoints (900/860/820/700/520/480) are the reference's own —
+ * deliberately not Tailwind's lg/md/sm scale, and deliberately not using
+ * Tailwind's `hidden`/`lg:` display-toggle utilities, which have twice
+ * failed to actually toggle in this project's rendering environment
+ * (see app/globals.css's .plan-card-desktop/.pricing-toggle-desktop
+ * comments) — this page uses plain CSS + media queries throughout for
+ * the same reason.
+ */
+.dom-page {
+  --plum: #532b50;
+  --deep: #3a1c38;
+  --bright: #8a3f84;
+  --tint: #f7f1f6;
+  --line: #e6dce5;
+  --ink: #17101a;
+  --soft: #5d5161;
+  --lime: #d3ff33;
+
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.55 var(--font-inter), system-ui, sans-serif;
+}
+.dom-page h1,
+.dom-page h2,
+.dom-page h3,
+.dom-page .dom-num {
+  font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 0;
+}
+.dom-page p,
+.dom-page ul,
+.dom-page dl,
+.dom-page dd,
+.dom-page figure {
+  margin: 0;
+}
+.dom-page ul {
+  padding: 0;
+  list-style: none;
+}
+.dom-page h2 {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: 600;
+}
+.dom-wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: max(16px, 2.5vw);
+}
+/* The site header is `position: fixed` (components/layout/Header.tsx), so it
+   takes no space in flow and would otherwise sit on top of the hero panel.
+   148px/180px match the top padding /pricing already uses to clear the same
+   fixed header (app/pricing/page.tsx's `pt-[148px] lg:pt-[180px]`), so the
+   hero lines up with how every other page handles this header. */
+.dom-wrap-top {
+  padding-top: 148px;
+}
+@media (min-width: 1024px) {
+  .dom-wrap-top {
+    padding-top: 180px;
+  }
+}
+/* "See all 20 deliverables" jumps to #deliverables — without this the fixed
+   header would cover the heading it scrolls to. */
+#deliverables {
+  scroll-margin-top: 120px;
+}
+.dom-sec {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+/* `.dom-page .dom-lead` (two classes) rather than `.dom-lead` alone: a bare
+   single-class selector is LESS specific than the `.dom-page p { margin: 0 }`
+   reset above (one class + one element), so margin-top here would silently
+   lose to that reset regardless of source order. Same reasoning applies to
+   `.dom-for` and `.dom-reply` below — every margin set on a `p` in this file
+   needs at least two classes of specificity to survive the reset. */
+.dom-page .dom-lead {
+  color: var(--soft);
+  font-size: 19px;
+  max-width: 60ch;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.dom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  background: var(--lime);
+  color: #17101a;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s, background 0.15s;
+}
+.dom-btn:hover {
+  background: #bfee12;
+  transform: translateY(-2px);
+}
+.dom-btn.dom-ghost {
+  background: none;
+  border: 1.5px solid currentColor;
+  color: inherit;
+}
+.dom-btn.dom-ghost:hover {
+  background: #ffffff1c;
+}
+.dom-page a:focus-visible,
+.dom-page button:focus-visible,
+.dom-page summary:focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+.dom-page .dom-dark a:focus-visible {
+  outline-color: #fff;
+}
+.dom-note {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* Illustrations wait at their first frame, then play once when they
+   scroll into view (useScrollReveal.ts adds .dom-on). Without JS, or
+   under reduced motion, every graphic already renders at its finished,
+   un-animated position — see the per-section keyframes below. */
+.dom-viz [data-a] {
+  animation: 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both paused dom-pop;
+}
+.dom-viz.dom-on [data-a] {
+  animation-play-state: running;
+}
+@keyframes dom-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dom-page *,
+  .dom-page *::before,
+  .dom-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Stats (four numbers) -------------------------------------- */
+.dom-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  text-align: center;
+  padding-block: clamp(40px, 5vw, 68px) 0;
+}
+.dom-stats .dom-num {
+  display: block;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--bright);
+}
+.dom-stats p {
+  font-weight: 500;
+  margin: 10px auto 0;
+  max-width: 20ch;
+}
+@media (max-width: 700px) {
+  .dom-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 16px;
+  }
+}
+
+/* ---- Deliverable groups ------------------------------------------ */
+.dom-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+  padding-top: clamp(48px, 7vw, 96px);
+  scroll-margin-top: 120px;
+}
+.dom-group:nth-of-type(even) .dom-panel {
+  order: 2;
+}
+.dom-panel {
+  background: var(--tint);
+  border-radius: 32px;
+  padding: clamp(16px, 2.6vw, 36px);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.dom-panel.dom-plum {
+  background: var(--plum);
+  color: #fff;
+}
+.dom-panel.dom-plum .dom-note {
+  color: #f0dfee;
+}
+.dom-panel.dom-black {
+  background: #0c080d;
+  color: #fff;
+}
+.dom-panel.dom-black .dom-note {
+  color: #c5b5c8;
+}
+.dom-group h3 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.dom-group dl {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+.dom-group dl > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dom-group dt {
+  font-weight: 600;
+  font-size: 18px;
+}
+.dom-group dd {
+  color: var(--soft);
+  font-size: 16px;
+}
+.dom-shot {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+  display: block;
+}
+.dom-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dom-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dom-tabs button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font: 500 16px var(--font-inter), sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dom-tabs button[aria-pressed="true"] {
+  background: var(--plum);
+  color: #fff;
+  border-color: var(--plum);
+}
+.dom-worth {
+  display: inline-block;
+  background: var(--lime);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) {
+  .dom-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dom-group:nth-of-type(even) .dom-panel {
+    order: 0;
+  }
+}
+
+/* ---- Group 2: AI answer bubble graphic --------------------------- */
+.dom-bub {
+  border-radius: 18px;
+  padding: 14px 18px;
+  max-width: 88%;
+}
+.dom-bub.dom-ask {
+  align-self: flex-end;
+  background: #2c2230;
+}
+.dom-bub.dom-ans {
+  background: #1c141e;
+  border: 1px solid #49394d;
+  max-width: 100%;
+}
+.dom-mark {
+  background: var(--lime);
+  color: #17101a;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dom-src {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.dom-src > div {
+  background: #2c2230;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.dom-src b {
+  display: block;
+  color: var(--lime);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+@media (max-width: 480px) {
+  .dom-src {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Group 3: reviews graphic ------------------------------------ */
+.dom-rev {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: var(--ink);
+  position: relative;
+  border: 1px solid var(--line);
+}
+.dom-rev p {
+  font-size: 16px;
+}
+.dom-stars {
+  color: #e0a100;
+  letter-spacing: 2px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.dom-rev.dom-bad > *:not(.dom-stamp) {
+  opacity: 0.45;
+}
+.dom-rev.dom-bad p {
+  text-decoration: line-through;
+}
+.dom-stamp {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.dom-viz .dom-stamp[data-a] {
+  animation-name: dom-stamp;
+  animation-duration: 0.4s;
+}
+@keyframes dom-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-8deg);
+  }
+}
+.dom-page .dom-reply {
+  margin-top: 12px;
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+.dom-mood {
+  display: grid;
+  gap: 9px;
+  font-size: 16px;
+}
+.dom-mood > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.dom-bar {
+  height: 14px;
+  border-radius: 9px;
+  background: var(--bright);
+  width: var(--w);
+}
+.dom-bar.dom-lo {
+  background: #c9b6c7;
+}
+.dom-viz .dom-bar[data-a] {
+  animation-name: dom-grow;
+  transform-origin: left;
+}
+@keyframes dom-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- Group 4: remembered graphic ---------------------------------- */
+.dom-posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.dom-posts > div {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 600 clamp(16px, 1.7vw, 22px) / 1.12 var(--font-space-grotesk), sans-serif;
+}
+.dom-posts small {
+  font: 500 13px var(--font-inter), sans-serif;
+}
+.dom-send {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.dom-send ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.dom-send li {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---- Group 5: AI Front Desk — wide layout + scripted demo --------- */
+/* This group is a single-column "wide" layout, not the alternating
+   2-col .dom-group panel/text layout the other five groups use — see
+   the reference's own `.group.wide` override. `.dom-group-wide`'s rules
+   need two classes (not one) to beat `.dom-group`'s own h3/dl/dl>div
+   rules regardless of source order, same reasoning as the .dom-lead/
+   .dom-for/.dom-reply/.dom-steps fix above. */
+.dom-group.dom-group-wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.dom-group.dom-group-wide h3 {
+  margin: 0;
+}
+.dom-group.dom-group-wide dl {
+  border: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 36px;
+}
+.dom-group.dom-group-wide dl > div {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.dom-fd-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px clamp(28px, 5vw, 76px);
+  align-items: end;
+}
+.dom-fd {
+  background: var(--plum);
+  color: #fff;
+  border-radius: 32px;
+  padding: clamp(16px, 2.6vw, 36px);
+}
+/* `.dom-fd .dom-note` (two classes): the plain `.dom-note` rule alone
+   would lose its margin-top to the `.dom-page p { margin: 0 }` reset,
+   same reasoning as .dom-lead/.dom-for/.dom-reply/.dom-steps above. */
+.dom-fd .dom-note {
+  color: #f0dfee;
+  margin-top: 16px;
+}
+.dom-fd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.dom-fd-bar button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 1.5px solid #ffffff70;
+  background: none;
+  color: #fff;
+  font: 500 16px var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.dom-fd-bar button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+.dom-fd-replay {
+  margin-left: auto;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-inline: 8px;
+}
+.dom-fd button:focus-visible {
+  outline-color: #fff;
+}
+.dom-fd-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+}
+.dom-fd-scenes {
+  display: grid;
+}
+.dom-fd-scene {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dom-fd-scene.dom-fd-now {
+  visibility: visible;
+}
+.dom-fd .dom-fd-when {
+  font: 600 clamp(20px, 2.1vw, 26px) / 1.2 var(--font-space-grotesk), var(--font-inter), sans-serif;
+  margin-bottom: 14px;
+}
+.dom-fd-win {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 372px;
+}
+.dom-fd-win header {
+  background: #0b5f4e;
+  color: #fff;
+  font-weight: 600;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dom-fd-win header span {
+  font-weight: 400;
+  font-size: 15px;
+}
+.dom-fd-win.dom-fd-dark header {
+  background: #0c080d;
+}
+.dom-fd-win.dom-fd-light header {
+  background: var(--tint);
+  color: var(--ink);
+}
+.dom-fd-msgs {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.dom-fd-msgs .dom-fd-m {
+  border-radius: 14px;
+  padding: 10px 15px;
+  max-width: 86%;
+  font-size: 16px;
+  background: var(--tint);
+  align-self: flex-start;
+  position: relative;
+}
+.dom-fd-msgs .dom-fd-us {
+  align-self: flex-end;
+  background: var(--bright);
+  color: #fff;
+}
+.dom-fd-fld {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 16px;
+}
+.dom-fd-fld small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.dom-fd-fld span {
+  display: inline-block;
+}
+.dom-fd-msgs .dom-fd-sub {
+  align-self: flex-start;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 20px;
+}
+.dom-fd-inbox {
+  background: #0c080d;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.dom-fd-inbox h4 {
+  font: 600 22px / 1.2 var(--font-space-grotesk), var(--font-inter), sans-serif;
+  margin: 0 0 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.dom-fd-inbox h4 span {
+  color: var(--lime);
+}
+.dom-fd-inbox ul {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+.dom-fd-inbox li {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #231a26;
+  border: 1.5px solid #49394d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.dom-fd-inbox li > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 600;
+}
+.dom-fd-inbox li > div span {
+  color: var(--lime);
+  font-weight: 500;
+  font-size: 15px;
+}
+.dom-fd-inbox li p {
+  color: #d9ccdb;
+}
+.dom-fd-inbox li p b {
+  color: #fff;
+  font-weight: 600;
+}
+.dom-fd-inbox li.dom-fd-wait {
+  background: none;
+  border-style: dashed;
+}
+.dom-fd-inbox li.dom-fd-wait > * {
+  visibility: hidden;
+}
+.dom-fd-inbox li.dom-fd-land {
+  animation: dom-fd-land 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes dom-fd-land {
+  0% {
+    transform: translateX(-36px);
+    opacity: 0;
+    border-color: var(--lime);
+  }
+  60% {
+    border-color: var(--lime);
+  }
+}
+/* Message/field/button entrance animations only run while a scene
+   carries .dom-fd-play (added by FrontDeskGraphic.tsx's controller when
+   it plays that scene). `.play .m` in the reference reuses the exact
+   same keyframe shape as this file's own @keyframes dom-pop, so this
+   reuses dom-pop instead of duplicating it. */
+.dom-fd-scene.dom-fd-play .dom-fd-m {
+  animation: dom-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both;
+}
+.dom-fd-scene.dom-fd-play .dom-fd-fld span {
+  animation: dom-fd-type 1s steps(22) var(--d) both;
+}
+@keyframes dom-fd-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.dom-fd-scene.dom-fd-play .dom-fd-sub {
+  animation: dom-fd-press 0.4s var(--d);
+}
+@keyframes dom-fd-press {
+  50% {
+    transform: scale(0.92);
+    background: var(--bright);
+  }
+}
+.dom-fd-dots {
+  align-self: flex-end;
+  display: flex;
+  gap: 5px;
+  height: 0;
+  opacity: 0;
+  position: relative;
+  top: 4px;
+  right: 10px;
+}
+.dom-fd-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bright);
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots {
+  animation: dom-fd-dots-fade 1s var(--d);
+}
+@keyframes dom-fd-dots-fade {
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i {
+  animation: dom-fd-hop 0.5s var(--d) 2 alternate;
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i:nth-child(2) {
+  animation-delay: calc(var(--d) + 0.12s);
+}
+.dom-fd-scene.dom-fd-play .dom-fd-dots i:nth-child(3) {
+  animation-delay: calc(var(--d) + 0.24s);
+}
+@keyframes dom-fd-hop {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 860px) {
+  .dom-fd-top,
+  .dom-fd-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dom-group.dom-group-wide dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .dom-fd-win {
+    min-height: 350px;
+  }
+}
+@media (max-width: 520px) {
+  .dom-fd-bar button {
+    padding: 8px 13px;
+  }
+  .dom-fd-replay {
+    margin-left: 0;
+  }
+}
+
+/* ---- Proof / results ---------------------------------------------- */
+.dom-proofs {
+  background: var(--tint);
+}
+.dom-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.dom-card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dom-card .dom-shot {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.dom-card .dom-shot img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+.dom-card figcaption {
+  padding: 20px 22px 24px;
+}
+.dom-card b {
+  font: 600 21px/1.2 var(--font-space-grotesk), sans-serif;
+  display: block;
+  margin-bottom: 6px;
+}
+.dom-big {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  background: var(--plum);
+  color: #fff;
+  border-radius: 32px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.dom-big .dom-shot {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+}
+.dom-big .dom-shot img {
+  max-width: 560px;
+  margin: auto;
+}
+.dom-big .dom-txt {
+  padding: clamp(24px, 4vw, 56px);
+  align-self: center;
+}
+.dom-big h3 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 600;
+}
+.dom-big ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 28px;
+}
+.dom-big .dom-num {
+  display: block;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1;
+  color: var(--lime);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.dom-big a {
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .dom-cards,
+  .dom-big {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- How it works + guarantee -------------------------------------- */
+/* `.dom-page .dom-steps`, not `.dom-steps`: it's a <ul>, and a bare single
+   class loses its margin-top to the `.dom-page ul { margin: 0 }` reset for
+   the same specificity reason as .dom-lead/.dom-for/.dom-reply above. */
+.dom-page .dom-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 44px;
+}
+.dom-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+}
+.dom-steps .dom-num {
+  font-size: 60px;
+  line-height: 0.9;
+  color: var(--bright);
+  font-weight: 600;
+}
+.dom-steps h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.dom-steps p {
+  color: var(--soft);
+}
+.dom-guar {
+  background: var(--lime);
+  border-radius: clamp(28px, 4vw, 48px);
+  padding: clamp(28px, 5vw, 72px);
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.dom-guar p {
+  font: 600 clamp(28px, 4.2vw, 54px) / 1.08 var(--font-space-grotesk), sans-serif;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.dom-guar small {
+  display: block;
+  font: 500 17px/1.5 var(--font-inter), sans-serif;
+  margin-top: 24px;
+  max-width: 60ch;
+}
+@media (max-width: 860px) {
+  .dom-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Price ----------------------------------------------------------- */
+.dom-price {
+  background: #0c080d;
+  color: #fff;
+  border-radius: clamp(28px, 4vw, 48px);
+  padding: clamp(24px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+.dom-tog {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: #2c2230;
+  border-radius: 14px;
+  padding: 5px;
+  margin: 26px 0;
+}
+.dom-tog button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: 500 16px var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.dom-tog button[aria-pressed="true"] {
+  background: #fff;
+  color: #17101a;
+}
+.dom-price .dom-num {
+  font-size: clamp(60px, 8vw, 104px);
+  line-height: 1;
+  font-weight: 600;
+}
+.dom-price .dom-num small {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+.dom-price p {
+  color: #d9ccdb;
+}
+.dom-math h3 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+.dom-math dl {
+  margin: 24px 0 18px;
+  display: grid;
+  gap: 18px;
+}
+.dom-math dt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 17px;
+}
+.dom-math b {
+  flex: none;
+}
+.dom-math dd span {
+  display: block;
+  height: 34px;
+  border-radius: 9px;
+  margin-top: 8px;
+  width: var(--w);
+  background: var(--c);
+}
+.dom-viz .dom-math-bar[data-a] {
+  animation-name: dom-grow;
+  transform-origin: left;
+  animation-duration: 0.9s;
+}
+.dom-adds {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.dom-adds h3 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.dom-adds ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.dom-adds li {
+  background: var(--tint);
+  border-radius: 20px;
+  padding: 22px;
+}
+.dom-adds b {
+  display: block;
+  font: 600 19px/1.25 var(--font-space-grotesk), sans-serif;
+}
+.dom-adds strong {
+  display: block;
+  margin: 6px 0;
+  color: var(--bright);
+}
+.dom-adds li span {
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (max-width: 860px) {
+  .dom-price {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dom-adds ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .dom-adds ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- FAQ, close, dialog ------------------------------------------------ */
+.dom-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.dom-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 19px;
+  padding: 20px 8px;
+  min-height: 44px;
+}
+.dom-faq summary::-webkit-details-marker {
+  display: none;
+}
+.dom-faq summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid var(--bright);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  flex: none;
+  margin-right: 6px;
+  transition: transform 0.2s;
+}
+.dom-faq details[open] summary::after {
+  transform: rotate(225deg);
+}
+.dom-faq details p {
+  padding: 0 8px 22px;
+  color: var(--soft);
+  max-width: 70ch;
+}
+.dom-end {
+  text-align: center;
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+.dom-end .dom-acts {
+  justify-content: center;
+}
+.dom-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.dom-dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: min(1400px, 96vw);
+  max-height: 94vh;
+}
+.dom-dialog::backdrop {
+  background: #0c080de6;
+}
+.dom-dialog-img {
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  margin: auto;
+  border-radius: 14px;
+  display: block;
+}
+.dom-dialog-close {
+  display: block;
+  margin: 0 0 10px auto;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lime);
+  font: 600 16px var(--font-inter), sans-serif;
+  color: #17101a;
+  cursor: pointer;
+}
+
+/* ---- Hero ------------------------------------------------------------ */
+.dom-hero {
+  border-radius: clamp(28px, 4vw, 48px);
+  background: var(--plum) linear-gradient(100deg, #74366f, #452142);
+  color: #fff;
+  padding: clamp(24px, 4.5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.dom-page .dom-for {
+  display: block;
+  margin-bottom: 22px;
+  padding: 7px 16px;
+  border: 1.5px solid #ffffff80;
+  border-radius: 99px;
+  font-weight: 500;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  width: fit-content;
+  /* Always occupies its slot (rather than `hidden`) so revealing the name
+     never shifts the headline below it — see Hero.tsx. */
+  visibility: hidden;
+}
+.dom-for.dom-for-shown {
+  visibility: visible;
+}
+.dom-hero h1 {
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.08;
+  font-weight: 600;
+}
+.dom-pill {
+  display: table;
+  margin-top: 10px;
+  background: #fff;
+  color: var(--plum);
+  border-radius: 14px;
+  padding: 0.02em 0.28em 0.08em;
+}
+.dom-pill span {
+  display: block;
+}
+.dom-pill .dom-in {
+  animation: dom-flip 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes dom-flip {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+.dom-hero .dom-lead {
+  color: #fff;
+  /* 24px here vs. the 16px default: the hero's lead sits right under the
+     white word box (.dom-pill), not a plain heading, so it gets extra room. */
+  margin-top: 24px;
+}
+.dom-hero .dom-note {
+  color: #f0dfee;
+  margin-top: 16px;
+  font-size: 15px;
+}
+.dom-board {
+  background: #0c080d;
+  border-radius: 28px;
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.dom-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #231a26;
+  border: 1px solid #49394d;
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: #fff;
+}
+.dom-search svg {
+  flex: none;
+}
+.dom-rank {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  margin-top: 14px;
+}
+.dom-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 22px/60px var(--font-space-grotesk), sans-serif;
+  color: #a996ad;
+}
+.dom-rank ol li:first-child {
+  color: var(--lime);
+}
+.dom-rank li {
+  height: 68px;
+}
+.dom-rank ul li {
+  padding-bottom: 8px;
+}
+.dom-rank ul div {
+  height: 60px;
+  border-radius: 12px;
+  background: #231a26;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  color: #d9ccdb;
+}
+.dom-rank i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #49394d;
+  flex: none;
+}
+.dom-rank b {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dom-rank em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.dom-rank .dom-you {
+  position: relative;
+  z-index: 1;
+}
+.dom-rank .dom-you div {
+  background: var(--lime);
+  color: #17101a;
+}
+.dom-rank .dom-you i {
+  background: #17101a;
+}
+.dom-viz .dom-you[data-a] {
+  animation-name: dom-climb;
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0.7s;
+}
+.dom-viz .dom-r2[data-a] {
+  animation-name: dom-drop;
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 3.1s;
+}
+.dom-viz .dom-r3[data-a] {
+  animation-name: dom-drop;
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 1.95s;
+}
+.dom-viz .dom-r4[data-a] {
+  animation-name: dom-drop;
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0.8s;
+}
+@keyframes dom-climb {
+  0% {
+    transform: translateY(300%);
+  }
+  27%,
+  34% {
+    transform: translateY(200%);
+  }
+  60%,
+  68% {
+    transform: translateY(100%);
+  }
+  95%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes dom-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+.dom-board .dom-note {
+  color: #c5b5c8;
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .dom-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -35,12 +35,20 @@ export default function PlanCardMobile({ plan, annual }: { plan: Plan; annual: b
       </p>
       <Link
         href="/book-demo#form"
-        className={`block text-center font-semibold rounded-full py-[15px] my-[18px] ${
-          dark ? "bg-white text-[#42203F]" : "bg-foreground text-background"
-        }`}
+        className={`block text-center font-semibold rounded-full py-[15px] mt-[18px] ${
+          plan.key === "domination" ? "" : "mb-[18px]"
+        } ${dark ? "bg-white text-[#42203F]" : "bg-foreground text-background"}`}
       >
         Book a strategy call
       </Link>
+      {plan.key === "domination" && (
+        <Link
+          href="/domination"
+          className={`flex min-h-11 items-center justify-center mt-3 mb-[18px] text-sm font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-primary"}`}
+        >
+          See everything you receive
+        </Link>
+      )}
 
       {groupsWithItems.map((group, i) => (
         <details key={group.key} open={i === 0} className={`group border-t ${dark ? "border-white/15" : "border-border/60"}`}>
