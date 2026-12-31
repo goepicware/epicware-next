@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DominationView from "@/components/domination/DominationView";
 import { DOMINATION_FAQ } from "@/components/domination/faq";
+import { DOMINATION_PLAN } from "@/components/domination/constants";
 
 // Title/description are given verbatim by the brief. `title: { absolute }`
 // (not a plain string) because the root layout sets
@@ -42,11 +43,35 @@ const schemaFAQ = {
   })),
 };
 
+/** Same plan, price and currency as the Domination entry in /pricing's ItemList schema (the source of truth). */
+const schemaService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: DOMINATION_PLAN.name,
+  serviceType: "Local SEO and AI search visibility",
+  description: DOMINATION_PLAN.outcome,
+  url: "https://www.epicware.ai/domination",
+  provider: { "@type": "Organization", name: "Epicware Pte. Ltd.", url: "https://www.epicware.ai" },
+  offers: {
+    "@type": "Offer",
+    price: String(DOMINATION_PLAN.monthly),
+    priceCurrency: "SGD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: String(DOMINATION_PLAN.monthly),
+      priceCurrency: "SGD",
+      unitCode: "MON",
+    },
+    url: "https://www.epicware.ai/domination",
+  },
+};
+
 export default function DominationPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaBreadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaService) }} />
       <DominationView />
     </>
   );

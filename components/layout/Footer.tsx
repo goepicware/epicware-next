@@ -64,6 +64,7 @@ const FOOTER_LINKS = {
       { href: "/locations/singapore", label: "Singapore Areas We Serve" },
       { href: "/pricing", label: "Pricing" },
       { href: "/authority", label: "Authority Plan" },
+      { href: "/domination", label: "Domination Plan" },
     ],
   },
   solutions: {

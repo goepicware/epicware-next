@@ -302,7 +302,11 @@ export default function FurnitureStoreSEOCaseStudyPage() {
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mb-10">
             This furniture and mattress showroom in Ubi had a strong reputation and almost no search visibility.
-            Epicware ran its Domination Plan across Google Search, Google Maps and AI search for three months.
+            Epicware ran its{" "}
+            <Link href="/domination" className="text-primary underline hover:no-underline">
+              Domination Plan
+            </Link>{" "}
+            across Google Search, Google Maps and AI search for three months.
             The showroom went from one keyword on Google&rsquo;s first page to 22, reached #1 for seven searches,
             and was cited in Google&rsquo;s AI Overviews for three more &mdash; while daily search impressions grew
             from about 80 to over 1,000.
