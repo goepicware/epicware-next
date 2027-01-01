@@ -32,7 +32,7 @@ const FAQS: { q: string; a: React.ReactNode; schemaText: string }[] = [
     q: "What services does Epicware offer?",
     a: (
       <>
-        <Link href="/seo-agency-singapore" className="text-primary font-medium hover:underline">
+        <Link href="/locations/singapore/seo" className="text-primary font-medium hover:underline">
           SEO services
         </Link>{" "}
         (technical SEO, on-page optimisation, content and link building), local SEO and Google

@@ -38,11 +38,9 @@ export default function Faq() {
                     aria-hidden="true"
                   />
                 </button>
-                {open === i && (
-                  <div id={`faq-answer-${i}`} className="px-6 pb-5">
-                    <p className="text-[0.875rem] text-[#374151] leading-relaxed">{item.a}</p>
-                  </div>
-                )}
+                <div id={`faq-answer-${i}`} hidden={open !== i} className="px-6 pb-5">
+                  <p className="text-[0.875rem] text-[#374151] leading-relaxed">{item.a}</p>
+                </div>
               </div>
             </motion.div>
           ))}

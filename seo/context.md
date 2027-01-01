@@ -21,15 +21,16 @@ Ship mode:     PR for review
 - Proof claim on homepage: "50+ outlets managed" (homepage hero stats).
 - Founder background: NinjaOS exit (SITE_ARCHITECTURE.md). Verify wording on /about before reusing.
 
-## Prices (https://www.epicware.ai/pricing, read 2026-11-09, SGD)
+## Prices (lib/pricing-plans.ts on main, read 2026-12-30, SGD; owner revamp of 2026-12-29)
 
 | Plan | Price | Key items | Guarantee |
 |---|---|---|---|
-| Foundation | S$299/mo | Review collection, AI review replies, GBP optimisation, 2 posts/week, CRM 1,000 | none |
-| Authority (most popular) | S$899/mo | + full local SEO, 19-point GBP audit, 5 posts/week, Maps grid scan, rank tracking, 1 review removal/mo, GEO citation 1 keyword | Top 3 on Maps for 1 keyword in 90 days or extended free |
-| Domination | S$1,800/mo | + 20 tracked keywords, 10 blog posts/mo, website SEO 20 keywords, GEO audit + implementation, DA20+ backlinks, 5 removals/mo | Top 3 for 3 keywords + cited by ChatGPT/Gemini in 120 days or free |
-| Full Stack | S$3,800/mo + ad spend | + Meta and Google ad management | — |
+| Foundation | S$299/mo | Google profile optimisation, 3 posts/week, keyword + competitor research, review collection, AI review replies, AI social content, campaigns, 1,000 contacts | none |
+| Authority | S$899/mo | + 19-point profile audit, 5 posts/week, Maps rank tracking, AI citation work 1 keyword/mo, articles and backlinks, 1 review removal/mo, monthly report, 5,000 contacts | Top 3 on Maps for 1 agreed keyword in 90 days, or work free until then |
+| Domination (most complete) | S$1,800/mo | + website SEO 25 keywords, AI citation 3 keywords/mo, AI search audit/setup/monitoring, 10 articles/mo, backlinks, 5 removals/mo, AI Front Desk, strategist | Top 3 for 3 agreed keywords + cited by ChatGPT or Gemini in 120 days, or work free until then |
 
+- Full Stack is no longer a plan. S$3,800/mo survives only as the /90-day-patient-engine offer price.
+- Add-ons: AI Front Desk $399/mo, with Voice $699/mo ($500 setup on either); Google, Meta or ChatGPT ads $1,000/mo each, ad spend separate; website rebuild $1,000, build $3,000, care $500/mo; review removal $200. Enterprise $5,000 to $10,000/mo.
 - Extra outlet +S$99/mo. Monthly, cancel with 30 days' notice; annual saves 15%. (pricing page)
 - Bad review removal: S$200 per review, refunded in full if not removed within 3 months (pricing page, homepage FAQ). Only reviews that break Google policy; filed through Google's channels (homepage FAQ).
 
