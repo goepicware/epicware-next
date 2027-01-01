@@ -1028,7 +1028,7 @@ export default function Post() {
             href: "/blog/seo-services-for-small-business",
           },
           {
-            title: "25 Small Business Ideas in Singapore for 2026",
+            title: "25 Small Business Ideas to Start in Singapore",
             href: "/blog/small-business-ideas-singapore",
           },
           { title: "Whose Account Is It? GBP Ownership Terms to Fix First", href: "/blog/whose-account-is-it-gbp-ownership-terms-to-fix-first" },

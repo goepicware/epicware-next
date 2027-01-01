@@ -885,7 +885,7 @@ export default function Post() {
         }
         relatedPosts={[
           {
-            title: "Google Maps Ranking Factors: What Actually Moves the Needle in 2026",
+            title: "Google Maps Ranking Factors Explained",
             href: "/blog/google-maps-ranking-factors",
           },
           {
