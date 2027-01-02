@@ -359,7 +359,7 @@ export default function Post() {
             <p>
               Closing this gap requires removing the dependency on spontaneous reviews entirely.{" "}
               <a
-                href="https://www.getphound.com/how-do-review-velocity-and-recency-affect-local-seo"
+                href="https://getphound.com/how-do-review-velocity-and-recency-affect-local-seo/"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -587,7 +587,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         fact: "In BrightLocal's 2026 survey, 89% of consumers expected businesses to respond to reviews, and 42% were unlikely to use a business that ignores them.",
-        sourceUrl: "https://www.brightlocal.com/blog/smb-report-enough-reviews/",
+        sourceUrl: "https://www.brightlocal.com/research/smb-report-enough-reviews/",
       },
       {
         fact: "Google's content policy prohibits discouraging negative reviews or selectively soliciting positive ones.",

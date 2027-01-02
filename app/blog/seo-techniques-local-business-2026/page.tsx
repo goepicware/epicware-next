@@ -330,14 +330,9 @@ export default function Post() {
               small businesses skip them entirely. A geo-targeted service page is a dedicated
               website page built around one specific service-plus-location combination — think
               "Car Aircon Servicing in Jurong East" or "Hair Colouring in Bukit Timah." These
-              pages are purpose-built to match exactly what local customers type into Google, and{" "}
-              <a href="https://arc4.com/local-landing-pages/" target="_blank" rel="noopener noreferrer">
-                according to Arc4&apos;s complete guide to local landing pages
-              </a>
-              , they remain a specialist, high-demand capability for businesses serious about
-              local search dominance in 2026. With 30% of all mobile searches being
-              location-related, every unbuilt service-location page is a missed ranking
-              opportunity.
+              pages are purpose-built to match what local customers type into Google.
+              With 30% of all mobile searches being location-related, every unbuilt
+              service-location page is a missed ranking opportunity.
             </p>
             <p>
               <strong>Every geo-targeted page must carry the right localisation signals to rank.</strong>{" "}
