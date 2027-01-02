@@ -215,6 +215,7 @@ export default function Post() {
         { title: "How Multi-Outlet Singapore Brands Should Run GBP Profiles", href: "/blog/how-multi-outlet-singapore-brands-should-run-gbp-profiles" },
         { title: "How Many Google Reviews Do You Need?", href: "/blog/how-many-google-reviews-do-you-need-to-compete-locally" },
         { title: "Google Business Reviews: Rankings and Reputation Guide", href: "/blog/google-business-reviews-guide" },
+        { title: "Three Google Business Profile Numbers That Predict Walk-Ins", href: "/blog/three-google-business-profile-numbers-that-predict-walk-ins" },
       ]}
     />
   );

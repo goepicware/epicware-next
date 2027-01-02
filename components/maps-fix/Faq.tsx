@@ -36,11 +36,9 @@ export default function Faq() {
                     }`}
                   />
                 </button>
-                {open === i && (
-                  <div className="px-6 pb-5">
-                    <p className="text-[0.875rem] text-gray-500 leading-relaxed">{item.a}</p>
-                  </div>
-                )}
+                <div hidden={open !== i} className="px-6 pb-5">
+                  <p className="text-[0.875rem] text-gray-500 leading-relaxed">{item.a}</p>
+                </div>
               </div>
             </motion.div>
           ))}

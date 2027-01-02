@@ -6,15 +6,15 @@ const CANONICAL =
   "https://www.epicware.ai/blog/small-business-ideas-singapore";
 
 export const metadata: Metadata = {
-  title: "25 Small Business Ideas in Singapore for 2026",
+  title: "25 Small Business Ideas to Start in Singapore",
   description:
-    "Discover 25 small business ideas in Singapore for 2026, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
+    "Discover 25 small business ideas to start in Singapore, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
   alternates: { canonical: CANONICAL },
   openGraph: {
       images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }],
-    title: "25 Small Business Ideas in Singapore for 2026 | Epicware",
+    title: "25 Small Business Ideas to Start in Singapore | Epicware",
     description:
-      "Discover 25 small business ideas in Singapore for 2026, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
+      "Discover 25 small business ideas to start in Singapore, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
     url: CANONICAL,
   },
 };
@@ -25,7 +25,7 @@ const schema = {
   headline:
     "25 Small Business Ideas in Singapore That Can Actually Get Found Online",
   description:
-    "Discover 25 small business ideas in Singapore for 2026, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
+    "Discover 25 small business ideas to start in Singapore, with local SEO, Google Business Profile, and AI visibility tips to get found from launch day.",
   datePublished: "2026-07-27",
   author: {
     "@type": "Organization",
@@ -142,8 +142,7 @@ export default function Post() {
             corporate events&rdquo; are resolving their decision on Google before they ask a single
             friend. A home caterer without a verified Google Business Profile is invisible to this
             growing majority. Setting up and optimising your profile, collecting consistent reviews,
-            and publishing photos of your actual dishes are the minimum table stakes for discovery
-            in 2026.
+            and publishing photos of your actual dishes are the minimum table stakes for discovery.
           </p>
 
           <h3>2. Cloud Kitchen</h3>
@@ -151,7 +150,7 @@ export default function Post() {
             The cloud kitchen model strips out the cost of a physical shopfront, making it a
             compelling low-overhead entry into Singapore&apos;s F&amp;B market. As operators in the{" "}
             <a
-              href="https://www.uobgroup.com/asean-insights/articles/cloud-kitchens.page"
+              href="https://web.archive.org/web/20260521010104/https://www.uobgroup.com/asean-insights/articles/cloud-kitchens.page"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -216,7 +215,7 @@ export default function Post() {
           <p>
             The global health and wellness market is valued at approximately $7.8 trillion and
             growing, making it one of the most resilient and opportunity-rich sectors for Singapore
-            entrepreneurs in 2026. Health and wellness is also one of the highest-intent search
+            entrepreneurs. Health and wellness is also one of the highest-intent search
             verticals: patients do not browse casually. They search with urgency, read reviews
             carefully, and increasingly ask AI tools for recommendations before picking up the phone.
           </p>
@@ -623,7 +622,7 @@ export default function Post() {
             your business competes from the start rather than catching up at month six.
           </p>
           <p>
-            <Link href="/services/google-business-profile/setup" className="text-primary font-medium hover:underline">
+            <Link href="/services/google-business-profile" className="text-primary font-medium hover:underline">
               Set up your Google Business Profile
             </Link>{" "}
             before opening day.

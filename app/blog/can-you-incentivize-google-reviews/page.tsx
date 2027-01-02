@@ -141,6 +141,7 @@ export default function Post() {
         { title: "How to Get More Google Reviews", href: "/blog/how-to-get-more-google-reviews" },
         { title: "Google Review Policy Explained", href: "/blog/google-review-policy-explained" },
         { title: "Customer Feedback System: Private vs Public Reviews", href: "/blog/customer-feedback-system-private-vs-public-reviews" },
+        { title: "Cost Per Review: Spot an Overpriced Reputation Package", href: "/blog/cost-per-review-spot-an-overpriced-reputation-package" },
       ]}
     />
     </>

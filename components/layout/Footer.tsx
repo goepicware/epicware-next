@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { TAGLINE } from "@/lib/site/positioning";
 import { ChatGPTIcon, GeminiIcon, PerplexityIcon, ClaudeIcon, GrokIcon } from "@/components/icons/AIToolIcons";
 
 const AI_SUMMARY_QUERY =
@@ -64,6 +65,7 @@ const FOOTER_LINKS = {
       { href: "/locations/singapore", label: "Singapore Areas We Serve" },
       { href: "/pricing", label: "Pricing" },
       { href: "/authority", label: "Authority Plan" },
+      { href: "/domination", label: "Domination Plan" },
     ],
   },
   solutions: {
@@ -203,8 +205,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-10 border-t border-border/50">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-sm text-muted-foreground">
-              © 2026 Epicware Pte Ltd — Local SEO & Reputation Management Platform
+            {/* Year is set at build time; suppress the mismatch if a browser crosses New Year before the next deploy. */}
+            <p className="text-sm text-muted-foreground" suppressHydrationWarning>
+              © {new Date().getFullYear()} Epicware Pte Ltd — {TAGLINE}
             </p>
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2">

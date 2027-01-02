@@ -8,7 +8,7 @@ import FinalCTA from "@/components/home/FinalCTA";
 import StickyMobileCTA from "@/components/products/StickyMobileCTA";
 import { getService, PAGED_SERVICES } from "@/lib/site/services";
 import { COUNTRIES } from "@/lib/site/countries";
-import { getSubFeatureContent, isCountryServiceLive } from "@/lib/site/content";
+import { getServiceLanguages, getSubFeatureContent, isCountryServiceLive } from "@/lib/site/content";
 import { getServiceContent } from "@/lib/site/serviceContent";
 import { formatGoogleRatingBadge } from "@/lib/site/proof";
 import ServiceLeadCTA from "@/components/site/ServiceLeadCTA";
@@ -72,22 +72,10 @@ export async function generateMetadata({
   const title = content ? (content.metaTitle ?? `${content.h1} | Epicware`) : `${service.name} | Epicware`;
   const description = content?.metaDescription ?? content?.heroDescription ?? service.shortDescription;
 
-  // hreflang: x-default always points at this global page. en-SG points
-  // at the Singapore version because it's the only live country-service
-  // page today. Other countries get added here only once their page
-  // actually goes live (draft:false) — never point hreflang at a noindex
-  // draft page.
-  const languages: Record<string, string> = { "x-default": canonical };
-  for (const country of COUNTRIES) {
-    if (isCountryServiceLive(country.slug, slug)) {
-      languages[country.hreflang] = `https://www.epicware.ai/locations/${country.slug}/${slug}`;
-    }
-  }
-
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical, languages },
+    alternates: { canonical, languages: getServiceLanguages(slug) },
     openGraph: { title, description, url: canonical, images: [{ url: "/assets/HeroBanner-og.jpg", width: 1448, height: 1086, alt: "Epicware" }] },
   };
 }

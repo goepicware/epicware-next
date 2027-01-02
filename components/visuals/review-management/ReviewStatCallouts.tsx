@@ -10,13 +10,13 @@ export default function ReviewStatCallouts() {
       <StatCallout
         percent={89}
         label="of consumers expect businesses to respond to reviews"
-        sourceHref="https://www.brightlocal.com/blog/smb-report-enough-reviews/"
+        sourceHref="https://www.brightlocal.com/research/smb-report-enough-reviews/"
         sourceLabel="BrightLocal 2026 survey"
       />
       <StatCallout
         percent={42}
         label="are unlikely to use a business that ignores its reviews"
-        sourceHref="https://www.brightlocal.com/blog/smb-report-enough-reviews/"
+        sourceHref="https://www.brightlocal.com/research/smb-report-enough-reviews/"
         sourceLabel="BrightLocal 2026 survey"
       />
     </div>

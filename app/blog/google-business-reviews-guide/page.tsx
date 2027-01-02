@@ -6,7 +6,7 @@ const CANONICAL =
   "https://www.epicware.ai/blog/google-business-reviews-guide";
 
 export const metadata: Metadata = {
-  title: "Google Business Reviews: Rankings and Reputation Guide",
+  title: "Google Business Reviews: Ranking & Reputation",
   description:
     "Learn how Google evaluates reviews across 6 ranking signals, why falling below 4 stars is a cliff not a slope, and how to build a review system that ranks.",
   alternates: { canonical: CANONICAL },
@@ -359,7 +359,7 @@ export default function Post() {
             <p>
               Closing this gap requires removing the dependency on spontaneous reviews entirely.{" "}
               <a
-                href="https://www.getphound.com/how-do-review-velocity-and-recency-affect-local-seo"
+                href="https://getphound.com/how-do-review-velocity-and-recency-affect-local-seo/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -917,6 +917,8 @@ export default function Post() {
             title: "7 Things Small Businesses Must Demand From Any SEO Service",
             href: "/blog/seo-services-for-small-business",
           },
+          { title: "What Happens If You Buy Google Reviews in Singapore", href: "/blog/what-happens-if-you-buy-google-reviews-in-singapore" },
+          { title: "Who Asks for the Review, and When? A Six-Moment Audit", href: "/blog/who-asks-for-the-review-and-when-a-six-moment-audit" },
         ]}
       />
     </>

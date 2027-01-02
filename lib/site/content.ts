@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { COUNTRIES } from "./countries";
+
+const BASE_URL = "https://www.epicware.ai";
 
 export interface MarketFact {
   fact: string;
@@ -82,6 +85,23 @@ export function getMoneyPageContent(country: string, service: string): MoneyPage
 export function isCountryServiceLive(countrySlug: string, serviceSlug: string): boolean {
   if (countrySlug === "singapore") return true;
   return getMoneyPageContent(countrySlug, serviceSlug)?.frontmatter.draft === false;
+}
+
+/**
+ * hreflang set for one service: the global page as x-default plus every
+ * live country version (never a noindex draft). Every page in the set must
+ * return this same set, itself included, because Google ignores hreflang
+ * links that aren't returned. So /services/{service},
+ * /locations/{country}/{service} and the bespoke Singapore pages all use it.
+ */
+export function getServiceLanguages(serviceSlug: string): Record<string, string> {
+  const liveCountries = COUNTRIES.filter((c) => isCountryServiceLive(c.slug, serviceSlug));
+  return {
+    "x-default": `${BASE_URL}/services/${serviceSlug}`,
+    ...Object.fromEntries(
+      liveCountries.map((c) => [c.hreflang, `${BASE_URL}/locations/${c.slug}/${serviceSlug}`])
+    ),
+  };
 }
 
 /**

@@ -330,14 +330,9 @@ export default function Post() {
               small businesses skip them entirely. A geo-targeted service page is a dedicated
               website page built around one specific service-plus-location combination — think
               "Car Aircon Servicing in Jurong East" or "Hair Colouring in Bukit Timah." These
-              pages are purpose-built to match exactly what local customers type into Google, and{" "}
-              <a href="https://arc4.com/local-landing-pages/" target="_blank" rel="noopener noreferrer">
-                according to Arc4&apos;s complete guide to local landing pages
-              </a>
-              , they remain a specialist, high-demand capability for businesses serious about
-              local search dominance in 2026. With 30% of all mobile searches being
-              location-related, every unbuilt service-location page is a missed ranking
-              opportunity.
+              pages are purpose-built to match what local customers type into Google.
+              With 30% of all mobile searches being location-related, every unbuilt
+              service-location page is a missed ranking opportunity.
             </p>
             <p>
               <strong>Every geo-targeted page must carry the right localisation signals to rank.</strong>{" "}
@@ -844,8 +839,8 @@ export default function Post() {
               content publishing,{" "}
               <Link href="/products/epicmap">geogrid rank tracking</Link>, and{" "}
               <Link href="/locations/singapore/ai-search-visibility">AI visibility auditing</Link> together
-              in a single platform built specifically for local service SMBs. The full stack —
-              without the agency retainer.
+              in one dashboard, run by one team for local service SMBs on Epicware&apos;s own
+              software.
             </p>
 
             <h2>Conclusion</h2>
@@ -885,7 +880,7 @@ export default function Post() {
         }
         relatedPosts={[
           {
-            title: "Google Maps Ranking Factors: What Actually Moves the Needle in 2026",
+            title: "Google Maps Ranking Factors Explained",
             href: "/blog/google-maps-ranking-factors",
           },
           {
@@ -900,6 +895,9 @@ export default function Post() {
             title: "7 Things Small Businesses Must Demand From Any SEO Service",
             href: "/blog/seo-services-for-small-business",
           },
+          { title: "How Multi-Outlet Singapore Brands Should Run GBP Profiles", href: "/blog/how-multi-outlet-singapore-brands-should-run-gbp-profiles" },
+          { title: "Share of Local Voice: The Geogrid Metric", href: "/blog/share-of-local-voice-the-geogrid-metric" },
+          { title: "The GEO Worklist: Crawler Access, Schema, Citable Content", href: "/blog/the-geo-worklist-for-local-businesses-crawler-access-schema-and-citable-content" },
         ]}
       />
     </>
